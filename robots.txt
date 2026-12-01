@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hdt-study.pages.dev/sitemap.xml
+Sitemap: https://tailieu.hdt.io.vn/sitemap.xml

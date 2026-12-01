@@ -8,20 +8,20 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="author" content="HDT Study" />
   <meta name="theme-color" content="#ffffff" />
-  <link id="canonicalLink" rel="canonical" href="https://hdt-study.pages.dev/tai-lieu" />
+  <link id="canonicalLink" rel="canonical" href="https://tailieu.hdt.io.vn/tai-lieu" />
   <meta property="og:type" content="article" />
   <meta id="ogTitle" property="og:title" content="HDT Study — Tài liệu" />
   <meta id="ogDescription" property="og:description" content="Tài liệu ôn thi THPT miễn phí từ HDT Study." />
-  <meta id="ogUrl" property="og:url" content="https://hdt-study.pages.dev/tai-lieu" />
+  <meta id="ogUrl" property="og:url" content="https://tailieu.hdt.io.vn/tai-lieu" />
   <meta property="og:site_name" content="HDT Study" />
-  <meta property="og:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <meta property="og:image" content="https://tailieu.hdt.io.vn/og-hdt-study.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta id="ogSection" property="article:section" content="Tài liệu học tập" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta id="twitterTitle" name="twitter:title" content="HDT Study — Tài liệu" />
   <meta id="twitterDescription" name="twitter:description" content="Tài liệu ôn thi THPT miễn phí từ HDT Study." />
-  <meta name="twitter:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <meta name="twitter:image" content="https://tailieu.hdt.io.vn/og-hdt-study.png" />
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
   <link rel="shortcut icon" href="/favicon.ico?v=4" />
@@ -198,7 +198,7 @@
 
       function absoluteCanonical(r) {
         const slug = r.slug || H.slugifyVi(r.title);
-        return `https://hdt-study.pages.dev/tai-lieu/${encodeURIComponent(slug)}`;
+        return `https://tailieu.hdt.io.vn/tai-lieu/${encodeURIComponent(slug)}`;
       }
 
       function generateSeoDescription(r) {
@@ -232,12 +232,12 @@
           document.head.appendChild(schema);
         }
         const graph = [
-          { '@type': 'Organization', name: 'HDT Study', url: 'https://hdt-study.pages.dev/', logo: 'https://hdt-study.pages.dev/hdt-logo-sm.png' },
+          { '@type': 'Organization', name: 'HDT Study', url: 'https://tailieu.hdt.io.vn/', logo: 'https://tailieu.hdt.io.vn/hdt-logo-sm.png' },
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://hdt-study.pages.dev/' },
-              { '@type': 'ListItem', position: 2, name: 'Kho tài liệu', item: 'https://hdt-study.pages.dev/danh-muc.html' },
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://tailieu.hdt.io.vn/' },
+              { '@type': 'ListItem', position: 2, name: 'Kho tài liệu', item: 'https://tailieu.hdt.io.vn/danh-muc.html' },
               { '@type': 'ListItem', position: 3, name: r.title, item: canonical }
             ]
           },
@@ -251,7 +251,7 @@
             educationalLevel: r.grade ? `Lớp ${r.grade}` : 'THPT',
             inLanguage: 'vi',
             ...(r.publishedAt ? { datePublished: r.publishedAt } : {}),
-            publisher: { '@type': 'Organization', name: 'HDT Study', url: 'https://hdt-study.pages.dev/' }
+            publisher: { '@type': 'Organization', name: 'HDT Study', url: 'https://tailieu.hdt.io.vn/' }
           }
         ];
         schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
