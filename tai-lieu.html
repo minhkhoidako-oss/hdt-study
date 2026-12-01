@@ -329,7 +329,8 @@
         const isSaved = Boolean(L && L.isBookmarked(slug));
         const coursePrompt = H.getCoursePromptForDoc ? H.getCoursePromptForDoc(r) : null;
         const fbGroup = H.GROWTH?.community?.facebook;
-        const zaloGroup1 = H.GROWTH?.community?.zaloGroups?.[0];
+        const zaloGroups = H.GROWTH?.community?.zaloGroups || [];
+        const primaryZalo = zaloGroups.find(z => z.primary || z.id === H.GROWTH?.community?.primaryZaloGroupId) || zaloGroups[zaloGroups.length - 1] || zaloGroups[0];
 
         const infoBoxes = [
           `<div class="detail-info-box"><small>Định dạng</small><strong>${H.escapeHtml(r.formatLabel || 'PDF')}</strong></div>`,
@@ -404,7 +405,7 @@
                   <span>Muốn nhận thêm đề &amp; chuyên đề ${H.escapeHtml(r.subject)} mới sớm nhất? Tham gia nhóm học tập HDT Study nhé.</span>
                 </div>
                 <div class="post-dl-actions">
-                  ${zaloGroup1 ? `<a class="btn btn-secondary btn-sm" href="${H.escapeHtml(zaloGroup1.url)}" target="_blank" rel="noopener noreferrer" data-community-id="zalo-1" data-placement="post_download">Nhóm Zalo học tập ↗</a>` : ''}
+                  ${primaryZalo ? `<a class="btn btn-secondary btn-sm" href="${H.escapeHtml(primaryZalo.url)}" target="_blank" rel="noopener noreferrer" data-community-id="${H.escapeHtml(primaryZalo.id || 'zalo-6')}" data-placement="post_download">Tham gia ${H.escapeHtml(primaryZalo.name || 'Zalo 6')} ↗</a>` : ''}
                   <button class="btn btn-ghost btn-sm" type="button" id="dismissPostDlBtn" aria-label="Đóng gợi ý">Để sau</button>
                 </div>
               </div>

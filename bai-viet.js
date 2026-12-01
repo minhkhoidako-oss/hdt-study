@@ -210,7 +210,8 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
     const G = window.HDT && window.HDT.GROWTH;
     if (!G || !G.features.communityHub) return '';
     const fb = G.community.facebook;
-    const z1 = G.community.zaloGroups[0];
+    const zList = G.community.zaloGroups || [];
+    const primaryZalo = zList.find(z => z.primary || z.id === G.community.primaryZaloGroupId) || zList[zList.length - 1] || zList[0];
     return `
       <aside class="article-community-strip" aria-label="Cộng đồng trao đổi học tập">
         <div>
@@ -219,7 +220,7 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
         </div>
         <div class="article-community-actions">
           <a class="btn btn-secondary btn-sm" href="${esc(fb.url)}" target="_blank" rel="noopener noreferrer" data-community-id="facebook" data-placement="${esc(placement)}">Facebook HDT ↗</a>
-          <a class="btn btn-ghost btn-sm" href="${esc(z1.url)}" target="_blank" rel="noopener noreferrer" data-community-id="zalo-1" data-placement="${esc(placement)}">Nhóm Zalo học tập ↗</a>
+          ${primaryZalo ? `<a class="btn btn-ghost btn-sm" href="${esc(primaryZalo.url)}" target="_blank" rel="noopener noreferrer" data-community-id="${esc(primaryZalo.id || 'zalo-6')}" data-placement="${esc(placement)}">Tham gia ${esc(primaryZalo.name || 'Zalo 6')} ↗</a>` : ''}
         </div>
       </aside>`;
   }

@@ -39,7 +39,7 @@
   const FALLBACK_COMMUNITY = {
     facebookUrl: 'https://www.facebook.com/groups/331305393251199',
     zaloUrl: 'https://zalo.me/0976366683',
-    zaloGroupUrl: 'https://zalo.me/g/7jdcjijj9xu4zob31bhw'
+    zaloGroupUrl: 'https://zalo.me/g/ldsfemgkdi7k7yawa82m'
   };
 
   const EXAM_LABEL_FALLBACK = {
@@ -141,8 +141,12 @@
     const growth = global.HDT && global.HDT.GROWTH ? global.HDT.GROWTH : null;
     const fbRaw = (growth && growth.community && growth.community.facebook && growth.community.facebook.url) || FALLBACK_COMMUNITY.facebookUrl;
     const zaloContactRaw = (growth && growth.contact && growth.contact.zaloUrl) || FALLBACK_COMMUNITY.zaloUrl;
+    const zaloGroups = (growth && growth.community && Array.isArray(growth.community.zaloGroups)) ? growth.community.zaloGroups : [];
+    const primaryZalo = zaloGroups.find(function (z) {
+      return z && (z.primary || (growth.community.primaryZaloGroupId && z.id === growth.community.primaryZaloGroupId));
+    }) || zaloGroups[zaloGroups.length - 1] || zaloGroups[0];
     const zaloGroupRaw =
-      (growth && growth.community && Array.isArray(growth.community.zaloGroups) && growth.community.zaloGroups[0] && growth.community.zaloGroups[0].url) ||
+      (primaryZalo && primaryZalo.url) ||
       zaloContactRaw ||
       FALLBACK_COMMUNITY.zaloGroupUrl;
 
@@ -337,7 +341,7 @@
           '<a href="' + escapeHtml(comm.facebookUrl) + '" target="_blank" rel="noopener noreferrer" data-community-id="facebook" data-placement="exam_modal">' +
             SVG.community + '<span>Nhóm Facebook HDT</span>' +
           '</a>' +
-          '<a href="' + escapeHtml(comm.zaloGroupUrl) + '" target="_blank" rel="noopener noreferrer" data-community-id="zalo-1" data-placement="exam_modal">' +
+          '<a href="' + escapeHtml(comm.zaloGroupUrl) + '" target="_blank" rel="noopener noreferrer" data-community-id="zalo-6" data-placement="exam_modal">' +
             SVG.chat + '<span>Nhóm Zalo HDT</span>' +
           '</a>' +
         '</div>' +

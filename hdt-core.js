@@ -903,8 +903,18 @@
           desc: 'Kết nối bạn học, chia sẻ mẹo ôn thi và tài liệu miễn phí.',
           cta: 'Tham gia',
           url: 'https://zalo.me/g/95id2c21xnnp9cwwth8z'
+        }),
+        Object.freeze({
+          id: 'zalo-6',
+          platform: 'zalo',
+          name: 'Zalo 6',
+          desc: 'Cập nhật tài liệu mới, đề thi thử và trao đổi bài tập nhanh.',
+          cta: 'Tham gia',
+          url: 'https://zalo.me/g/ldsfemgkdi7k7yawa82m',
+          primary: true
         })
-      ])
+      ]),
+      primaryZaloGroupId: 'zalo-6'
     }),
     donate: Object.freeze({
       qrAsset: 'donate-qr.png',
