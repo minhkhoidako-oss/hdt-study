@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Góc học tập của tôi trên HDT Study: quản lý tài liệu đã lưu, bộ sưu tập cá nhân, kế hoạch ôn thi, lịch học, Pomodoro tập trung và tiến độ học tập ngay trên trình duyệt — không cần đăng nhập." />
+  <meta name="robots" content="noindex,follow" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <link rel="manifest" href="site.webmanifest" />
+  <title>Góc học tập của tôi | HDT Study</title>
+  <script src="hdt-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="hdt-ecosystem.css" />
+  <link rel="stylesheet" href="hdt-workspace.css" />
+  <link rel="stylesheet" href="hdt-focus.css" />
+  <link rel="stylesheet" href="hdt-countdown.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <header class="header" id="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="HDT Study — Trang chủ">
+        <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" decoding="async" />
+        <span class="brand-copy">
+          <strong>HDT Study</strong>
+          <small>KHO HỌC LIỆU THPT MIỄN PHÍ</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="danh-muc.html">Kho tài liệu</a>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
+        <a href="mon-hoc.html">Môn học</a>
+        <a href="bai-viet.html">Góc học tập</a>
+        <a href="index.html#cong-dong">Cộng đồng</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-search-trigger" id="navSearchBtn" type="button" data-open-search aria-label="Tìm kiếm nhanh toàn trang (Ctrl+K)" title="Tìm kiếm nhanh (Ctrl+K)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>Tìm nhanh</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="nav-library-link" href="tai-lieu-cua-toi.html" aria-current="page" aria-label="Góc học tập của tôi" title="Góc học tập của tôi (Đã lưu, Kế hoạch, Pomodoro)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16l-6-3.8-6 3.8v-16Z"/></svg>
+          <span class="nav-lib-text">Của tôi</span>
+          <span class="nav-badge-count" data-library-badge hidden>0</span>
+        </a>
+        <button class="btn-icon" id="themeToggle" type="button" data-theme-toggle aria-label="Chuyển giao diện sáng/tối" title="Đổi giao diện">
+          <span class="theme-ico"></span>
+        </button>
+        <a class="zalo-btn" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+          <span>Zalo HDT</span>
+        </a>
+        <button class="btn-icon menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="mobile-drawer-head">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="34" height="34" />
+          <span class="brand-copy"><strong>HDT Study</strong><small>THPT · MIỄN PHÍ</small></span>
+        </a>
+        <button class="btn-icon" id="mobileDrawerClose" type="button" aria-label="Đóng menu">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer-body">
+        <nav class="drawer-nav" aria-label="Menu di động">
+          <a href="index.html">Trang chủ <span>→</span></a>
+          <a href="danh-muc.html">Kho tài liệu <span>→</span></a>
+          <a href="tai-lieu-cua-toi.html">Góc học tập của tôi <span>→</span></a>
+          <a href="ky-thi.html">Đề thi &amp; kỳ thi <span>→</span></a>
+          <a href="mon-hoc.html">Môn học THPT <span>→</span></a>
+          <a href="bai-viet.html">Góc học tập (Bài viết) <span>→</span></a>
+        </nav>
+        <div class="drawer-footer-actions">
+          <button class="btn btn-secondary" type="button" data-theme-toggle>
+            <span class="theme-ico"></span>
+            <span class="theme-label">Giao diện</span>
+          </button>
+          <a class="btn btn-primary" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo HDT · 0976 366 683 ↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span>Góc học tập của tôi</span>
+        </nav>
+        <span class="section-kicker">KHÔNG GIAN HỌC TẬP CÁ NHÂN · KHÔNG CẦN ĐĂNG NHẬP</span>
+        <h1>Góc học tập của tôi</h1>
+        <p class="page-hero-lead">Lập kế hoạch ôn thi, gom bộ sưu tập tài liệu riêng, bật Pomodoro tập trung và theo dõi tiến độ thực tế ngay trên thiết bị của bạn.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="container">
+        <div data-hdt-countdown data-exam="tn-thpt-2027" data-compact="true"></div>
+        <div id="workspaceMount" aria-live="polite">
+          <div class="resource-grid">
+            <div class="doc-card"><div class="skel skel-title"></div><div class="skel skel-line"></div></div>
+            <div class="doc-card"><div class="skel skel-title"></div><div class="skel skel-line"></div></div>
+            <div class="doc-card"><div class="skel skel-title"></div><div class="skel skel-line"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" loading="lazy" />
+          <span class="brand-copy"><strong>HDT Study</strong><small>THPT · FREE RESOURCES</small></span>
+        </a>
+        <p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí dành cho học sinh Việt Nam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Khám phá</h4>
+        <a href="danh-muc.html">Kho tài liệu</a>
+        <a href="tai-lieu-cua-toi.html">Góc học tập của tôi</a>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
+        <a href="mon-hoc.html">Môn học THPT</a>
+        <a href="bai-viet.html">Góc học tập</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cộng đồng &amp; Ủng hộ</h4>
+        <a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a>
+        <a href="index.html#cong-dong">Nhóm Zalo học tập</a>
+        <button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ &amp; Pháp lý</h4>
+        <a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="ban-quyen.html">Bản quyền</a>
+        <a href="chinh-sach-bao-mat.html">Bảo mật</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> HDT Study. All rights reserved.</span>
+      <span>Xây dựng cho học sinh Việt Nam.</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="hdt-core.js"></script>
+  <script src="hdt-library.js"></script>
+  <script src="hdt-smart.js"></script>
+  <script src="hdt-search.js"></script>
+  <script src="hdt-focus.js"></script>
+  <script src="hdt-countdown.js"></script>
+  <script src="hdt-ecosystem.js"></script>
+  <script src="hdt-pwa.js"></script>
+  <script src="hdt-workspace.js"></script>
+  <script src="hdt-donate.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const H = window.HDT;
+      const W = window.HDTWorkspace;
+      const mountEl = document.getElementById('workspaceMount');
+      if (!H || !W || !mountEl) return;
+
+      // Mount immediately with empty catalog so offline / instant UX works without blocking,
+      // then hydrate with live or cached documents cleanly.
+      W.mount(mountEl, []);
+
+      H.fetchDocuments()
+        .then(res => {
+          const docs = (res && Array.isArray(res.data)) ? res.data : [];
+          if (window.HDTSearch) window.HDTSearch.setDocs(docs);
+          W.mount(mountEl, docs);
+        })
+        .catch(() => {
+          // Offline or network error: workspace stays fully usable with local data
+        });
+    })();
+  </script>
+</body>
+</html>

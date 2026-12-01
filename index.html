@@ -9,442 +9,790 @@
   <meta name="author" content="HDT Study" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="HDT Study — Tài liệu ôn thi THPTQG miễn phí" />
-  <meta property="og:description" content="Kho tài liệu, đề thi và chuyên đề THPTQG miễn phí cho học sinh." />
+  <meta property="og:description" content="Kho tài liệu, đề thi và chuyên đề THPTQG miễn phí cho học sinh Việt Nam." />
   <meta property="og:site_name" content="HDT Study" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#0b1220" />
-  <link rel="canonical" href="https://hdt-study.pages.dev/" />
   <meta property="og:url" content="https://hdt-study.pages.dev/" />
-  <meta property="og:image" content="https://hdt-study.pages.dev/favicon.svg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="HDT Study — Tài liệu ôn thi THPTQG miễn phí" />
   <meta name="twitter:description" content="Kho tài liệu, đề thi và chuyên đề ôn thi THPT miễn phí cho học sinh Việt Nam." />
-  <meta name="twitter:image" content="https://hdt-study.pages.dev/favicon.svg" />
+  <meta name="twitter:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="canonical" href="https://hdt-study.pages.dev/" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"HDT Study","url":"https://hdt-study.pages.dev/","logo":"https://hdt-study.pages.dev/favicon.svg"},{"@type":"WebSite","name":"HDT Study","url":"https://hdt-study.pages.dev/","inLanguage":"vi"}]}
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"HDT Study","url":"https://hdt-study.pages.dev/","logo":"https://hdt-study.pages.dev/hdt-logo-sm.png"},{"@type":"WebSite","name":"HDT Study","url":"https://hdt-study.pages.dev/","inLanguage":"vi","potentialAction":{"@type":"SearchAction","target":"https://hdt-study.pages.dev/danh-muc.html?q={search_term_string}","query-input":"required name=search_term_string"}}]}
   </script>
   <title>HDT Study — Tài liệu ôn thi THPTQG miễn phí</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="hdt-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="subject-card-polish.css" />
-
-  <style id="hdt-quick-access-styles">
-    .quick-access{padding:16px 0 0;background:linear-gradient(180deg,#f7faff 0%,#fff 100%)}
-    .quick-access-shell{display:grid;grid-template-columns:minmax(280px,.88fr) minmax(0,1.12fr);overflow:hidden;border:1px solid #dfe8f5;border-radius:24px;background:#fff;box-shadow:0 16px 42px rgba(25,55,100,.09)}
-    .quick-access-course{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:25px 26px;color:#fff;background:linear-gradient(135deg,#142541 0%,#194caa 60%,#2869e8 100%);isolation:isolate}
-    .quick-access-course:after{position:absolute;z-index:-1;content:"";width:210px;height:210px;right:-78px;top:-105px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
-    .quick-access-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.09);color:#e6efff;font-size:9px;font-weight:900;letter-spacing:1px}
-    .quick-access-dot{width:7px;height:7px;border-radius:50%;background:#84f2c3;box-shadow:0 0 0 4px rgba(132,242,195,.14)}
-    .quick-access-course h2{max-width:420px;font:800 clamp(19px,2vw,25px)/1.22 "Plus Jakarta Sans",sans-serif;letter-spacing:-.55px;color:#fff;margin:0}
-    .quick-access-course p{max-width:410px;margin:0;color:#d7e5ff;font-size:12px;line-height:1.65}
-    .quick-course-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;margin-top:3px;padding:0 14px;border:1px solid rgba(255,255,255,.65);border-radius:12px;background:#fff;color:#1556bb;text-decoration:none;font-size:12px;font-weight:900;box-shadow:0 9px 20px rgba(5,26,66,.18);transition:transform .18s ease,box-shadow .18s ease}
-    .quick-course-button:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(5,26,66,.25)}
-    .quick-access-community{min-width:0;padding:23px 22px;display:flex;flex-direction:column;justify-content:center;gap:15px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%)}
-    .quick-community-label{color:#68809f;font-size:9px;letter-spacing:1.25px;font-weight:900}
-    .quick-community-heading h2{margin:5px 0 4px;color:#152b49;font:800 clamp(19px,2vw,23px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.45px}
-    .quick-community-heading p{margin:0;color:#718198;font-size:11px;line-height:1.5}
-    .quick-community-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-    .quick-community-link{display:flex;align-items:center;gap:8px;min-width:0;padding:11px 9px;border:1px solid #e0e8f3;border-radius:14px;background:#fff;color:#152b49;text-decoration:none;box-shadow:0 5px 16px rgba(25,55,100,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-    .quick-community-link:hover{transform:translateY(-2px);border-color:#c6d8f1;box-shadow:0 10px 20px rgba(25,55,100,.08)}
-    .quick-link-icon{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:10px;background:#edf4ff;color:#2563eb;font:900 18px/1 Arial,sans-serif}
-    .quick-link-facebook .quick-link-icon{font-size:23px}
-    .quick-link-zalo .quick-link-icon{background:#e6f6ff;color:#087dcb}
-    .quick-link-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-    .quick-link-copy strong{font-size:11px;line-height:1.2}
-    .quick-link-copy small{color:#7c8aa0;font-size:9px;line-height:1.2}
-    .quick-link-arrow{color:#8b9bb1;font-size:13px;align-self:flex-start}
-    @media(max-width:900px){.quick-access-shell{grid-template-columns:1fr}.quick-access-course{padding:22px 24px}.quick-access-community{padding:21px 22px}.quick-access-course h2,.quick-community-heading h2{font-size:22px}}
-    @media(max-width:560px){.quick-access{padding-top:10px}.quick-access-shell{border-radius:19px}.quick-access-course{padding:19px 17px;gap:9px}.quick-access-community{padding:18px 13px;gap:12px}.quick-access-course h2,.quick-community-heading h2{font-size:19px}.quick-access-course p{font-size:11px}.quick-course-button{width:100%}.quick-community-links{gap:6px}.quick-community-link{flex-direction:column;justify-content:center;gap:5px;min-height:76px;padding:9px 4px;text-align:center;border-radius:12px}.quick-link-icon{width:29px;height:29px;flex-basis:29px;border-radius:9px}.quick-link-copy{align-items:center}.quick-link-copy strong{font-size:10px}.quick-link-copy small,.quick-link-arrow{display:none}}
-    @media(prefers-reduced-motion:reduce){.quick-course-button,.quick-community-link{transition:none}}
-  </style>
-
-  <!-- Footer contrast fix: keep footer layout/background, improve readability only. -->
-  <style id="hdt-footer-contrast-fix">
-    .footer .footer-brand .brand-copy strong {
-      color: #f8fbff !important;
-    }
-    .footer .footer-brand .brand-copy small {
-      color: #a9bdd8 !important;
-    }
-    .footer .footer-copy {
-      color: #c4d2e5 !important;
-    }
-  </style>
-
+  <link rel="stylesheet" href="hdt-ecosystem.css" />
+  <link rel="stylesheet" href="hdt-countdown.css" />
 </head>
 <body>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span class="topbar-brand"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5L3 9.5Z"/><path d="M6.5 11.5V15c3.1 2.2 7.9 2.2 11 0v-3.5"/><path d="M21 10v5"/></svg> HDT Study — Kho tài liệu ôn thi THPTQG miễn phí</span>
-      <a class="topbar-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>Zalo nhanh · 0976 366 683</a>
-    </div>
-  </div>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
   <header class="header" id="header">
     <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="HDT Study">
-        <span class="brand-mark">HDT</span>
+      <a class="brand" href="#top" aria-label="HDT Study — Trang chủ">
+        <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" decoding="async" />
         <span class="brand-copy">
           <strong>HDT Study</strong>
-          <small>THPT · FREE RESOURCES</small>
+          <small>KHO HỌC LIỆU THPT MIỄN PHÍ</small>
         </span>
       </a>
+
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#tai-lieu">Tài liệu</a>
-        <a href="ky-thi.html">Đề thi & kỳ thi</a>
-        <a href="mon-hoc.html">Môn học</a>
-        <a class="nav-course-link" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><span class="nav-course-dot"></span>Khóa học</a>
-        <a href="#lo-trinh">Lộ trình</a>
-        <a href="#goc-hoc">Góc học tập</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="zalo-btn" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span>Zalo HDT</span><small>0976 366 683</small></a>
-        <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      </div>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#tai-lieu">Tài liệu</a>
-      <a href="ky-thi.html">Đề thi & kỳ thi</a>
-      <a href="mon-hoc.html">Môn học</a>
-      <a class="nav-course-link" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><span class="nav-course-dot"></span>Khóa học THPTQG</a>
-      <a href="#lo-trinh">Lộ trình</a>
-      <a href="#goc-hoc">Góc học tập</a>
-      <a href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg> Liên hệ Zalo HDT</a>
-    </div>
-  </header>
+        <a href="danh-muc.html">Kho tài liệu</a>
 
-  <main id="top">
-
-    <section class="quick-access" aria-labelledby="quickAccessCourseTitle">
-      <div class="container">
-        <div class="quick-access-shell">
-          <div class="quick-access-course">
-            <span class="quick-access-eyebrow"><span class="quick-access-dot"></span> THÔNG TIN TỪ HDT</span>
-            <h2 id="quickAccessCourseTitle">HDT có cung cấp các khóa học THPTQG</h2>
-            <p>Lộ trình rõ ràng, học đúng trọng tâm. Nhắn HDT để hỏi nội dung khóa học và học phí.</p>
-            <a class="quick-course-button" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">
-              Nhận tư vấn khóa học <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="quick-access-community" aria-labelledby="quickAccessCommunityTitle">
-            <div class="quick-community-heading">
-              <span class="quick-community-label">CỘNG ĐỒNG HDT STUDY</span>
-              <h2 id="quickAccessCommunityTitle">Tham gia nhóm học tập</h2>
-              <p>Cập nhật tài liệu, trao đổi và cùng nhau ôn thi.</p>
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-haspopup="true">
+            Danh mục
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" data-dropdown-menu role="menu">
+            <div>
+              <div class="dropdown-group-title">Theo kỳ thi</div>
+              <div class="dropdown-links">
+                <a href="danh-muc.html?exam=tn-thpt" role="menuitem">Tốt nghiệp THPT <small>TN</small></a>
+                <a href="danh-muc.html?exam=v-act" role="menuitem">ĐGNL ĐHQG-HCM <small>V-ACT</small></a>
+                <a href="danh-muc.html?exam=hsa" role="menuitem">ĐGNL ĐHQGHN <small>HSA</small></a>
+                <a href="danh-muc.html?exam=tsa" role="menuitem">ĐGTD Bách Khoa <small>TSA</small></a>
+                <a href="ky-thi.html" role="menuitem">Tất cả 6 kỳ thi <small>→</small></a>
+              </div>
             </div>
-            <div class="quick-community-links">
-              <a class="quick-community-link quick-link-facebook" href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">
-                <span class="quick-link-icon" aria-hidden="true">f</span>
-                <span class="quick-link-copy"><strong>Facebook</strong><small>Nhóm HDT</small></span>
-                <span class="quick-link-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="quick-community-link quick-link-zalo" href="https://zalo.me/g/7jdcjijj9xu4zob31bhw" target="_blank" rel="noopener noreferrer">
-                <span class="quick-link-icon" aria-hidden="true">Z</span>
-                <span class="quick-link-copy"><strong>Zalo 1</strong><small>Nhóm học tập</small></span>
-                <span class="quick-link-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="quick-community-link quick-link-zalo" href="https://zalo.me/g/wpgzfn8et5v3edbfflyv" target="_blank" rel="noopener noreferrer">
-                <span class="quick-link-icon" aria-hidden="true">Z</span>
-                <span class="quick-link-copy"><strong>Zalo 2</strong><small>Nhóm học tập</small></span>
-                <span class="quick-link-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="quick-community-link quick-link-zalo" href="https://zalo.me/g/xkpm35zwmgeggxhoey6x" target="_blank" rel="noopener noreferrer">
-  <span class="quick-link-icon" aria-hidden="true">Z</span>
-  <span class="quick-link-copy"><strong>Zalo 3</strong><small>Nhóm học tập</small></span>
-  <span class="quick-link-arrow" aria-hidden="true">↗</span>
-</a>
-              <a class="quick-community-link quick-link-zalo" href="https://zalo.me/g/cqqls91bdtvwdmtu16zk" target="_blank" rel="noopener noreferrer">
-  <span class="quick-link-icon" aria-hidden="true">Z</span>
-  <span class="quick-link-copy"><strong>Zalo 4</strong><small>Nhóm học tập</small></span>
-  <span class="quick-link-arrow" aria-hidden="true">↗</span>
-</a>
-              <a class="quick-community-link quick-link-zalo"
-   href="https://zalo.me/g/95id2c21xnnp9cwwth8z"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Tham gia nhóm Zalo 5 HDT Study">
-  <span class="quick-link-icon" aria-hidden="true">Z</span>
-  <span class="quick-link-copy">
-    <strong>Zalo 5</strong>
-    <small>Nhóm học tập</small>
-  </span>
-  <span class="quick-link-arrow" aria-hidden="true">↗</span>
-</a>
-
+            <div>
+              <div class="dropdown-group-title">Môn học nổi bật</div>
+              <div class="dropdown-links">
+                <a href="danh-muc.html?subject=To%C3%A1n" role="menuitem">Toán <small>THPT</small></a>
+                <a href="danh-muc.html?subject=V%E1%BA%ADt%20L%C3%BD" role="menuitem">Vật Lý <small>THPT</small></a>
+                <a href="danh-muc.html?subject=Ng%E1%BB%AF%20V%C4%83n" role="menuitem">Ngữ Văn <small>THPT</small></a>
+                <a href="danh-muc.html?subject=H%C3%B3a%20H%E1%BB%8Dc" role="menuitem">Hóa Học <small>THPT</small></a>
+                <a href="mon-hoc.html" role="menuitem">Xem tất cả 11 môn <small>→</small></a>
+              </div>
+            </div>
+            <div class="dropdown-footer">
+              <a class="dropdown-pill" href="danh-muc.html?grade=12">Lớp 12</a>
+              <a class="dropdown-pill" href="danh-muc.html?grade=11">Lớp 11</a>
+              <a class="dropdown-pill" href="danh-muc.html?grade=10">Lớp 10</a>
+              <a class="dropdown-pill" href="danh-muc.html?bucket=hot">Tài liệu HOT</a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="hero">
-      <div class="hero-glow glow-1"></div>
-      <div class="hero-glow glow-2"></div>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
+        <a href="mon-hoc.html">Môn học</a>
+        <a href="bai-viet.html">Góc học tập</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-search-trigger" id="navSearchBtn" type="button" data-open-search aria-label="Tìm kiếm nhanh toàn trang (Ctrl+K)" title="Tìm kiếm nhanh (Ctrl+K)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>Tìm nhanh</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="nav-library-link" href="tai-lieu-cua-toi.html" aria-label="Tài liệu của tôi" title="Tài liệu của tôi (Đã lưu & Lịch sử)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16l-6-3.8-6 3.8v-16Z"/></svg>
+          <span class="nav-lib-text">Của tôi</span>
+          <span class="nav-badge-count" data-library-badge hidden>0</span>
+        </a>
+        <button class="btn-icon" id="themeToggle" type="button" data-theme-toggle aria-label="Chuyển giao diện sáng/tối" title="Đổi giao diện">
+          <span class="theme-ico"></span>
+        </button>
+        <a class="zalo-btn" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+          <span>Zalo HDT</span>
+        </a>
+        <button class="btn-icon menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="mobile-drawer-head">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="34" height="34" />
+          <span class="brand-copy"><strong>HDT Study</strong><small>THPT · MIỄN PHÍ</small></span>
+        </a>
+        <button class="btn-icon" id="mobileDrawerClose" type="button" aria-label="Đóng menu">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer-body">
+        <div>
+          <div class="drawer-group-label">Điều hướng</div>
+          <nav class="drawer-nav" aria-label="Menu di động">
+            <a href="#tai-lieu">Kho tài liệu nổi bật <span>→</span></a>
+            <a href="danh-muc.html">Tất cả tài liệu <span>→</span></a>
+            <a href="tai-lieu-cua-toi.html">Tài liệu của tôi <span>→</span></a>
+            <a href="ky-thi.html">Đề thi &amp; kỳ thi <span>→</span></a>
+            <a href="mon-hoc.html">Môn học THPT <span>→</span></a>
+            <a href="bai-viet.html">Góc học tập <span>→</span></a>
+            <a href="#cong-dong">Cộng đồng &amp; Ủng hộ <span>→</span></a>
+          </nav>
+        </div>
+        <div>
+          <div class="drawer-group-label">Lọc nhanh</div>
+          <div class="drawer-pills">
+            <a href="danh-muc.html?grade=12">Lớp 12</a>
+            <a href="danh-muc.html?grade=11">Lớp 11</a>
+            <a href="danh-muc.html?grade=10">Lớp 10</a>
+            <a href="danh-muc.html?bucket=hot">HOT</a>
+            <a href="danh-muc.html?exam=v-act">V-ACT</a>
+            <a href="danh-muc.html?exam=hsa">HSA</a>
+            <a href="danh-muc.html?exam=tsa">TSA</a>
+          </div>
+        </div>
+        <div class="drawer-footer-actions">
+          <button class="btn btn-secondary" type="button" data-theme-toggle>
+            <span class="theme-ico"></span>
+            <span class="theme-label">Giao diện</span>
+          </button>
+          <a class="btn btn-primary" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">
+            Zalo HDT · 0976 366 683 ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <div id="top"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> HDT STUDY · HỌC NHANH · ÔN ĐÚNG · THI TỐT</div>
-          <h1>HDT giúp bạn <span>ôn thi nhẹ hơn</span>, chuẩn bị tốt hơn.</h1>
-          <p class="hero-lead">Tài liệu, đề thi và chuyên đề THPTQG được sắp xếp gọn gàng để bạn tìm đúng thứ cần học chỉ trong vài giây.</p>
-<div class="hero-search" role="search">
-            <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
-            <input id="searchInput" type="search" placeholder="Tìm: Toán 12, V-ACT, đề thi thử..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm tài liệu, môn học và kỳ thi" />
-            <button class="search-clear" id="searchClear" type="button" aria-label="Xóa tìm kiếm" hidden>×</button>
-            <button id="searchBtn" type="button">Tìm kiếm</button>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Miễn phí 100% · Không cần đăng nhập · Dành cho học sinh THPT
           </div>
+          <h1 id="heroTitle">Kho tài liệu ôn thi THPT <span>miễn phí, dễ tìm.</span></h1>
+          <p class="hero-lead">Tổng hợp chuyên đề, bài tập và đề thi thử Tốt nghiệp THPT, ĐGNL (V-ACT, HSA, SPT, H-SCA) và ĐGTD (TSA) cho học sinh lớp 10–12 Việt Nam.</p>
+
+          <div class="search-ac-wrap" id="heroSearchWrap">
+            <div class="hero-search" role="search">
+              <span class="search-icon" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              </span>
+              <input id="searchInput" type="search" placeholder="Tìm: Toán 12, V-ACT, HSA, chuyên đề, đề thi thử..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm tài liệu, môn học, lớp và kỳ thi" />
+              <button class="search-clear" id="searchClear" type="button" aria-label="Xóa từ khóa tìm kiếm" hidden>×</button>
+              <button class="search-submit" id="searchBtn" type="button">Tìm kiếm</button>
+            </div>
+          </div>
+
           <div class="search-suggestions" aria-label="Từ khóa phổ biến">
             <span class="search-suggestions-label">Tìm nhanh:</span>
             <button type="button" data-search="Toán 12">Toán 12</button>
             <button type="button" data-search="đề thi thử">Đề thi thử</button>
             <button type="button" data-search="ĐGNL">ĐGNL</button>
+            <button type="button" data-search="HSA">HSA</button>
             <button type="button" data-search="TSA">TSA</button>
             <button type="button" data-search="Lịch Sử 12">Lịch Sử 12</button>
           </div>
           <div class="search-feedback" id="searchFeedback" aria-live="polite"></div>
-          <div class="hero-quick">
-            <a href="#tai-lieu" class="primary-btn">Khám phá tài liệu <span class="card-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-            <a href="ky-thi.html" class="ghost-btn">Xem đề thi</a>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tai-lieu">
+              Khám phá tài liệu
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="ky-thi.html">Kho đề &amp; kỳ thi</a>
           </div>
+
           <div class="hero-trust">
-            <span><i></i> Miễn phí</span>
-            <span><i></i> Cập nhật liên tục</span>
-            <span><i></i> Tối ưu mobile</span>
-            <span><i></i> HDT hỗ trợ qua Zalo</span>
+            <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Tải PDF trực tiếp</span>
+            <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Cập nhật học liệu liên tục</span>
+            <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Không yêu cầu tài khoản</span>
           </div>
         </div>
-        <div class="hero-card-wrap">
-          <div class="hero-card">
-            <div class="hero-card-top">
-              <span class="mini-label">HDT STUDY</span>
-              <span class="mini-pill">FREE</span>
+
+        <div class="hero-visual">
+          <div class="hero-deck" aria-label="Tổng quan kho tài liệu HDT Study">
+            <div class="hero-deck-head">
+              <span class="deck-brand-pill">
+                <img src="hdt-logo-sm.png" alt="" width="24" height="24" />
+                Thư viện HDT Study
+              </span>
+              <span class="deck-live-badge" id="heroLiveBadge">
+                <span class="deck-live-dot" aria-hidden="true"></span>
+                <span>Đang tải</span>
+              </span>
             </div>
-            <div class="hero-orb">
-              <div class="orb-inner">12</div>
+
+            <div class="hero-deck-metrics">
+              <div class="deck-metric">
+                <strong id="statDocuments">—</strong>
+                <span>Tài liệu PDF</span>
+              </div>
+              <div class="deck-metric">
+                <strong id="statSubjects">11</strong>
+                <span>Nhóm môn THPT</span>
+              </div>
+              <div class="deck-metric">
+                <strong id="statExams">6</strong>
+                <span>Kỳ thi tuyển sinh</span>
+              </div>
             </div>
-            <div class="hero-card-content">
-              <span class="small-muted">Tập trung cho THPT</span>
-              <h3>Từ lớp 10 đến ôn thi tốt nghiệp</h3>
-              <p>Toán · Văn · Anh · Lý · Hóa · Sinh · Sử · Địa · GDKT&PL · Tin · Công nghệ</p>
+
+            <div class="deck-tracks">
+              <a class="deck-track-item tone-blue" href="danh-muc.html?exam=tn-thpt">
+                <span class="deck-track-ico">TN</span>
+                <span class="deck-track-copy">
+                  <strong>Tốt nghiệp THPT</strong>
+                  <small id="deckCountTn">Chuyên đề, bài tập &amp; đề thi thử</small>
+                </span>
+                <span class="deck-track-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="deck-track-item tone-violet" href="danh-muc.html?exam=v-act">
+                <span class="deck-track-ico">V-ACT</span>
+                <span class="deck-track-copy">
+                  <strong>ĐGNL ĐHQG-HCM</strong>
+                  <small id="deckCountVact">Ngôn ngữ, toán &amp; tư duy khoa học</small>
+                </span>
+                <span class="deck-track-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="deck-track-item tone-green" href="danh-muc.html?exam=hsa">
+                <span class="deck-track-ico">HSA</span>
+                <span class="deck-track-copy">
+                  <strong>ĐGNL ĐHQGHN &amp; ĐGTD TSA</strong>
+                  <small id="deckCountHsaTsa">Đề luyện &amp; chuyên đề chọn lọc</small>
+                </span>
+                <span class="deck-track-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
-            <div class="hero-stat-row">
-              <div><strong id="heroStatDocuments">300+</strong><span>Tài liệu</span></div>
-              <div><strong id="heroStatSubjects">11</strong><span>Môn học</span></div>
-              <div><strong id="heroStatGrades">3</strong><span>Khối lớp</span></div>
+
+            <div class="hero-deck-foot">
+              <span>Cập nhật liên tục lớp 10–12</span>
+              <a href="danh-muc.html">Mở toàn bộ kho →</a>
             </div>
           </div>
-          <div class="float-note note-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20V5.5Z"/><path d="M7 7h8M7 10.5h8M7 14h5"/></svg><span>Đề thi mới</span></div>
-          <div class="float-note note-2"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.2 2.8-7 10.1h5.2l-.6 8.3 7-10.1h-5.2l.6-8.3Z"/></svg><span>Học tập hiệu quả</span></div>
         </div>
       </div>
     </section>
 
-
-    <section class="stats section-sm">
-      <div class="container stats-grid">
-        <div class="stat"><strong id="statDocuments">300+</strong><span>Tài liệu</span></div>
-        <div class="stat"><strong id="statSubjects">11</strong><span>Môn học</span></div>
-        <div class="stat"><strong id="statGrades">10–12</strong><span>Khối lớp</span></div>
-        <div class="stat"><strong>24/7</strong><span>Truy cập miễn phí</span></div>
+    <!-- QUICK ACCESS -->
+    <section class="quick-bar" aria-label="Truy cập nhanh">
+      <div class="container">
+        <div class="quick-grid">
+          <a class="quick-tile tone-blue" href="#tai-lieu" data-quick-mode="latest">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="quick-tile-text"><strong>Tài liệu mới</strong><small>Vừa cập nhật</small></span>
+          </a>
+          <a class="quick-tile tone-orange" href="danh-muc.html?bucket=hot" data-quick-mode="hot">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3c2.5 3 5 5.5 5 9.5a5 5 0 1 1-10 0c0-2 1-4 2.5-5.5.2 1.8 1.2 2.8 2.5 3-.8-2.2-.8-4.5 0-7Z"/></svg></span>
+            <span class="quick-tile-text"><strong>Tài liệu HOT</strong><small>Được xem nhiều</small></span>
+          </a>
+          <a class="quick-tile tone-violet" href="danh-muc.html?type=%C4%90%E1%BB%81%20thi">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg></span>
+            <span class="quick-tile-text"><strong>Đề thi thử</strong><small>Luyện sát cấu trúc</small></span>
+          </a>
+          <a class="quick-tile tone-cyan" href="danh-muc.html?type=Chuy%C3%AAn%20%C4%91%E1%BB%81">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+            <span class="quick-tile-text"><strong>Chuyên đề</strong><small>Học sâu từng dạng</small></span>
+          </a>
+          <a class="quick-tile tone-green" href="#mon-hoc">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+            <span class="quick-tile-text"><strong>Theo môn học</strong><small>11 môn THPT</small></span>
+          </a>
+          <a class="quick-tile tone-amber" href="#goc-hoc">
+            <span class="quick-tile-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.1 1 2.1h5c0-1 .3-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>
+            <span class="quick-tile-text"><strong>Góc học tập</strong><small>Mẹo &amp; chiến lược</small></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="tai-lieu">
+    <!-- RECENTLY VIEWED & INTEREST RETENTION STRIP (only visible when user has real local history/bookmarks) -->
+    <section class="recent-strip" id="recentSection" hidden aria-labelledby="recentHeading">
+      <div class="container">
+        <div class="recent-strip-head">
+          <h3 id="recentHeading">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--brand)"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+            Tiếp tục ôn tập
+          </h3>
+          <a href="tai-lieu-cua-toi.html">Mở Tài liệu của tôi →</a>
+        </div>
+        <div class="interest-bar" id="homeInterestBar" hidden></div>
+        <div class="recent-grid" id="homeRecentGrid"></div>
+      </div>
+    </section>
+
+    <!-- HDT COUNTDOWN — THPT 2027 & VERIFIED EXAM ANNOUNCEMENTS (Upgrade 07.2) -->
+    <section class="countdown-section" id="countdownSection" aria-label="Đếm ngược kỳ thi và thông tin kỳ thi 2027">
+      <div class="container">
+        <div data-hdt-countdown data-exam="tn-thpt-2027" data-announcements="true"></div>
+      </div>
+    </section>
+
+    <!-- SMART LIBRARY: PERSONALIZED DISCOVERY, WHAT'S NEW & SMART COLLECTIONS (Client-side, privacy-first) -->
+    <section class="smart-hub" id="smartHubSection" aria-labelledby="smartHubHeading">
+      <div class="container">
+        <div class="smart-hub-head">
+          <div>
+            <span class="section-kicker">THƯ VIỆN THÔNG MINH · CÁ NHÂN HÓA CỤC BỘ</span>
+            <h2 id="smartHubHeading">Học liệu dành cho bạn</h2>
+          </div>
+          <div class="smart-hub-controls">
+            <div class="smart-tabs" role="tablist" aria-label="Chế độ khám phá thông minh">
+              <button class="smart-tab is-active" type="button" role="tab" aria-selected="true" data-smart-tab="for-you">Dành cho bạn</button>
+              <button class="smart-tab" type="button" role="tab" aria-selected="false" data-smart-tab="whats-new">
+                Mới phát hiện
+                <span class="smart-tab-badge" id="whatsNewBadge" hidden>0</span>
+              </button>
+              <button class="smart-tab" type="button" role="tab" aria-selected="false" data-smart-tab="collections">Bộ học liệu</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="smartPrefsToggleBtn" type="button" aria-expanded="false" aria-controls="smartPrefsPanel">⚙ Tùy chỉnh mục tiêu</button>
+          </div>
+        </div>
+
+        <div class="smart-prefs-panel" id="smartPrefsPanel" hidden>
+          <div class="smart-prefs-top">
+            <div>
+              <h3>Tùy chọn mục tiêu học tập (không bắt buộc)</h3>
+              <p>Lưu hoàn toàn trên thiết bị của bạn, không gửi ra ngoài và có thể xóa hoặc tắt bất kỳ lúc nào.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="smartPrefsCloseBtn" type="button" aria-label="Đóng bảng tùy chỉnh">✕ Đóng</button>
+          </div>
+          <div class="smart-prefs-grid">
+            <div class="smart-pref-field">
+              <label for="spGrade">Lớp đang học</label>
+              <select id="spGrade">
+                <option value="">Tất cả khối lớp</option>
+                <option value="12">Lớp 12</option>
+                <option value="11">Lớp 11</option>
+                <option value="10">Lớp 10</option>
+              </select>
+            </div>
+            <div class="smart-pref-field">
+              <label for="spExam">Kỳ thi mục tiêu</label>
+              <select id="spExam">
+                <option value="">Tất cả kỳ thi</option>
+                <option value="tn-thpt">Tốt nghiệp THPT (TN THPT)</option>
+                <option value="v-act">ĐGNL ĐHQG-HCM (V-ACT)</option>
+                <option value="hsa">ĐGNL ĐHQGHN (HSA)</option>
+                <option value="tsa">ĐGTD Bách Khoa (TSA)</option>
+                <option value="spt">ĐGNL ĐHSP Hà Nội (SPT)</option>
+                <option value="hsca">ĐGNL Chuyên biệt HCMUE (H-SCA)</option>
+              </select>
+            </div>
+            <div class="smart-pref-field">
+              <label for="spType">Loại tài liệu yêu thích</label>
+              <select id="spType">
+                <option value="">Tất cả dạng tài liệu</option>
+                <option value="Chuyên đề">Chuyên đề</option>
+                <option value="Đề thi">Đề thi</option>
+                <option value="Bài tập">Bài tập</option>
+                <option value="Tổng ôn">Tổng ôn</option>
+                <option value="Công thức">Công thức</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <span style="display:block;font-size:12px;font-weight:700;color:var(--muted)">Môn học quan tâm (chọn nhiều môn)</span>
+            <div class="smart-sub-picker" id="spSubjectPicker" role="group" aria-label="Chọn môn học quan tâm"></div>
+          </div>
+          <div class="smart-prefs-foot">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" id="spToggleEnableBtn" type="button">Tắt cá nhân hóa</button>
+              <button class="btn btn-ghost btn-sm" id="spClearBtn" type="button">Xóa tùy chọn</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="spDoneBtn" type="button">Áp dụng &amp; Đóng</button>
+          </div>
+        </div>
+
+        <div class="smart-context-bar" id="smartContextBar" hidden></div>
+        <div id="smartHubBody"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED & LATEST DOCUMENTS -->
+    <section class="section" id="tai-lieu" aria-labelledby="docsHeading">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">TÀI LIỆU NỔI BẬT</div>
-            <h2>Tài liệu bạn nên xem hôm nay</h2><span class="sheet-status-wrap"><span class="sheet-status" id="sheetStatus" aria-live="polite"><span class="status-dot"></span>Đang kết nối dữ liệu</span><button class="sync-btn" id="syncBtn" type="button" title="Đồng bộ lại dữ liệu">↻ Đồng bộ</button></span>
-            <p>Chọn nhanh tài liệu theo lớp, môn hoặc mục tiêu ôn thi.</p>
+            <span class="section-kicker">KHO HỌC LIỆU MIỄN PHÍ</span>
+            <h2 id="docsHeading">Tài liệu nổi bật &amp; mới cập nhật</h2>
+            <div class="section-head-meta">
+              <span class="sheet-status" id="sheetStatus" aria-live="polite">
+                <span class="status-dot"></span>Đang tải kho tài liệu...
+              </span>
+              <button class="sync-btn" id="syncBtn" type="button" title="Tải lại danh sách tài liệu mới nhất">↻ Làm mới</button>
+            </div>
           </div>
-          <div class="filter-row" id="gradeFilters">
-            <button class="chip active" data-grade="all">Tất cả</button>
-            <button class="chip" data-grade="10">Lớp 10</button>
-            <button class="chip" data-grade="11">Lớp 11</button>
-            <button class="chip" data-grade="12">Lớp 12</button>
+          <a class="btn btn-secondary" href="danh-muc.html">Mở kho đầy đủ →</a>
+        </div>
+
+        <div class="filter-toolbar" aria-label="Bộ lọc tài liệu">
+          <div class="filter-row" id="gradeFilters" role="group" aria-label="Lọc theo khối lớp">
+            <button class="chip active" type="button" data-grade="all">Tất cả lớp</button>
+            <button class="chip" type="button" data-grade="12">Lớp 12</button>
+            <button class="chip" type="button" data-grade="11">Lớp 11</button>
+            <button class="chip" type="button" data-grade="10">Lớp 10</button>
+          </div>
+          <div class="filter-row" id="typeFilters" role="group" aria-label="Lọc theo loại tài liệu">
+            <button class="chip active" type="button" data-quick-type="all">Tất cả loại</button>
+            <button class="chip" type="button" data-quick-type="hot">HOT</button>
+            <button class="chip" type="button" data-quick-type="Đề thi">Đề thi</button>
+            <button class="chip" type="button" data-quick-type="Chuyên đề">Chuyên đề</button>
+            <button class="chip" type="button" data-quick-type="Tổng ôn">Tổng ôn</button>
+          </div>
+          <div class="filter-select-row">
+            <select class="filter-select-sm" id="homeSubjectFilter" aria-label="Lọc theo môn học">
+              <option value="">Tất cả môn</option>
+            </select>
+            <select class="filter-select-sm" id="homeExamFilter" aria-label="Lọc theo kỳ thi">
+              <option value="">Tất cả kỳ thi</option>
+            </select>
           </div>
         </div>
+
+        <div class="search-summary-bar" id="homeSearchSummary" hidden aria-live="polite"></div>
+
         <div class="resource-grid" id="resourceGrid"></div>
-        <div class="center"><button class="secondary-btn" id="loadMoreBtn">Xem thêm tài liệu <span class="arrow-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button></div>
+
+        <div class="section-actions-center">
+          <button class="btn btn-secondary" id="loadMoreBtn" type="button">Xem thêm tài liệu →</button>
+          <a class="btn btn-ghost" href="danh-muc.html">Lọc nâng cao trong Kho tài liệu</a>
+        </div>
       </div>
     </section>
 
-    <section class="section tinted" id="de-thi">
+    <!-- SUBJECT EXPLORER -->
+    <section class="section section-tinted" id="mon-hoc" aria-labelledby="subjectsHeading">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">LUYỆN THI ĐẠI HỌC</div>
-            <h2>Chọn đúng kỳ thi, ôn đúng hướng</h2>
-            <p>HDT gom tài liệu cho kỳ thi tốt nghiệp THPT và các kỳ thi đánh giá năng lực, đánh giá tư duy.</p>
+            <span class="section-kicker">KHÁM PHÁ THEO MÔN</span>
+            <h2 id="subjectsHeading">Đầy đủ 11 môn học THPT</h2>
+            <p class="section-lead">Mỗi môn có kho riêng gồm chuyên đề, bài tập, tổng ôn và đề luyện theo chương trình mới.</p>
           </div>
-          <a class="secondary-btn" href="ky-thi.html">Xem tất cả kỳ thi <span class="arrow-icon" aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="mon-hoc.html">Xem tổng quan môn học →</a>
         </div>
-        <div class="exam-overview-grid">
-          <a class="exam-overview-card exam-blue" href="ky-thi.html#tn-thpt"><span class="exam-logo">TN</span><div><small>TỐT NGHIỆP THPT</small><strong>Ôn thi tốt nghiệp THPT</strong><p>Toán · Ngữ Văn · 2 môn tự chọn theo định hướng.</p></div><span class="card-arrow">→</span></a>
-          <a class="exam-overview-card exam-violet" href="ky-thi.html#vac-t"><span class="exam-logo">V-ACT</span><div><small>ĐGNL ĐHQG-HCM</small><strong>Đánh giá năng lực (V-ACT)</strong><p>Luyện ngôn ngữ, toán học và tư duy khoa học.</p></div><span class="card-arrow">→</span></a>
-          <a class="exam-overview-card exam-green" href="ky-thi.html#hsa"><span class="exam-logo">HSA</span><div><small>ĐGNL ĐHQGHN</small><strong>Đánh giá năng lực HSA</strong><p>Kho câu hỏi, chuyên đề và đề luyện theo cấu trúc HSA.</p></div><span class="card-arrow">→</span></a>
-          <a class="exam-overview-card exam-orange" href="ky-thi.html#tsa"><span class="exam-logo">TSA</span><div><small>ĐGTD · BÁCH KHOA HÀ NỘI</small><strong>Đánh giá tư duy TSA</strong><p>Tư duy toán học, đọc hiểu và khoa học/giải quyết vấn đề.</p></div><span class="card-arrow">→</span></a>
-        </div>
+        <div class="subject-grid" id="homeSubjectGrid"></div>
       </div>
     </section>
 
-    <section class="section" id="mon-hoc">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="section-kicker">KHÁM PHÁ</div><h2>Đầy đủ các môn THPT</h2><p>HDT mở kho riêng theo từng môn, từ kiến thức nền đến đề luyện và chuyên đề.</p></div>
-          <a class="secondary-btn" href="mon-hoc.html">Xem tất cả môn <span class="arrow-icon" aria-hidden="true">→</span></a>
-        </div>
-        <div class="subject-grid full-subject-grid"><a class="subject-card subject-blue" href="danh-muc.html?subject=Toán"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10"/><path d="M15 16h18M15 23h18M15 30h18M22 13v22"/></svg></span><div><strong>Toán</strong><small>Đề & chuyên đề</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-rose" href="danh-muc.html?subject=Ngữ+Văn"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 9h17a7 7 0 0 1 7 7v23H19a7 7 0 0 1-7-7V9Z"/><path d="M36 16v23H19"/><path d="M19 18h11M19 24h9M19 30h11"/></svg></span><div><strong>Ngữ Văn</strong><small>Đọc hiểu & nghị luận</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-indigo" href="danh-muc.html?subject=Tiếng+Anh"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="27" rx="7"/><path d="M12 15h10M27 15h7M12 22h24M12 29h15"/></svg></span><div><strong>Tiếng Anh</strong><small>Grammar & practice</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-cyan" href="danh-muc.html?subject=Vật+Lý"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="24" rx="17" ry="7"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="7" transform="rotate(120 24 24)"/></svg></span><div><strong>Vật Lý</strong><small>Công thức & bài tập</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-orange" href="danh-muc.html?subject=Hóa+Học"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8h12M21 8v11L12 34a6 6 0 0 0 5 8h14a6 6 0 0 0 5-8l-9-15V8"/><path d="M15 31h18"/></svg></span><div><strong>Hóa Học</strong><small>Phản ứng & chuyên đề</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-green" href="danh-muc.html?subject=Sinh+Học"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 12c11 4 18 12 18 22 0 7-4 10-9 10s-9-5-9-12c0-8 1-14 0-20Z"/><path d="M33 16c-7 3-12 8-17 17M24 16l-1 22"/></svg></span><div><strong>Sinh Học</strong><small>Lý thuyết & luyện đề</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-amber" href="danh-muc.html?subject=Địa+Lý"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17M24 7c-5 5-7 11-7 17s2 12 7 17"/></svg></span><div><strong>Địa Lý</strong><small>Kỹ năng & dữ liệu</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-violet" href="danh-muc.html?subject=Lịch+Sử"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h15a7 7 0 0 1 7 7v19H17a7 7 0 0 1-7-7V12Z"/><path d="M39 12H24a7 7 0 0 0-7 7v19h15a7 7 0 0 0 7-7V12Z"/><path d="M18 19h8M18 25h9M30 19h3M30 25h3"/></svg></span><div><strong>Lịch Sử</strong><small>Tóm tắt & luyện câu hỏi</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-teal" href="danh-muc.html?subject=GDKT%26PL"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 16h30L24 9 9 16Z"/><path d="M13 18v15M21 18v15M27 18v15M35 18v15M8 37h32M7 40h34"/></svg></span><div><strong>GDKT&PL</strong><small>Kinh tế & pháp luật</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-blue" href="danh-muc.html?subject=Tin+Học"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="4"/><path d="M15 41h18M24 34v7M13 15h22M13 21h6M23 21h12M13 27h12"/></svg></span><div><strong>Tin Học</strong><small>Thuật toán & ứng dụng</small></div><span class="subject-arrow" aria-hidden="true">→</span></a><a class="subject-card subject-orange" href="danh-muc.html?subject=Công+Nghệ"><span class="subject-icon-box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h24v30H12z"/><path d="M18 14h12M18 20h12M18 26h7M29 31l4 4"/><circle cx="19" cy="35" r="2"/></svg></span><div><strong>Công Nghệ</strong><small>Công nghiệp & nông nghiệp</small></div><span class="subject-arrow" aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
-
-    <section class="section tinted" id="lo-trinh">
-      <div class="container two-col">
-        <div>
-          <div class="section-kicker">GỢI Ý HỌC</div>
-          <h2>Một lộ trình gọn cho mùa ôn thi</h2>
-          <p class="section-lead">Thay vì mở hàng chục tab, HDT gom các tài nguyên quan trọng theo 4 bước rõ ràng.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><span>01</span><div><strong>Ôn nền</strong><small>Rà lại công thức và kiến thức cốt lõi.</small></div></div>
-          <div class="step"><span>02</span><div><strong>Luyện chuyên đề</strong><small>Đi từng dạng bài theo mức độ.</small></div></div>
-          <div class="step"><span>03</span><div><strong>Luyện đề</strong><small>Canh thời gian và phân tích lỗi sai.</small></div></div>
-          <div class="step"><span>04</span><div><strong>Tổng rà soát</strong><small>Ôn lại phần còn yếu trước kỳ thi.</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="goc-hoc">
+    <!-- EXAM EXPLORER -->
+    <section class="section" id="de-thi" aria-labelledby="examsHeading">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">GÓC HỌC TẬP</div>
-            <h2>Mẹo học & kinh nghiệm</h2>
+            <span class="section-kicker">LUYỆN THI ĐẠI HỌC</span>
+            <h2 id="examsHeading">Chọn đúng kỳ thi, ôn đúng hướng</h2>
+            <p class="section-lead">Phân loại rõ ràng theo Tốt nghiệp THPT, ĐGNL (V-ACT, HSA, SPT, H-SCA) và ĐGTD (TSA) từ dữ liệu thật.</p>
           </div>
+          <a class="btn btn-secondary" href="ky-thi.html">Xem chi tiết 6 kỳ thi →</a>
+        </div>
+        <div class="exam-grid" id="homeExamGrid"></div>
+      </div>
+    </section>
+
+    <!-- STUDY ROADMAP -->
+    <section class="section section-tinted" id="lo-trinh" aria-labelledby="roadmapHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">GỢI Ý LỘ TRÌNH</span>
+            <h2 id="roadmapHeading">4 bước ôn tập gọn gàng, hiệu quả</h2>
+            <p class="section-lead">Thay vì mở hàng chục tab rời rạc, hãy đi theo mạch từ kiến thức nền tới luyện đề bấm giờ.</p>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-step" href="danh-muc.html?type=T%E1%BB%95ng%20%C3%B4n">
+            <span class="step-num">01</span>
+            <strong>Ôn nền &amp; công thức</strong>
+            <p>Hệ thống lại lý thuyết cốt lõi và công thức quan trọng theo từng chương.</p>
+          </a>
+          <a class="roadmap-step" href="danh-muc.html?type=Chuy%C3%AAn%20%C4%91%E1%BB%81">
+            <span class="step-num">02</span>
+            <strong>Luyện chuyên đề</strong>
+            <p>Đi sâu từng dạng bài trọng tâm từ mức nhận biết đến vận dụng cao.</p>
+          </a>
+          <a class="roadmap-step" href="danh-muc.html?type=%C4%90%E1%BB%81%20thi">
+            <span class="step-num">03</span>
+            <strong>Luyện đề sát cấu trúc</strong>
+            <p>Canh thời gian làm đề thật và ghi chú lại các câu hay sai.</p>
+          </a>
+          <a class="roadmap-step" href="danh-muc.html?bucket=hot">
+            <span class="step-num">04</span>
+            <strong>Tổng rà soát</strong>
+            <p>Xem nhanh bộ tài liệu HOT và tổng ôn trước kỳ thi chính thức.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÓC HỌC TẬP -->
+    <section class="section" id="goc-hoc" aria-labelledby="articlesHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">GÓC HỌC TẬP</span>
+            <h2 id="articlesHeading">Mẹo học &amp; kinh nghiệm ôn thi</h2>
+            <p class="section-lead">Chia sẻ ngắn gọn, thực tế giúp bạn phân bổ thời gian và giữ nhịp học bền bỉ.</p>
+          </div>
+          <a class="btn btn-secondary article-hub-link" href="bai-viet.html">Xem tất cả bài viết →</a>
         </div>
         <div class="article-grid">
-          <article class="article-card"><div class="article-thumb thumb-blue"><svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 27c-2.7-1.8-4-4.4-4-7.3A10 10 0 0 1 24 9a10 10 0 0 1 10 10.7c0 3-1.3 5.4-4 7.3-1.6 1.1-2 2.3-2 4.5h-8c0-2.2-.4-3.4-2-4.5Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 36h10M21 40h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="article-body"><span>MẸO HỌC</span><h3>Cách chia thời gian ôn thi để không bị quá tải</h3><p>Gợi ý cách chia buổi học theo môn và mức độ ưu tiên.</p><a href="bai-viet.html?slug=cach-chia-thoi-gian-on-thi-de-khong-bi-qua-tai">Đọc bài <span class="arrow-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div></article>
-          <article class="article-card"><div class="article-thumb thumb-yellow"><svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m33 15 8-8M35 7h6v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="article-body"><span>CHIẾN LƯỢC</span><h3>Cách luyện đề hiệu quả và biết mình đang yếu ở đâu</h3><p>Biến mỗi lần làm đề thành một lần tìm lỗi sai có giá trị.</p><a href="bai-viet.html?slug=cach-luyen-de-hieu-qua-va-biet-minh-dang-yeu-o-dau">Đọc bài <span class="arrow-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div></article>
-          <article class="article-card"><div class="article-thumb thumb-purple"><svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 11h12c3.3 0 6 2.7 6 6v22H16c-3.3 0-6-2.7-6-6V11Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M38 11H26c-3.3 0-6 2.7-6 6v22h12c3.3 0 6-2.7 6-6V11Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 19h6M16 24h6M26 19h6M26 24h6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></div><div class="article-body"><span>TỔNG ÔN</span><h3>Checklist 7 ngày trước khi bước vào kỳ thi</h3><p>Những việc nên hoàn thành để bước vào phòng thi tự tin hơn.</p><a href="bai-viet.html?slug=checklist-7-ngay-truoc-khi-buoc-vao-ky-thi">Đọc bài <span class="arrow-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></div></article>
+          <article class="article-card">
+            <div class="article-thumb thumb-blue">
+              <svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 27c-2.7-1.8-4-4.4-4-7.3A10 10 0 0 1 24 9a10 10 0 0 1 10 10.7c0 3-1.3 5.4-4 7.3-1.6 1.1-2 2.3-2 4.5h-8c0-2.2-.4-3.4-2-4.5Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 36h10M21 40h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </div>
+            <div class="article-body">
+              <span>MẸO HỌC</span>
+              <h3>Cách chia thời gian ôn thi để không bị quá tải</h3>
+              <p>Gợi ý cách chia buổi học theo môn và mức độ ưu tiên để giữ sự tập trung suốt tuần.</p>
+              <a href="bai-viet.html?slug=cach-chia-thoi-gian-on-thi-de-khong-bi-qua-tai">Đọc bài →</a>
+            </div>
+          </article>
+          <article class="article-card">
+            <div class="article-thumb thumb-yellow">
+              <svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m33 15 8-8M35 7h6v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="article-body">
+              <span>CHIẾN LƯỢC</span>
+              <h3>Cách luyện đề hiệu quả và biết mình đang yếu ở đâu</h3>
+              <p>Biến mỗi lần làm đề thành một lần phát hiện lỗ hổng kiến thức có giá trị.</p>
+              <a href="bai-viet.html?slug=cach-luyen-de-hieu-qua-va-biet-minh-dang-yeu-o-dau">Đọc bài →</a>
+            </div>
+          </article>
+          <article class="article-card">
+            <div class="article-thumb thumb-purple">
+              <svg class="article-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 11h12c3.3 0 6 2.7 6 6v22H16c-3.3 0-6-2.7-6-6V11Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M38 11H26c-3.3 0-6 2.7-6 6v22h12c3.3 0 6-2.7 6-6V11Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 19h6M16 24h6M26 19h6M26 24h6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+            </div>
+            <div class="article-body">
+              <span>TỔNG ÔN</span>
+              <h3>Checklist 7 ngày trước khi bước vào kỳ thi</h3>
+              <p>Những việc nên hoàn thành trong tuần cuối để bước vào phòng thi tự tin và bình tĩnh hơn.</p>
+              <a href="bai-viet.html?slug=checklist-7-ngay-truoc-khi-buoc-vao-ky-thi">Đọc bài →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section community-quick" id="cong-dong" aria-labelledby="community-title">
+    <!-- HDT ECOSYSTEM & COURSE SHOWCASE 2.0 (Educational-first, honest, zero spam) -->
+    <section class="section section-tinted" id="he-sinh-thai" aria-labelledby="ecoHeading">
       <div class="container">
-        <div class="community-quick-head">
+        <div class="section-head">
           <div>
-            <div class="section-kicker">TRUY CẬP NHANH</div>
-            <h2 id="community-title">Tham gia cộng đồng HDT Study</h2>
-            <p class="section-lead">Cập nhật tài liệu, đề thi và trao đổi học tập cùng cộng đồng HDT.</p>
+            <span class="section-kicker">HỆ SINH THÁI &amp; ĐỒNG HÀNH ÔN THI</span>
+            <h2 id="ecoHeading">Học liệu miễn phí đi cùng lộ trình rõ ràng</h2>
+            <p class="section-lead">HDT Study luôn giữ thư viện PDF miễn phí cho mọi học sinh. Khi cần định hướng ôn tập bài bản hơn, bạn có thể tìm hiểu thêm khóa học THPTQG từ HDT.</p>
           </div>
         </div>
-        <div class="community-quick-grid">
-          <a class="community-card community-facebook" href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">
-            <span class="community-icon" aria-hidden="true">f</span>
-            <span class="community-copy"><strong>Nhóm Facebook</strong><small>Tham gia nhóm HDT trên Facebook</small></span>
-            <span class="community-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="community-card community-zalo" href="https://zalo.me/g/7jdcjijj9xu4zob31bhw" target="_blank" rel="noopener noreferrer">
-            <span class="community-icon" aria-hidden="true">Z</span>
-            <span class="community-copy"><strong>Nhóm Zalo 1</strong><small>Truy cập nhóm học tập trên Zalo</small></span>
-            <span class="community-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="community-card community-zalo" href="https://zalo.me/g/wpgzfn8et5v3edbfflyv" target="_blank" rel="noopener noreferrer">
-            <span class="community-icon" aria-hidden="true">Z</span>
-            <span class="community-copy"><strong>Nhóm Zalo 2</strong><small>Truy cập nhóm học tập trên Zalo</small></span>
-            <span class="community-arrow" aria-hidden="true">↗</span>
-          </a>
-          
-<a class="community-card community-zalo" href="https://zalo.me/g/xkpm35zwmgeggxhoey6x" target="_blank" rel="noopener noreferrer">
-  <span class="community-icon" aria-hidden="true">Z</span>
-  <span class="community-copy"><strong>Nhóm Zalo 3</strong><small>Truy cập nhóm học tập trên Zalo</small></span>
-  <span class="community-arrow" aria-hidden="true">↗</span>
-</a>
-          <a class="community-card community-zalo" href="https://zalo.me/g/cqqls91bdtvwdmtu16zk" target="_blank" rel="noopener noreferrer">
-  <span class="community-icon" aria-hidden="true">Z</span>
-  <span class="community-copy"><strong>Nhóm Zalo 4</strong><small>Truy cập nhóm học tập trên Zalo</small></span>
-  <span class="community-arrow" aria-hidden="true">↗</span>
-</a>
-          <a class="community-card community-zalo"
-   href="https://zalo.me/g/95id2c21xnnp9cwwth8z"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Tham gia nhóm Zalo 5 HDT Study">
-  <span class="community-icon" aria-hidden="true">Z</span>
-  <span class="community-copy">
-    <strong>Nhóm Zalo 5</strong>
-    <small>Truy cập nhóm học tập trên Zalo</small>
-  </span>
-  <span class="community-arrow" aria-hidden="true">↗</span>
-</a>
-
-
+        <div class="ecosystem-grid">
+          <article class="eco-card">
+            <span class="eco-badge is-live">Miễn phí 100%</span>
+            <h3>HDT Study</h3>
+            <p>Thư viện tài liệu THPT, ĐGNL và ĐGTD miễn phí — tra cứu thông minh, xem trực tuyến và tải PDF không cần tài khoản.</p>
+            <div class="eco-card-foot">
+              <a class="btn btn-secondary" href="danh-muc.html">Khám phá kho tài liệu →</a>
+            </div>
+          </article>
+          <article class="eco-card">
+            <span class="eco-badge is-soon">Đang phát triển</span>
+            <h3>HDT Exam</h3>
+            <p>Nền tảng luyện đề trực tuyến thuộc hệ sinh thái HDT. Trong thời gian hoàn thiện, bạn có thể luyện tập ngay với bộ đề PDF sẵn có.</p>
+            <div class="eco-card-foot">
+              <a class="btn btn-secondary" href="ky-thi.html">Xem kho đề theo kỳ thi →</a>
+            </div>
+          </article>
+          <article class="eco-card eco-card-accent">
+            <span class="eco-badge">Chương trình đồng hành</span>
+            <h3>Khóa học THPTQG HDT</h3>
+            <p>Lộ trình rõ ràng, học đúng trọng tâm theo mục tiêu điểm số. Hỏi trực tiếp về nội dung và học phí qua Zalo trước khi đăng ký.</p>
+            <ul class="eco-course-points">
+              <li>Định hướng lộ trình ôn tập theo năng lực và mục tiêu</li>
+              <li>Bám sát trọng tâm chương trình mới &amp; hệ thống luyện đề</li>
+              <li>Tư vấn trực tiếp qua Zalo, không bắt buộc để lại số điện thoại</li>
+            </ul>
+            <div class="eco-card-foot eco-card-foot-row">
+              <button class="btn-light" type="button" data-open-consult>Nhận tư vấn lộ trình →</button>
+              <a class="btn-light-ghost" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer" data-community-id="zalo-official" data-placement="course_showcase">Zalo HDT ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-  <style>
-    .community-quick{background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)}
-    .community-quick-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
-    .community-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .community-card{display:flex;align-items:center;gap:13px;padding:17px 18px;border:1px solid #e6edf7;border-radius:18px;background:#fff;text-decoration:none;box-shadow:0 8px 26px rgba(20,45,80,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-    .community-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,45,80,.10);border-color:#d3e0f2}
-    .community-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;font:800 22px/1 Arial,sans-serif;background:#eef4ff;color:#2f6fed}
-    .community-facebook .community-icon{font-size:27px}
-    .community-zalo .community-icon{background:#e9f7ff;color:#0b83d7}
-    .community-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
-    .community-copy strong{font-size:14px;color:#13233b}
-    .community-copy small{font-size:12px;line-height:1.4;color:#728099}
-    .community-arrow{font-size:19px;color:#8b9ab0}
-    @media (max-width:820px){.community-quick-grid{grid-template-columns:1fr 1fr}.community-card{padding:15px}}
-    @media (max-width:560px){.community-quick-head{margin-bottom:18px}.community-quick-grid{grid-template-columns:1fr}.community-card{min-height:70px}}
-  </style>
-    <section class="section seo-hub" aria-labelledby="seo-hub-title"><div class="container seo-hub-grid"><div><div class="section-kicker">HDT STUDY</div><h2 id="seo-hub-title">Tài liệu THPT và kho luyện thi cho học sinh Việt Nam</h2><p>Khám phá tài liệu theo môn, khối lớp và mục tiêu thi. HDT hướng tới một kho học liệu miễn phí, dễ tìm và có thể truy cập nhanh từ máy tính hoặc điện thoại.</p></div><div class="seo-hub-links"><a href="mon-hoc.html"><strong>Kho môn học THPT</strong><span>Toán · Văn · Anh · Lý · Hóa · Sinh · Sử · Địa · GDKT&PL · Tin học · Công nghệ →</span></a><a href="ky-thi.html"><strong>Kho kỳ thi</strong><span>TN THPT · V-ACT · HSA · TSA · Đề thi thử →</span></a></div></div></section><section class="section final-cta">
-      <div class="container final-cta-card">
-        <div><div class="section-kicker">HDT STUDY</div><h2>Không biết bắt đầu từ đâu?</h2><p>Hãy chọn lớp hoặc nhắn Zalo để HDT hướng bạn đến đúng tài liệu.</p></div>
-        <div class="cta-actions"><a class="primary-btn" href="#tai-lieu">Khám phá tài liệu <span class="arrow-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a><a class="zalo-outline" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg> Zalo 0976 366 683</a></div>
+    <!-- COMMUNITY HUB 2.0 & ETHICAL DONATE 3.0 -->
+    <section class="section" id="cong-dong" aria-labelledby="communityHeading">
+      <div class="container">
+        <div class="community-donate-grid">
+          <div class="community-panel">
+            <span class="section-kicker">CỘNG ĐỒNG HDT STUDY</span>
+            <h3 id="communityHeading">Kết nối &amp; cập nhật tài liệu mới mỗi ngày</h3>
+            <p>Tham gia nhóm học tập cùng các bạn học sinh THPT để nhận đề mới, hỏi bài và chia sẻ kinh nghiệm ôn thi.</p>
+            <div class="community-links-grid" id="homeCommunityGrid">
+              <a class="community-link-card comm-fb" href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer" data-community-id="facebook" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></svg></span>
+                <span class="comm-copy"><strong>Facebook HDT</strong><small>Cập nhật tài liệu &amp; hỏi bài</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/7jdcjijj9xu4zob31bhw" target="_blank" rel="noopener noreferrer" data-community-id="zalo-1" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo nhóm 1</strong><small>Tài liệu THPT hằng ngày</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/wpgzfn8et5v3edbfflyv" target="_blank" rel="noopener noreferrer" data-community-id="zalo-2" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo nhóm 2</strong><small>Chuyên đề &amp; đề thi thử</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/xkpm35zwmgeggxhoey6x" target="_blank" rel="noopener noreferrer" data-community-id="zalo-3" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo nhóm 3</strong><small>Ôn thi THPT, ĐGNL &amp; ĐGTD</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/cqqls91bdtvwdmtu16zk" target="_blank" rel="noopener noreferrer" data-community-id="zalo-4" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo nhóm 4</strong><small>Bộ đề &amp; tổng ôn theo môn</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/95id2c21xnnp9cwwth8z" target="_blank" rel="noopener noreferrer" data-community-id="zalo-5" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo nhóm 5</strong><small>Hỏi đáp &amp; chia sẻ kinh nghiệm</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="community-link-card comm-zalo" href="https://zalo.me/g/ldsfemgkdi7k7yawa82m" target="_blank" rel="noopener noreferrer" data-community-id="zalo-6" data-placement="home_hub">
+                <span class="comm-ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/></svg></span>
+                <span class="comm-copy"><strong>Zalo 6</strong><small>Nhóm mới · Cập nhật đề &amp; hỏi bài</small></span>
+                <span class="comm-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="community-support-foot">
+              <span>Cần đề xuất tài liệu mới hoặc báo lỗi?</span>
+              <div class="community-support-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-open-support="request">Đề xuất tài liệu</button>
+                <a class="btn btn-ghost btn-sm" href="lien-he.html">Trung tâm hỗ trợ →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="donate-panel">
+            <span class="section-kicker">DUY TRÌ MIỄN PHÍ</span>
+            <h3>Ủng hộ HDT Study</h3>
+            <p>Học liệu luôn miễn phí. Mọi sự ủng hộ đều hoàn toàn tự nguyện để đội ngũ duy trì lưu trữ và cập nhật tài liệu mới đều đặn.</p>
+            <div class="donate-panel-actions">
+              <button class="btn btn-primary" type="button" data-open-donate>Mở mã QR ủng hộ HDT</button>
+              <a class="btn btn-secondary" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer" data-community-id="zalo-official" data-placement="donate_panel">Zalo chính thức · 0976 366 683 ↗</a>
+            </div>
+            <div class="donate-note">Tự nguyện 100% · Không chặn hay làm chậm thao tác tải PDF.</div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- QUICK VIEW DOCUMENT MODAL -->
   <div class="doc-modal" id="docModal" aria-hidden="true">
     <div class="doc-modal-backdrop" data-close-modal></div>
     <section class="doc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
-      <button class="doc-modal-close" id="docModalClose" type="button" aria-label="Đóng">×</button>
-      <div class="doc-modal-visual" id="docModalVisual"></div>
-      <div class="doc-modal-content">
-        <span class="resource-type-badge" id="docModalType">PDF</span>
-        <div class="doc-modal-meta" id="docModalMeta"></div>
-        <h2 id="docModalTitle">Tài liệu</h2>
-        <p id="docModalDesc"></p>
-        <div class="doc-modal-details" id="docModalDetails"></div>
-        <div class="doc-modal-actions">
-          <a class="primary-btn" id="docModalView" href="#" target="_blank" rel="noopener noreferrer">Xem PDF <span class="arrow-icon" aria-hidden="true">→</span></a>
-          <a class="secondary-btn" id="docModalDownload" href="#" target="_blank" rel="noopener noreferrer">Tải PDF</a>
-          <button class="zalo-outline doc-copy-btn" id="docModalCopy" type="button">Sao chép link</button>
-        </div>
-        <div class="doc-modal-note">Tài liệu được cung cấp miễn phí. Vui lòng sử dụng và chia sẻ đúng quyền.</div>
+      <button class="doc-modal-close" id="docModalClose" type="button" aria-label="Đóng cửa sổ">×</button>
+      <div class="doc-modal-head" id="docModalMeta"></div>
+      <h2 id="docModalTitle">Tài liệu</h2>
+      <p class="doc-modal-desc" id="docModalDesc"></p>
+      <div class="doc-modal-details" id="docModalDetails"></div>
+      <div class="doc-modal-actions">
+        <a class="btn btn-primary" id="docModalDownload" href="#" target="_blank" rel="noopener noreferrer" data-hdt-donate-ignore="true">Tải PDF trực tiếp</a>
+        <a class="btn btn-secondary" id="docModalView" href="#" target="_blank" rel="noopener noreferrer">Mở PDF</a>
+        <a class="btn btn-ghost" id="docModalFullPage" href="#">Xem trang chi tiết &amp; Đọc trực tuyến →</a>
+        <button class="btn btn-ghost" id="docModalCopy" type="button">Sao chép link</button>
       </div>
+      <div class="doc-modal-note">Tài liệu được cung cấp miễn phí trên HDT Study. Không yêu cầu đăng nhập.</div>
     </section>
   </div>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-grid">
-      <div><a class="brand footer-brand" href="#top"><span class="brand-mark">HDT</span><span class="brand-copy"><strong>HDT Study</strong><small>THPT · FREE RESOURCES</small></span></a><p class="footer-copy">Kho tài liệu ôn thi THPTQG gọn gàng, dễ tìm và ưu tiên trải nghiệm học tập.</p></div>
-      <div><strong>Khám phá</strong><a href="#tai-lieu">Tài liệu</a><a href="#de-thi">Đề thi</a><a href="#mon-hoc">Môn học</a></div>
-      <div><strong>Hỗ trợ</strong><a href="#goc-hoc">Góc học tập</a><a href="lien-he.html">Liên hệ</a><a href="ban-quyen.html">Bản quyền</a></div>
-      <div><strong>Liên hệ nhanh</strong><a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976366683 ↗</a><span>Hỗ trợ tài liệu & khóa học</span></div>
+      <div>
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" loading="lazy" />
+          <span class="brand-copy">
+            <strong>HDT Study</strong>
+            <small>THPT · FREE RESOURCES</small>
+          </span>
+        </a>
+        <p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí — gọn gàng, minh bạch và tối ưu cho học sinh Việt Nam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Khám phá</h4>
+        <a href="danh-muc.html">Kho tài liệu</a>
+        <a href="tai-lieu-cua-toi.html">Tài liệu của tôi</a>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
+        <a href="mon-hoc.html">11 môn học THPT</a>
+        <a href="bai-viet.html">Góc học tập</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cộng đồng &amp; Hệ sinh thái</h4>
+        <a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a>
+        <a href="#cong-dong">Nhóm Zalo học tập (1–6)</a>
+        <button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button>
+        <a href="#he-sinh-thai">HDT Exam (Sắp ra mắt)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ &amp; Pháp lý</h4>
+        <a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a>
+        <a href="lien-he.html">Liên hệ &amp; Khóa học</a>
+        <a href="ban-quyen.html">Bản quyền &amp; gỡ tài liệu</a>
+        <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+        <a href="dieu-khoan.html">Điều khoản sử dụng</a>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> HDT Study. All rights reserved.</span><span>Made for Vietnamese students.</span></div>
+    <nav class="container footer-seo-strip" aria-label="Danh mục học liệu phổ biến">
+      <span class="footer-seo-label">Danh mục phổ biến:</span>
+      <a href="/hoc-lieu/lop-12">Lớp 12</a>
+      <a href="/hoc-lieu/toan">Toán</a>
+      <a href="/hoc-lieu/vat-ly">Vật Lý</a>
+      <a href="/hoc-lieu/hoa-hoc">Hóa Học</a>
+      <a href="/hoc-lieu/tieng-anh">Tiếng Anh</a>
+      <a href="/hoc-lieu/ngu-van">Ngữ Văn</a>
+      <a href="/hoc-lieu/de-thi-thu">Đề thi thử</a>
+      <a href="/hoc-lieu/chuyen-de">Chuyên đề</a>
+      <a href="/hoc-lieu/tong-on">Tổng ôn</a>
+      <a href="/hoc-lieu/tn-thpt">TN THPT</a>
+      <a href="/hoc-lieu/v-act">V-ACT</a>
+      <a href="/hoc-lieu/hsa">HSA</a>
+      <a href="/hoc-lieu/tsa">TSA</a>
+    </nav>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> HDT Study. All rights reserved.</span>
+      <span>Xây dựng cho học sinh Việt Nam.</span>
+    </div>
   </footer>
 
-  <a class="floating-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer" aria-label="Mở Zalo HDT"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span>Zalo</span></a>
+  <a class="floating-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo HDT 0976 366 683">
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+    <span>Zalo</span>
+  </a>
+
   <script src="config.js"></script>
+  <script src="hdt-core.js"></script>
+  <script src="hdt-library.js"></script>
+  <script src="hdt-smart.js"></script>
+  <script src="hdt-search.js"></script>
   <script src="script.js"></script>
   <script src="goc-hoc.js"></script>
-  <script src="/hdt-donate.js"></script>
+  <script src="hdt-countdown.js"></script>
+  <script src="hdt-ecosystem.js"></script>
+  <script src="hdt-pwa.js"></script>
+  <script src="hdt-donate.js"></script>
 </body>
 </html>

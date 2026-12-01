@@ -57,8 +57,11 @@
 
     const headers = rows[0].map(v => String(v).trim());
     return rows.slice(1).filter(r => r.some(Boolean)).map(r => {
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = (r[i] ?? '').trim(); });
+      const obj = Object.create(null);
+      headers.forEach((h, i) => {
+        if (!h || h === '__proto__' || h === 'constructor' || h === 'prototype') return;
+        obj[h] = (r[i] ?? '').trim();
+      });
       return obj;
     });
   }

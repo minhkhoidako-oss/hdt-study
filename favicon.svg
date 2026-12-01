@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M12 18h40v8H12zM28 26h8v28h-8z" fill="#fff"/><path d="M15 38h34v8H15z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hdtBg" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="42%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="hdtGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 10) rotate(48) scale(44)">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#hdtBg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#hdtGlow)"/>
+  <path fill="#FFFFFF" d="M16.5 14.5C16.5 13.12 17.62 12 19 12H22.2C23.58 12 24.7 13.12 24.7 14.5V24.6H39.3V14.5C39.3 13.12 40.42 12 41.8 12H45C46.38 12 47.5 13.12 47.5 14.5V38.2C47.5 39.58 46.38 40.7 45 40.7H41.8C40.42 40.7 39.3 39.58 39.3 38.2V31.6H24.7V38.2C24.7 39.58 23.58 40.7 22.2 40.7H19C17.62 40.7 16.5 39.58 16.5 38.2V14.5Z"/>
+  <path d="M12.5 45.8C19.4 44.1 26.6 45.3 32 50.2C37.4 45.3 44.6 44.1 51.5 45.8" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

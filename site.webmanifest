@@ -1,11 +1,32 @@
 {
-  "name": "HDT Study",
+  "name": "HDT Study — Thư viện học liệu THPT miễn phí",
   "short_name": "HDT Study",
-  "description": "Kho tài liệu ôn thi THPTQG miễn phí.",
+  "description": "Thư viện học liệu ôn thi THPT miễn phí với Góc học tập cá nhân, kế hoạch ôn tập và Pomodoro HDT Focus.",
   "lang": "vi",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#0b1220",
+  "theme_color": "#2563eb",
   "background_color": "#f8fafc",
-  "icons": [{"src":"favicon.svg","sizes":"64x64","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "/hdt-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/hdt-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
