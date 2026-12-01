@@ -5,16 +5,27 @@
  * - 5-tier resilience: Edge fresh -> Live CSV -> In-memory 24h -> Edge 24h backup -> Full static sitemap.xml snapshot
  */
 import {
+  SITE_ORIGIN,
   loadCatalog,
   buildSitemapXml,
   FALLBACK_ARTICLES,
   previewRobotsHeaders
 } from './_lib/seo-engine.js';
 
+const CACHE_KEY_VERSION = 'v2-tailieu';
 const LAST_GOOD_MAX_MS = 24 * 60 * 60 * 1000;
 let lastGoodXml = '';
 let lastGoodXmlTs = 0;
 let lastGoodDocCount = 0;
+
+function isCurrentOriginSitemap(xmlText) {
+  return Boolean(
+    xmlText &&
+    xmlText.includes('<urlset') &&
+    xmlText.includes('</urlset>') &&
+    xmlText.includes(`<loc>${SITE_ORIGIN}/</loc>`)
+  );
+}
 
 export async function onRequestHead(context) {
   const res = await onRequestGet(context);
@@ -24,10 +35,10 @@ export async function onRequestHead(context) {
 export async function onRequestGet(context) {
   const { request, env } = context;
 
-  // 1. Check Cloudflare Edge Cache first (when available on Cloudflare runtime)
+  // 1. Check Cloudflare Edge Cache first (origin-isolated + versioned so old-domain cache never leaks!)
   const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
-  const freshUrl = new URL('/sitemap.xml', request.url).toString();
-  const staleUrl = new URL('/sitemap.xml?__hdt_stale=1', request.url).toString();
+  const freshUrl = new URL(`/sitemap.xml?__hdt_c=${CACHE_KEY_VERSION}`, request.url).toString();
+  const staleUrl = new URL(`/sitemap.xml?__hdt_stale=${CACHE_KEY_VERSION}`, request.url).toString();
   const cacheKey = new Request(freshUrl, { method: 'GET' });
   const staleCacheKey = new Request(staleUrl, { method: 'GET' });
 
@@ -48,7 +59,7 @@ export async function onRequestGet(context) {
     lastGoodXml = xml;
     lastGoodXmlTs = Date.now();
     lastGoodDocCount = catalog.docs.length;
-  } else if (lastGoodXml && (Date.now() - lastGoodXmlTs) < LAST_GOOD_MAX_MS) {
+  } else if (isCurrentOriginSitemap(lastGoodXml) && (Date.now() - lastGoodXmlTs) < LAST_GOOD_MAX_MS) {
     xml = lastGoodXml;
     docCount = lastGoodDocCount;
     source = 'last-good-xml';
@@ -58,7 +69,7 @@ export async function onRequestGet(context) {
       const edgeStale = await edgeCache.match(staleCacheKey);
       if (edgeStale && edgeStale.ok) {
         const staleXml = await edgeStale.text();
-        if (staleXml.includes('<urlset')) {
+        if (isCurrentOriginSitemap(staleXml)) {
           xml = staleXml;
           docCount = Number(edgeStale.headers.get('X-HDT-Doc-Count') || 0);
           source = 'edge-stale-backup';
@@ -67,13 +78,13 @@ export async function onRequestGet(context) {
     } catch {}
   }
 
-  // 4. Last-resort fallback: bundled static sitemap.xml snapshot (full Production URLs, never empty 200!)
+  // 4. Last-resort fallback: bundled static sitemap.xml snapshot (verified current Production origin!)
   if (!xml && env && env.ASSETS) {
     try {
       const staticRes = await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', request.url)));
       if (staticRes.ok) {
         const staticXml = await staticRes.text();
-        if (staticXml.includes('<urlset') && staticXml.includes('</urlset>')) {
+        if (isCurrentOriginSitemap(staticXml)) {
           xml = staticXml;
           source = 'static-snapshot';
         }

@@ -21,7 +21,7 @@
       name: 'HDT Study',
       tagline: 'Kho học liệu THPT miễn phí & Góc học tập',
       status: 'active',
-      url: 'https://hdt-study.pages.dev/'
+      url: 'https://tailieu.hdt.io.vn/'
     },
     exam: {
       id: 'hdt-exam',

@@ -2678,7 +2678,7 @@
                 <li><span>Tài liệu đã đánh dấu học xong</span><strong>${esc(st.studiedIds.length)}</strong></li>
                 <li><span>Tài liệu đã lưu (Bookmark)</span><strong>${esc(bmCount)}</strong></li>
               </ul>
-              <p class="ws-backup-note">Tệp xuất chỉ chứa dữ liệu học tập dạng văn bản nhẹ — tuyệt đối không chứa mật khẩu, token hay nội dung file PDF.</p>
+              <p class="ws-backup-note">Tệp xuất chỉ chứa dữ liệu học tập dạng văn bản nhẹ — tuyệt đối không chứa mật khẩu, token hay nội dung file PDF. Dữ liệu trình duyệt không tự đồng bộ giữa hai địa chỉ tên miền hoặc thiết bị: hãy xuất tệp JSON từ địa chỉ cũ rồi nhập lại tại <strong>tailieu.hdt.io.vn</strong>.</p>
               <button class="ws-btn ws-btn-primary" type="button" data-ws-export-json>
                 ${WS_ICONS.download}
                 <span>Tải tệp sao lưu JSON</span>

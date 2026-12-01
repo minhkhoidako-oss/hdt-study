@@ -179,7 +179,7 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
   function setMeta(article) {
     const title = `${article.title} | HDT Study`;
     const description = (article.excerpt || `${article.category}: ${article.title} trên HDT Study.`).replace(/\s+/g, ' ').slice(0, 155);
-    const canonical = `https://hdt-study.pages.dev/bai-viet.html?slug=${encodeURIComponent(article.slug)}`;
+    const canonical = `https://tailieu.hdt.io.vn/bai-viet.html?slug=${encodeURIComponent(article.slug)}`;
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
     set('meta[name="description"]', 'content', description);
@@ -198,8 +198,8 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
       datePublished: article.publishedAt || undefined,
       mainEntityOfPage: canonical,
       inLanguage: 'vi',
-      author: { '@type': 'Organization', name: 'HDT Study', url: 'https://hdt-study.pages.dev/' },
-      publisher: { '@type': 'Organization', name: 'HDT Study', url: 'https://hdt-study.pages.dev/' }
+      author: { '@type': 'Organization', name: 'HDT Study', url: 'https://tailieu.hdt.io.vn/' },
+      publisher: { '@type': 'Organization', name: 'HDT Study', url: 'https://tailieu.hdt.io.vn/' }
     };
     let schema = document.getElementById('articleSchema');
     if (!schema) { schema = document.createElement('script'); schema.id = 'articleSchema'; schema.type = 'application/ld+json'; document.head.appendChild(schema); }

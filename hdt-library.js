@@ -275,11 +275,15 @@
     }
   }
 
-  // Clean shareable URL (removes tracking query params like utm_*, fbclid, gclid)
+  // Clean shareable URL (always uses canonical Production origin on prod/legacy hosts; removes tracking params)
   function cleanShareUrl(doc) {
-    const origin = (global.location && global.location.origin && global.location.origin !== 'null')
-      ? global.location.origin
-      : 'https://hdt-study.pages.dev';
+    const host = (global.location && global.location.hostname || '').toLowerCase();
+    const isProdOrLegacy = !host || host === 'tailieu.hdt.io.vn' || host === 'hdt-study.pages.dev';
+    const origin = isProdOrLegacy
+      ? 'https://tailieu.hdt.io.vn'
+      : ((global.location && global.location.origin && global.location.origin !== 'null')
+        ? global.location.origin
+        : 'https://tailieu.hdt.io.vn');
     const slug = doc?.slug || H.slugifyVi(doc?.title || '');
     return `${origin}/tai-lieu/${encodeURIComponent(slug)}`;
   }

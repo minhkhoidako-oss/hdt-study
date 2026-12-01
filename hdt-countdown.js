@@ -10,7 +10,7 @@
   'use strict';
 
   const TIMEZONE = 'Asia/Ho_Chi_Minh';
-  const SITE_SHARE_URL = 'https://hdt-study.pages.dev/';
+  const SITE_SHARE_URL = 'https://tailieu.hdt.io.vn/';
 
   // =========================================================================
   // CENTRALIZED EXAM COUNTDOWN CONFIG (Edit ONLY here when MOET/Universities update)

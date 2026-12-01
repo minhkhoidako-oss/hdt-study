@@ -7,7 +7,10 @@
  * - Honest metadata & structured data (never fabricates answers, authors, dates, years, or ratings)
  */
 
-export const SITE_ORIGIN = 'https://hdt-study.pages.dev';
+export const SITE_ORIGIN = 'https://tailieu.hdt.io.vn';
+export const PRIMARY_PROD_HOST = 'tailieu.hdt.io.vn';
+export const LEGACY_PROD_HOST = 'hdt-study.pages.dev';
+export const PRODUCTION_HOSTS = Object.freeze([PRIMARY_PROD_HOST, LEGACY_PROD_HOST]);
 export const SITE_NAME = 'HDT Study';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-hdt-study.png`;
 export const LOGO_URL = `${SITE_ORIGIN}/hdt-logo-sm.png`;
@@ -171,7 +174,10 @@ export function shortHash(str) {
 export function isProductionHost(requestUrl) {
   try {
     const host = new URL(requestUrl).hostname.toLowerCase();
-    return host === 'hdt-study.pages.dev';
+    // Exact match ONLY: allows primary Production (tailieu.hdt.io.vn) and legacy transition host
+    // (hdt-study.pages.dev, which canonicalizes to tailieu.hdt.io.vn).
+    // Preview subdomains (v2-preview.hdt-study.pages.dev, <hash>.hdt-study.pages.dev) & localhost stay noindex!
+    return PRODUCTION_HOSTS.includes(host);
   } catch {
     return false;
   }
