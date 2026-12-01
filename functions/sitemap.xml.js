@@ -1,7 +1,8 @@
 /* Cloudflare Pages Function: Dynamic Automatic Sitemap (/sitemap.xml)
  * - Auto-syncs every valid document from live Google Sheets CSV + qualifying programmatic landings + articles
- * - Edge-cached (s-maxage=600, stale-while-revalidate=3600) to protect Cloudflare Free Tier quota
- * - Resilience: keeps last valid XML snapshot or static fallback if upstream temporarily fails (NEVER serves empty sitemap!)
+ * - Supports both GET and HEAD consistently (exact same XML Content-Type & headers)
+ * - Fast Edge caching (s-maxage=3600, stale-while-revalidate=86400) + 24h Edge stale backup to avoid 5s cold fetches
+ * - 5-tier resilience: Edge fresh -> Live CSV -> In-memory 24h -> Edge 24h backup -> Full static sitemap.xml snapshot
  */
 import {
   loadCatalog,
@@ -15,12 +16,21 @@ let lastGoodXml = '';
 let lastGoodXmlTs = 0;
 let lastGoodDocCount = 0;
 
+export async function onRequestHead(context) {
+  const res = await onRequestGet(context);
+  return new Response(null, { status: res.status, headers: res.headers });
+}
+
 export async function onRequestGet(context) {
-  const { request } = context;
+  const { request, env } = context;
 
   // 1. Check Cloudflare Edge Cache first (when available on Cloudflare runtime)
   const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
-  const cacheKey = new Request(new URL('/sitemap.xml', request.url).toString(), { method: 'GET' });
+  const freshUrl = new URL('/sitemap.xml', request.url).toString();
+  const staleUrl = new URL('/sitemap.xml?__hdt_stale=1', request.url).toString();
+  const cacheKey = new Request(freshUrl, { method: 'GET' });
+  const staleCacheKey = new Request(staleUrl, { method: 'GET' });
+
   if (edgeCache) {
     const cached = await edgeCache.match(cacheKey);
     if (cached) return cached;
@@ -42,11 +52,36 @@ export async function onRequestGet(context) {
     xml = lastGoodXml;
     docCount = lastGoodDocCount;
     source = 'last-good-xml';
+  } else if (edgeCache) {
+    // 3. Recover last known good full XML from 24h Cloudflare Edge backup across cold isolates
+    try {
+      const edgeStale = await edgeCache.match(staleCacheKey);
+      if (edgeStale && edgeStale.ok) {
+        const staleXml = await edgeStale.text();
+        if (staleXml.includes('<urlset')) {
+          xml = staleXml;
+          docCount = Number(edgeStale.headers.get('X-HDT-Doc-Count') || 0);
+          source = 'edge-stale-backup';
+        }
+      }
+    } catch {}
+  }
+
+  // 4. Last-resort fallback: bundled static sitemap.xml snapshot (full Production URLs, never empty 200!)
+  if (!xml && env && env.ASSETS) {
+    try {
+      const staticRes = await env.ASSETS.fetch(new Request(new URL('/sitemap.xml', request.url)));
+      if (staticRes.ok) {
+        const staticXml = await staticRes.text();
+        if (staticXml.includes('<urlset') && staticXml.includes('</urlset>')) {
+          xml = staticXml;
+          source = 'static-snapshot';
+        }
+      }
+    } catch {}
   }
 
   if (!xml) {
-    // Never return a truncated 9-URL static sitemap or empty 200 XML on cold outage;
-    // return real HTTP 503 + Retry-After so crawlers retry without de-indexing!
     return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Temporary upstream error -->\n', {
       status: 503,
       headers: {
@@ -58,19 +93,30 @@ export async function onRequestGet(context) {
     });
   }
 
+  const isFresh = !catalog.stale && (source === 'live' || source === 'memory-cache');
   const headers = {
     'Content-Type': 'application/xml; charset=utf-8',
-    'Cache-Control': catalog.stale || source !== 'live'
-      ? 'public, max-age=60, s-maxage=120'
-      : 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600',
+    'Cache-Control': isFresh
+      ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+      : 'public, max-age=120, s-maxage=300',
     'X-HDT-Sitemap-Source': source,
     'X-HDT-Doc-Count': String(docCount),
     ...previewRobotsHeaders(request.url)
   };
 
   const response = new Response(xml, { status: 200, headers });
-  if (edgeCache && source === 'live') {
+  if (edgeCache && isFresh) {
     context.waitUntil(edgeCache.put(cacheKey, response.clone()));
+    const backupRes = new Response(xml, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400',
+        'X-HDT-Doc-Count': String(docCount),
+        ...previewRobotsHeaders(request.url)
+      }
+    });
+    context.waitUntil(edgeCache.put(staleCacheKey, backupRes));
   }
   return response;
 }
