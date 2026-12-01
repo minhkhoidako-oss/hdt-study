@@ -1,285 +1,770 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kho tài liệu HDT Study được lọc theo môn, kỳ thi và dạng tài liệu.">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://hdt-study.pages.dev/danh-muc.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Kho tài liệu | HDT Study</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="hdt-v23-ui.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kho tài liệu và tìm kiếm thông minh HDT Study theo từ khóa, môn học, khối lớp, kỳ thi và dạng tài liệu. Miễn phí, đồng bộ từ Google Sheets." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://hdt-study.pages.dev/danh-muc.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HDT Study" />
+  <meta property="og:title" content="Kho tài liệu &amp; Tìm kiếm | HDT Study" />
+  <meta property="og:description" content="Kho tài liệu và tìm kiếm thông minh HDT Study theo từ khóa, môn học, khối lớp, kỳ thi và dạng tài liệu. Miễn phí cho học sinh THPT." />
+  <meta property="og:url" content="https://hdt-study.pages.dev/danh-muc.html" />
+  <meta property="og:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kho tài liệu &amp; Tìm kiếm | HDT Study" />
+  <meta name="twitter:description" content="Tìm nhanh tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí theo môn học, lớp và kỳ thi." />
+  <meta name="twitter:image" content="https://hdt-study.pages.dev/og-hdt-study.png" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <link rel="manifest" href="site.webmanifest" />
+  <title>Kho tài liệu &amp; Tìm kiếm | HDT Study</title>
+  <script src="hdt-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="hdt-ecosystem.css" />
 </head>
-<body class="list-page v23-page">
-  <header class="header">
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <header class="header" id="header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="HDT Study">
-        <img class="brand-icon" src="hdt-logo-icon.png" alt="">
-        <span class="brand-copy"><strong>HDT Study</strong><small>TÀI LIỆU ÔN THI THPTQG MIỄN PHÍ</small></span>
+      <a class="brand" href="index.html" aria-label="HDT Study — Trang chủ">
+        <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" decoding="async" />
+        <span class="brand-copy">
+          <strong>HDT Study</strong>
+          <small>KHO HỌC LIỆU THPT MIỄN PHÍ</small>
+        </span>
       </a>
-      <nav class="desktop-nav">
-        <a href="index.html#tai-lieu">Tài liệu</a>
-        <a href="ky-thi.html">Đề thi & kỳ thi</a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="danh-muc.html" aria-current="page">Kho tài liệu</a>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
         <a href="mon-hoc.html">Môn học</a>
-        <a class="nav-course-link" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer"><span class="nav-course-dot"></span>Khóa học</a>
-        <a href="index.html#lo-trinh">Lộ trình</a>
-        <a href="index.html#goc-hoc">Góc học tập</a>
+        <a href="bai-viet.html">Góc học tập</a>
+        <a href="index.html#cong-dong">Cộng đồng</a>
       </nav>
-      <div class="nav-actions"><a class="zalo-btn" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo HDT <small>0976 366 683</small></a></div>
+
+      <div class="nav-actions">
+        <button class="nav-search-trigger" id="navSearchBtn" type="button" data-open-search aria-label="Tìm kiếm nhanh toàn trang (Ctrl+K)" title="Tìm kiếm nhanh (Ctrl+K)">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <span>Tìm nhanh</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="nav-library-link" href="tai-lieu-cua-toi.html" aria-label="Tài liệu của tôi" title="Tài liệu của tôi (Đã lưu &amp; Lịch sử)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16l-6-3.8-6 3.8v-16Z"/></svg><span class="nav-lib-text">Của tôi</span><span class="nav-badge-count" data-library-badge hidden>0</span></a>
+        <button class="btn-icon" id="themeToggle" type="button" data-theme-toggle aria-label="Chuyển giao diện sáng/tối" title="Đổi giao diện">
+          <span class="theme-ico"></span>
+        </button>
+        <a class="zalo-btn" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+          <span>Zalo HDT</span>
+        </a>
+        <button class="btn-icon menu-btn" id="menuBtn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="list-head">
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="mobile-drawer-head">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="34" height="34" />
+          <span class="brand-copy"><strong>HDT Study</strong><small>THPT · MIỄN PHÍ</small></span>
+        </a>
+        <button class="btn-icon" id="mobileDrawerClose" type="button" aria-label="Đóng menu">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer-body">
+        <nav class="drawer-nav" aria-label="Menu di động">
+          <a href="index.html">Trang chủ <span>→</span></a>
+          <a href="danh-muc.html">Kho tài liệu <span>→</span></a>
+          <a href="tai-lieu-cua-toi.html">Tài liệu của tôi <span>→</span></a>
+          <a href="ky-thi.html">Đề thi &amp; kỳ thi <span>→</span></a>
+          <a href="mon-hoc.html">Môn học THPT <span>→</span></a>
+          <a href="bai-viet.html">Góc học tập <span>→</span></a>
+          <a href="lien-he.html">Liên hệ &amp; Khóa học <span>→</span></a>
+        </nav>
+        <div class="drawer-footer-actions">
+          <button class="btn btn-secondary" type="button" data-theme-toggle>
+            <span class="theme-ico"></span>
+            <span class="theme-label">Giao diện</span>
+          </button>
+          <a class="btn btn-primary" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo HDT · 0976 366 683 ↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
       <div class="container">
-        <span class="hub-kicker"><i></i> KHO TÀI LIỆU HDT</span>
-        <h1 id="pageTitle">Tài liệu HDT Study</h1>
-        <p id="pageDesc">Lọc theo môn, kỳ thi và dạng tài liệu. Dữ liệu lấy trực tiếp từ Google Sheets.</p>
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="danh-muc.html">Kho tài liệu</a>
+          <span id="crumbSep" class="breadcrumb-sep" aria-hidden="true" hidden>/</span>
+          <span id="crumbCurrent" hidden></span>
+        </nav>
+        <span class="section-kicker">TÌM KIẾM THÔNG MINH · KHO TÀI LIỆU</span>
+        <h1 id="pageTitle">Kho tài liệu học tập miễn phí</h1>
+        <p class="page-hero-lead" id="pageDesc">Tìm nhanh theo tên tài liệu, môn học, lớp, kỳ thi và dạng bài. Toàn bộ học liệu luôn miễn phí và cập nhật liên tục.</p>
       </div>
     </section>
 
-    <section class="v23-section" style="padding-top:40px">
+    <section class="section" style="padding-top:28px">
       <div class="container">
-        <div class="v23-filter-panel">
-          <div class="v23-filter-row">
-            <span class="v23-filter-label">Dạng tài liệu</span>
-            <a href="#" class="v23-chip active" data-type="all">Tất cả</a>
-            <a href="#" class="v23-chip" data-type="Ôn nền">Ôn nền</a>
-            <a href="#" class="v23-chip" data-type="Chuyên đề">Chuyên đề</a>
-            <a href="#" class="v23-chip" data-type="Luyện đề">Luyện đề</a>
-            <a href="#" class="v23-chip" data-type="Đề thi">Đề thi</a>
+        <div class="library-controls" aria-label="Công cụ tìm kiếm và lọc nâng cao">
+          <div class="search-ac-wrap is-full" id="libSearchWrap">
+            <div class="hero-search" style="margin-top:0" role="search">
+              <span class="search-icon" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              </span>
+              <input id="libSearch" type="search" placeholder="Tìm: Toán 12, V-ACT, HSA, TSA, chuyên đề Vật Lý, đề thi thử..." autocomplete="off" spellcheck="false" aria-label="Tìm tài liệu trong kho" />
+              <button class="search-clear" id="libSearchClear" type="button" aria-label="Xóa từ khóa tìm kiếm" hidden>×</button>
+              <button class="search-submit" id="libSearchBtn" type="button">Tìm kiếm</button>
+            </div>
           </div>
-          <div class="v23-filter-row" style="margin-top:11px">
-            <span class="v23-filter-label">Trạng thái</span>
-            <a href="#" class="v23-chip active" data-bucket="all">Tất cả</a>
-            <a href="#" class="v23-chip" data-bucket="hot">HOT</a>
-            <a href="#" class="v23-chip" data-bucket="featured">Nổi bật</a>
+
+          <div class="library-select-grid">
+            <select class="select-field" id="filterGrade" aria-label="Lọc theo khối lớp">
+              <option value="all">Tất cả lớp</option>
+              <option value="12">Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+            <select class="select-field" id="filterSubject" aria-label="Lọc theo môn học">
+              <option value="">Tất cả môn</option>
+            </select>
+            <select class="select-field" id="filterExam" aria-label="Lọc theo kỳ thi">
+              <option value="">Tất cả kỳ thi</option>
+            </select>
+            <select class="select-field" id="sortSelect" aria-label="Sắp xếp kết quả">
+              <option value="relevance">Sắp xếp: Liên quan / Nổi bật</option>
+              <option value="latest">Mới nhất</option>
+              <option value="year">Theo năm (Mới → Cũ)</option>
+              <option value="az">Tên A → Z</option>
+              <option value="za">Tên Z → A</option>
+            </select>
+          </div>
+
+          <div class="filter-row" id="typeChips" role="group" aria-label="Lọc theo dạng tài liệu">
+            <button class="chip active" type="button" data-type="all">Tất cả dạng</button>
+            <button class="chip" type="button" data-type="Chuyên đề">Chuyên đề</button>
+            <button class="chip" type="button" data-type="Đề thi">Đề thi</button>
+            <button class="chip" type="button" data-type="Bài tập">Bài tập</button>
+            <button class="chip" type="button" data-type="Tổng ôn">Tổng ôn</button>
+            <button class="chip" type="button" data-type="Ôn tập">Ôn tập</button>
+            <button class="chip" type="button" data-type="Luyện đề">Luyện đề</button>
+            <button class="chip" type="button" data-type="Công thức">Công thức</button>
+          </div>
+
+          <div class="filter-row" style="justify-content:space-between">
+            <div class="filter-row" id="bucketChips" role="group" aria-label="Lọc theo trạng thái">
+              <button class="chip active" type="button" data-bucket="all">Tất cả trạng thái</button>
+              <button class="chip" type="button" data-bucket="hot">HOT</button>
+              <button class="chip" type="button" data-bucket="featured">Nổi bật</button>
+            </div>
+            <button class="summary-reset-btn" type="button" id="resetLibBtn" hidden>Đặt lại tất cả bộ lọc</button>
           </div>
         </div>
 
-        <div class="list-tools" style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px">
-          <div id="count" class="list-count">Đang tải tài liệu...</div>
-          <a class="v23-secondary" href="mon-hoc.html">← Môn học & kỳ thi</a>
+        <div class="search-summary-bar" id="libSummaryBar" hidden aria-live="polite"></div>
+        <div class="filter-restore-bar" id="filterRestoreBar" hidden aria-live="polite"></div>
+        <div class="filter-row" id="favSubjectBar" hidden style="margin:10px 0" aria-label="Môn học yêu thích của bạn"></div>
+
+        <!-- Interactive 5-Stage Reference Learning Path Panel -->
+        <section class="lp-panel" id="learningPathPanel" hidden aria-labelledby="lpHeading">
+          <div class="lp-head">
+            <div>
+              <span class="section-kicker">LỘ TRÌNH THAM KHẢO · KHÔNG KHÓA BƯỚC</span>
+              <h2 id="lpHeading">Học theo trình tự 5 bước tự nhiên</h2>
+              <p id="lpNote">Lộ trình tham khảo sắp xếp theo loại tài liệu hiện có — bạn có thể chọn học bất kỳ bước nào hoàn toàn miễn phí.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="closeLpBtn" type="button">✕ Ẩn lộ trình</button>
+          </div>
+          <div class="lp-steps" id="lpStepsGrid"></div>
+          <div data-hdt-exam-cta data-context="learning_path" data-compact="true" style="margin-top:14px"></div>
+        </section>
+
+        <div class="library-meta-bar">
+          <div id="count" class="library-count" aria-live="polite">Đang tải kho tài liệu...</div>
+          <div class="filter-row">
+            <button class="chip" id="toggleLpBtn" type="button" aria-expanded="false" aria-controls="learningPathPanel">🗺 Lộ trình 5 bước</button>
+            <div class="view-toggle" role="group" aria-label="Chế độ hiển thị danh sách">
+              <button class="view-toggle-btn is-active" type="button" data-view-mode="grid" aria-pressed="true">Lưới</button>
+              <button class="view-toggle-btn" type="button" data-view-mode="compact" aria-pressed="false">Danh sách</button>
+            </div>
+            <a class="chip" href="mon-hoc.html">← Theo môn học</a>
+            <a class="chip" href="ky-thi.html">Theo kỳ thi</a>
+          </div>
         </div>
-        <div id="listGrid" class="v23-list-grid"></div>
+
+        <div id="listGrid" class="resource-grid"></div>
+
+        <div class="section-actions-center" id="libLoadMoreWrap" hidden>
+          <button class="btn btn-secondary" id="libLoadMoreBtn" type="button">Xem thêm tài liệu →</button>
+        </div>
       </div>
     </section>
   </main>
 
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" loading="lazy" />
+          <span class="brand-copy"><strong>HDT Study</strong><small>THPT · FREE RESOURCES</small></span>
+        </a>
+        <p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí dành cho học sinh Việt Nam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Khám phá</h4>
+        <a href="danh-muc.html">Kho tài liệu</a>
+        <a href="tai-lieu-cua-toi.html">Tài liệu của tôi</a>
+        <a href="ky-thi.html">Đề thi &amp; kỳ thi</a>
+        <a href="mon-hoc.html">Môn học THPT</a>
+        <a href="bai-viet.html">Góc học tập</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cộng đồng &amp; Ủng hộ</h4>
+        <a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a>
+        <a href="index.html#cong-dong">Nhóm Zalo học tập</a>
+        <button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ &amp; Pháp lý</h4>
+        <a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="ban-quyen.html">Bản quyền</a>
+        <a href="chinh-sach-bao-mat.html">Bảo mật</a>
+        <a href="dieu-khoan.html">Điều khoản</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> HDT Study. All rights reserved.</span>
+      <span>Xây dựng cho học sinh Việt Nam.</span>
+    </div>
+  </footer>
+
+  <a class="floating-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo HDT">
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V13a3.5 3.5 0 0 1-3.5 3.5H12l-4 3v-3.1A3.5 3.5 0 0 1 5 13V6.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+    <span>Zalo</span>
+  </a>
+
   <script src="config.js"></script>
+  <script src="hdt-core.js"></script>
+  <script src="hdt-library.js"></script>
+  <script src="hdt-smart.js"></script>
+  <script src="hdt-search.js"></script>
   <script>
-    const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const normalize = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+    (function () {
+      'use strict';
+      const H = window.HDT;
+      const S = window.HDTSearch;
+      if (!H) return;
 
-    const parseCsv = t => {
-      const rows=[]; let row=[], cell='', q=false;
-      for(let i=0;i<t.length;i++){
-        const c=t[i],n=t[i+1];
-        if(c==='"'){ if(q && n==='"'){cell+='"';i++;} else q=!q; }
-        else if(c===','&&!q){row.push(cell);cell='';}
-        else if((c==='\n'||c==='\r')&&!q){
-          if(c==='\r'&&n==='\n') i++;
-          row.push(cell);cell='';
-          if(row.some(x=>x.trim())) rows.push(row);
-          row=[];
-        } else cell+=c;
-      }
-      if(cell!==''||row.length){row.push(cell);if(row.some(x=>x.trim()))rows.push(row);}
-      if(!rows.length)return[];
-      const h=rows[0].map(normalize);
-      return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
-    };
+      const PAGE_SIZE = 24;
+      const params = new URLSearchParams(location.search);
+      const state = {
+        q: params.get('q') || '',
+        grade: params.get('grade') || 'all',
+        subject: params.get('subject') ? H.normalizeSubject(params.get('subject')) : '',
+        exam: params.get('exam') ? (H.normalizeExamCode(params.get('exam')) || params.get('exam')) : '',
+        type: params.get('type') || 'all',
+        bucket: params.get('bucket') || 'all',
+        sort: params.get('sort') || 'relevance',
+        shown: PAGE_SIZE
+      };
 
-    const slug = v => String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90);
+      let docs = [];
+      let ac = null;
 
-    const params = new URLSearchParams(location.search);
-    const subject = params.get('subject') || '';
-    const exam = params.get('exam') || '';
-    let type = params.get('type') || 'all';
-    let bucket = 'all';
-    let data = [];
+      const elTitle = document.getElementById('pageTitle');
+      const elDesc = document.getElementById('pageDesc');
+      const elCrumbSep = document.getElementById('crumbSep');
+      const elCrumbCur = document.getElementById('crumbCurrent');
+      const elSearchWrap = document.getElementById('libSearchWrap');
+      const elSearch = document.getElementById('libSearch');
+      const elSearchClear = document.getElementById('libSearchClear');
+      const elSearchBtn = document.getElementById('libSearchBtn');
+      const elGrade = document.getElementById('filterGrade');
+      const elSubject = document.getElementById('filterSubject');
+      const elExam = document.getElementById('filterExam');
+      const elSort = document.getElementById('sortSelect');
+      const elReset = document.getElementById('resetLibBtn');
+      const elSummary = document.getElementById('libSummaryBar');
+      const elCount = document.getElementById('count');
+      const elGrid = document.getElementById('listGrid');
+      const elMoreWrap = document.getElementById('libLoadMoreWrap');
+      const elMoreBtn = document.getElementById('libLoadMoreBtn');
 
-    const pageTitle = document.getElementById('pageTitle');
-    const pageDesc = document.getElementById('pageDesc');
-    const grid = document.getElementById('listGrid');
-    const count = document.getElementById('count');
+      H.EXAMS.forEach(ex => {
+        const opt = document.createElement('option');
+        opt.value = ex.code;
+        opt.textContent = ex.name;
+        elExam.appendChild(opt);
+      });
 
-    const examNames = {
-      'tn-thpt':'Tài liệu ôn thi tốt nghiệp THPT',
-      'v-act':'Tài liệu ĐGNL ĐHQG-HCM (V-ACT)',
-      'hsa':'Tài liệu ĐGNL ĐHQGHN (HSA)',
-      'tsa':'Tài liệu ĐGTD – TSA',
-      'spt':'Tài liệu ĐGNL SPT – ĐH Sư phạm Hà Nội',
-      'hsca':'Tài liệu ĐGNL chuyên biệt H-SCA – ĐH Sư phạm TP.HCM'
-    };
-
-    function normalizeExamCode(value) {
-      const n = normalize(value).replace(/\s+/g,' ');
-      if (['tn-thpt','tn thpt','tn','thptqg','tot nghiep','tot nghiep thpt'].includes(n)) return 'tn-thpt';
-      if (['v-act','v act','vact','dgnl dhqg hcm','dhqg hcm'].includes(n)) return 'v-act';
-      if (['hsa','dgnl dhqg hn','dhqg hn'].includes(n)) return 'hsa';
-      if (['tsa','dgtd','danh gia tu duy','bach khoa ha noi'].includes(n)) return 'tsa';
-      if (['spt','dgnl spt','su pham ha noi','dai hoc su pham ha noi'].includes(n)) return 'spt';
-      if (['hsca','h sca','h-sca','hs-ca','dgnl chuyen biet','su pham tphcm','su pham thanh pho ho chi minh'].includes(n)) return 'hsca';
-      return '';
-    }
-
-    function rowExamCodes(r) {
-      const raw = [
-        r.exam || '',
-        r.examtype || '',
-        r.kythi || '',
-        r.kỳthi || ''
-      ].join(',');
-
-      return raw
-        .split(/[,;|/]+/)
-        .map(normalizeExamCode)
-        .filter(Boolean);
-    }
-
-    function typeMatches(value, wanted) {
-      const t = normalize(value);
-      const w = normalize(wanted);
-      if (w === 'all') return true;
-      if (w === 'on nen') return /on nen|nen tang|co ban/.test(t);
-      if (w === 'chuyen de') return /chuyen de|ly thuyet/.test(t);
-      if (w === 'luyen de') return /luyen de|thi thu|bo de/.test(t);
-      if (w === 'de thi') return /de thi|de tham khao|de minh hoa|de thi thu/.test(t);
-      return t === w;
-    }
-
-    function truthy(v) {
-      return ['true','1','yes','x','hot','featured','co','có'].includes(normalize(v));
-    }
-
-    function filterData() {
-      let d = data;
-
-      if (subject) {
-        d = d.filter(x => normalize(x.subject) === normalize(subject));
+      function populateSubjects(allDocs) {
+        const seen = new Set(H.SUBJECTS.map(s => s.name));
+        allDocs.forEach(d => { if (d.subject) seen.add(d.subject); });
+        elSubject.innerHTML = '<option value="">Tất cả môn</option>';
+        [...seen].forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          elSubject.appendChild(opt);
+        });
+        elSubject.value = state.subject;
       }
 
-      if (exam) {
-        d = d.filter(x => {
-          const codes = rowExamCodes(x);
-          if (codes.includes(exam)) return true;
+      function typeMatches(doc, wanted) {
+        const w = H.normalizeText(wanted);
+        if (!w || w === 'all') return true;
+        const t = H.normalizeText(doc.type);
+        const hay = H.normalizeText(`${doc.type} ${doc.title}`);
+        if (w === 'on nen') return /on nen|nen tang|co ban|tong on|cong thuc/.test(hay);
+        if (w === 'chuyen de') return /chuyen de/.test(t) || /chuyen de/.test(hay);
+        if (w === 'luyen de') return /luyen de|de thi|thi thu/.test(hay);
+        if (w === 'de thi') return /de thi|luyen de|thi thu|minh hoa|tham khao/.test(hay);
+        if (w === 'tong on') return /tong on|on tap/.test(t);
+        return t === w;
+      }
 
-          // fallback cho dữ liệu cũ nếu chưa có cột exam
-          const hay = normalize([x.title, x.desc, x.type, x.tags].filter(Boolean).join(' '));
-          return normalizeExamCode(hay) === exam;
+      function hasAnyFilter() {
+        return Boolean(
+          state.q.trim() ||
+          state.grade !== 'all' ||
+          state.subject ||
+          state.exam ||
+          state.type !== 'all' ||
+          state.bucket !== 'all'
+        );
+      }
+
+      function syncUrl() {
+        const p = new URLSearchParams();
+        if (state.q.trim()) p.set('q', state.q.trim());
+        if (state.grade !== 'all') p.set('grade', state.grade);
+        if (state.subject) p.set('subject', state.subject);
+        if (state.exam) p.set('exam', state.exam);
+        if (state.type !== 'all') p.set('type', state.type);
+        if (state.bucket !== 'all') p.set('bucket', state.bucket);
+        if (state.sort && state.sort !== 'relevance') p.set('sort', state.sort);
+        const qs = p.toString();
+        const nextUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
+        history.replaceState({}, '', nextUrl);
+        // Save last non-empty filter locally in sessionStorage for subtle 1-click restore (zero PII)
+        try {
+          if (state.grade !== 'all' || state.subject || state.exam || state.type !== 'all') {
+            sessionStorage.setItem('hdt_last_lib_filter_v1', JSON.stringify({
+              grade: state.grade, subject: state.subject, exam: state.exam, type: state.type
+            }));
+          }
+        } catch {}
+      }
+
+      function updateHeading() {
+        let heading = 'Kho tài liệu học tập miễn phí';
+        let desc = 'Tìm nhanh theo tên tài liệu, môn học, lớp, kỳ thi và dạng bài. Toàn bộ học liệu luôn miễn phí và cập nhật liên tục.';
+        let crumb = '';
+
+        if (state.q.trim()) {
+          heading = `Kết quả cho “${state.q.trim()}”`;
+          desc = 'Các tài liệu được sắp xếp theo mức độ liên quan cao nhất với từ khóa của bạn.';
+          crumb = `Tìm kiếm: ${state.q.trim()}`;
+        } else if (state.subject && state.exam && H.EXAM_MAP[state.exam]) {
+          heading = `Tài liệu ${state.subject} · ${H.EXAM_MAP[state.exam].short}`;
+          desc = `Danh sách tài liệu môn ${state.subject} thuộc kỳ thi ${H.EXAM_MAP[state.exam].name}.`;
+          crumb = `${state.subject} · ${H.EXAM_MAP[state.exam].short}`;
+        } else if (state.subject) {
+          heading = `Tài liệu môn ${state.subject}`;
+          desc = `Kho chuyên đề, bài tập, tổng ôn và đề thi môn ${state.subject} miễn phí.`;
+          crumb = state.subject;
+        } else if (state.exam && H.EXAM_MAP[state.exam]) {
+          heading = `Tài liệu ${H.EXAM_MAP[state.exam].name}`;
+          desc = H.EXAM_MAP[state.exam].desc;
+          crumb = H.EXAM_MAP[state.exam].short;
+        } else if (state.bucket === 'hot') {
+          heading = 'Tài liệu HOT trên HDT Study';
+          desc = 'Những tài liệu ôn thi được học sinh quan tâm và sử dụng nhiều nhất.';
+          crumb = 'Tài liệu HOT';
+        } else if (state.grade !== 'all') {
+          heading = `Tài liệu lớp ${state.grade}`;
+          desc = `Toàn bộ tài liệu ôn tập dành cho học sinh lớp ${state.grade}.`;
+          crumb = `Lớp ${state.grade}`;
+        }
+
+        elTitle.textContent = heading;
+        elDesc.textContent = desc;
+        document.title = `${heading} | HDT Study`;
+        elCrumbSep.hidden = !crumb;
+        elCrumbCur.hidden = !crumb;
+        elCrumbCur.textContent = crumb;
+      }
+
+      function syncControls() {
+        if (document.activeElement !== elSearch) elSearch.value = state.q;
+        elSearchClear.hidden = !state.q.trim();
+        elGrade.value = state.grade;
+        elSubject.value = state.subject;
+        elExam.value = state.exam;
+        elSort.value = state.sort;
+
+        document.querySelectorAll('#typeChips .chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.type === state.type);
+        });
+        document.querySelectorAll('#bucketChips .chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.bucket === state.bucket);
+        });
+        elReset.hidden = !hasAnyFilter();
+      }
+
+      function renderSummary(total) {
+        if (!hasAnyFilter()) {
+          elSummary.hidden = true;
+          elSummary.innerHTML = '';
+          return;
+        }
+
+        const pills = [];
+        if (state.q.trim()) pills.push(`<button class="active-filter-pill" type="button" data-rm="q">Từ khóa: “${H.escapeHtml(state.q.trim())}” <span class="pill-x">×</span></button>`);
+        if (state.grade !== 'all') pills.push(`<button class="active-filter-pill" type="button" data-rm="grade">Lớp ${H.escapeHtml(state.grade)} <span class="pill-x">×</span></button>`);
+        if (state.subject) pills.push(`<button class="active-filter-pill" type="button" data-rm="subject">Môn: ${H.escapeHtml(state.subject)} <span class="pill-x">×</span></button>`);
+        if (state.exam && H.EXAM_MAP[state.exam]) pills.push(`<button class="active-filter-pill" type="button" data-rm="exam">Kỳ thi: ${H.escapeHtml(H.EXAM_MAP[state.exam].short)} <span class="pill-x">×</span></button>`);
+        if (state.type !== 'all') pills.push(`<button class="active-filter-pill" type="button" data-rm="type">Dạng: ${H.escapeHtml(state.type)} <span class="pill-x">×</span></button>`);
+        if (state.bucket !== 'all') pills.push(`<button class="active-filter-pill" type="button" data-rm="bucket">${state.bucket === 'hot' ? 'HOT' : 'Nổi bật'} <span class="pill-x">×</span></button>`);
+
+        elSummary.hidden = false;
+        elSummary.innerHTML = `
+          <div class="search-summary-left">
+            <span class="search-summary-count">Tìm thấy ${total} tài liệu</span>
+            ${pills.join('')}
+          </div>
+          <div class="search-summary-actions">
+            <button class="summary-reset-btn" type="button" data-rm="all">Đặt lại tất cả</button>
+          </div>`;
+      }
+
+      function filteredDocs() {
+        let list = docs.filter(d => {
+          if (state.grade !== 'all' && String(d.grade) !== state.grade) return false;
+          if (state.subject && H.normalizeText(d.subject) !== H.normalizeText(state.subject)) return false;
+          if (state.exam && !(d.examCodes || []).includes(state.exam)) return false;
+          if (!typeMatches(d, state.type)) return false;
+          if (state.bucket === 'hot' && !d.hot) return false;
+          if (state.bucket === 'featured' && !d.featured) return false;
+          return true;
+        });
+
+        const hasQ = Boolean(H.normalizeText(state.q));
+        if (hasQ) {
+          list = (S && typeof S.search === 'function')
+            ? S.search(list, state.q)
+            : list.filter(d => H.normalizeText(`${d.title} ${d.subject} ${d.type} ${d.desc}`).includes(H.normalizeText(state.q)));
+        }
+        return H.sortDocuments(list, state.sort, hasQ);
+      }
+
+      function render() {
+        updateHeading();
+        syncControls();
+        syncUrl();
+
+        const list = filteredDocs();
+        renderSummary(list.length);
+        elCount.textContent = `${list.length} / ${docs.length} tài liệu phù hợp`;
+
+        if (!list.length) {
+          elMoreWrap.hidden = true;
+          elGrid.innerHTML = `
+            <div class="state-box">
+              <div class="state-ico" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              </div>
+              <h3>Không tìm thấy tài liệu khớp với bộ lọc hiện tại</h3>
+              <p>Thử nới lỏng bộ lọc hoặc chọn nhanh một từ khóa phổ biến bên dưới để khám phá kho học liệu.</p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+                <button class="chip" type="button" data-try-q="Toán 12">Toán 12</button>
+                <button class="chip" type="button" data-try-q="V-ACT">V-ACT</button>
+                <button class="chip" type="button" data-try-q="HSA">HSA</button>
+                <button class="chip" type="button" data-try-q="TSA">TSA</button>
+                <button class="chip" type="button" data-try-q="đề thi thử">Đề thi thử</button>
+              </div>
+              <button class="btn btn-primary" type="button" id="emptyResetBtn">Xem tất cả ${docs.length} tài liệu</button>
+            </div>`;
+          document.getElementById('emptyResetBtn')?.addEventListener('click', resetAll);
+          elGrid.querySelectorAll('[data-try-q]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              resetAll(false);
+              state.q = btn.dataset.tryQ || '';
+              elSearch.value = state.q;
+              if (S) S.addRecent(state.q);
+              render();
+            });
+          });
+          return;
+        }
+
+        const visible = list.slice(0, state.shown);
+        elGrid.innerHTML = visible.map(d => H.renderDocumentCard(d, { useModalOnIndex: false, query: state.q })).join('');
+
+        const remaining = list.length - visible.length;
+        elMoreWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          elMoreBtn.textContent = `Xem thêm (${remaining} tài liệu nữa) →`;
+        }
+      }
+
+      function resetAll(shouldRender) {
+        state.q = '';
+        state.grade = 'all';
+        state.subject = '';
+        state.exam = '';
+        state.type = 'all';
+        state.bucket = 'all';
+        state.sort = 'relevance';
+        state.shown = PAGE_SIZE;
+        elSearch.value = '';
+        if (shouldRender !== false) render();
+      }
+
+      // Attach Smart Search 2.0 Autocomplete
+      if (S && elSearch && elSearchWrap) {
+        ac = S.attachAutocomplete({
+          input: elSearch,
+          container: elSearchWrap,
+          getDocs: () => docs,
+          onSubmit: (val) => {
+            state.q = String(val || '').trim();
+            state.shown = PAGE_SIZE;
+            if (state.q.length >= 2) S.addRecent(state.q);
+            render();
+          }
         });
       }
 
-      if (type !== 'all') {
-        d = d.filter(x => typeMatches(x.type, type) || typeMatches(`${x.title} ${x.desc}`, type));
-      }
-
-      if (bucket === 'hot') d = d.filter(x => x.hot);
-      if (bucket === 'featured') d = d.filter(x => x.featured);
-
-      return d;
-    }
-
-    function render() {
-      const d = filterData();
-      count.textContent = `${d.length} tài liệu phù hợp`;
-
-      if (!d.length) {
-        const label = exam ? (examNames[exam] || 'kỳ thi này') : subject ? `môn ${subject}` : 'kho tài liệu';
-        grid.innerHTML = `
-          <div class="v23-empty" style="grid-column:1/-1">
-            <div class="v23-empty-icon">✦</div>
-            <h3>Kho này chưa có tài liệu phù hợp</h3>
-            <p>Hãy kiểm tra cột <strong>exam</strong> và <strong>type</strong> trong Google Sheets. Kỳ thi và loại tài liệu được lọc độc lập.</p>
-            <div class="v23-chips">
-              <a class="v23-chip link" href="mon-hoc.html">Môn học & kỳ thi</a>
-              <a class="v23-chip link" href="ky-thi.html">Đề thi & kỳ thi</a>
-              <a class="v23-chip link" href="danh-muc.html${exam ? `?exam=${encodeURIComponent(exam)}` : ''}">Tải lại bộ lọc</a>
-            </div>
-          </div>`;
-        return;
-      }
-
-      grid.innerHTML = d.map(x => `
-        <article class="v23-list-card">
-          <div class="v23-list-card-top">
-            <div class="v23-list-eyebrow">${esc(x.subject || 'Khác')} · Lớp ${esc(x.grade || '12')}</div>
-            <h3>${esc(x.title)}</h3>
-          </div>
-          <div class="v23-list-card-body">
-            <div class="v23-list-meta">
-              <span>${esc(x.type || 'Tài liệu')}</span>
-              ${x.hot ? '<span>HOT</span>' : ''}
-              ${x.featured ? '<span>NỔI BẬT</span>' : ''}
-            </div>
-            <p>${esc(x.desc || 'Tài liệu ôn tập miễn phí trên HDT Study.')}</p>
-            <a href="tai-lieu?slug=${encodeURIComponent(x.slug || slug(x.title))}">Xem chi tiết →</a>
-          </div>
-        </article>`).join('');
-    }
-
-    function syncChips() {
-      document.querySelectorAll('[data-type]').forEach(a => a.classList.toggle('active', a.dataset.type === (type || 'all')));
-      document.querySelectorAll('[data-bucket]').forEach(a => a.classList.toggle('active', a.dataset.bucket === bucket));
-    }
-
-    document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault(); type = a.dataset.type; syncChips(); render();
-    }));
-
-    document.querySelectorAll('[data-bucket]').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault(); bucket = a.dataset.bucket; syncChips(); render();
-    }));
-
-    if (subject) {
-      pageTitle.textContent = `Tài liệu ${subject}`;
-      pageDesc.textContent = 'Kho tài liệu được lọc theo môn học.';
-    } else if (exam) {
-      pageTitle.textContent = examNames[exam] || 'Tài liệu theo kỳ thi';
-      pageDesc.textContent = 'Chọn dạng tài liệu để học theo đúng mục tiêu: ôn nền, chuyên đề, luyện đề hoặc đề thi.';
-    }
-
-    async function init() {
-      try {
-        const sep = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
-        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}t=${Date.now()}`, {cache:'no-store'});
-        if (!res.ok) throw new Error('fetch');
-        const rows = parseCsv(await res.text());
-
-        data = rows.filter(r => r.title).map((r, i) => ({
-          id: r.id || i + 1,
-          title: r.title,
-          grade: r.grade || '12',
-          subject: r.subject || 'Khác',
-          type: r.type || r.category || 'Tài liệu',
-          desc: r.desc || r.description || '',
-          file: r.fileurl || r.fileUrl || r.url || '',
-          hot: truthy(r.hot),
-          featured: truthy(r.featured),
-          slug: r.slug || slug(r.title),
-          exam: r.exam || r.examtype || r.kythi || '',
-          tags: r.tags || ''
-        }));
-
-        syncChips();
+      let searchTimer = null;
+      elSearch.addEventListener('input', () => {
+        elSearchClear.hidden = !elSearch.value.trim();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = elSearch.value.trim();
+          state.shown = PAGE_SIZE;
+          render();
+        }, 100);
+      });
+      elSearch.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          state.q = elSearch.value.trim();
+          state.shown = PAGE_SIZE;
+          if (state.q.length >= 2 && S) S.addRecent(state.q);
+          ac?.close();
+          render();
+        }
+      });
+      elSearchBtn.addEventListener('click', () => {
+        state.q = elSearch.value.trim();
+        state.shown = PAGE_SIZE;
+        if (state.q.length >= 2 && S) S.addRecent(state.q);
+        ac?.close();
         render();
-      } catch (e) {
-        count.textContent = 'Không thể tải dữ liệu';
-        grid.innerHTML = `
-          <div class="v23-empty" style="grid-column:1/-1">
-            <div class="v23-empty-icon">!</div>
-            <h3>Chưa tải được Google Sheets</h3>
-            <p>Kiểm tra GOOGLE_SHEET_CSV_URL và trạng thái xuất bản CSV của sheet Documents.</p>
-          </div>`;
-      }
-    }
+      });
+      elSearchClear.addEventListener('click', () => {
+        state.q = '';
+        state.shown = PAGE_SIZE;
+        elSearch.value = '';
+        elSearch.focus();
+        render();
+        ac?.open();
+      });
 
-    init();
+      elGrade.addEventListener('change', () => { state.grade = elGrade.value; state.shown = PAGE_SIZE; render(); });
+      elSubject.addEventListener('change', () => { state.subject = elSubject.value; state.shown = PAGE_SIZE; render(); });
+      elExam.addEventListener('change', () => { state.exam = elExam.value; state.shown = PAGE_SIZE; render(); });
+      elSort.addEventListener('change', () => { state.sort = elSort.value; render(); });
+      elReset.addEventListener('click', () => resetAll(true));
+      elMoreBtn.addEventListener('click', () => { state.shown += PAGE_SIZE; render(); });
+
+      document.querySelectorAll('#typeChips .chip').forEach(btn => {
+        btn.addEventListener('click', () => { state.type = btn.dataset.type || 'all'; state.shown = PAGE_SIZE; render(); });
+      });
+      document.querySelectorAll('#bucketChips .chip').forEach(btn => {
+        btn.addEventListener('click', () => { state.bucket = btn.dataset.bucket || 'all'; state.shown = PAGE_SIZE; render(); });
+      });
+
+      elSummary.addEventListener('click', e => {
+        const btn = e.target.closest('[data-rm]');
+        if (!btn) return;
+        const k = btn.dataset.rm;
+        if (k === 'all') { resetAll(true); return; }
+        if (k === 'q') { state.q = ''; elSearch.value = ''; }
+        else if (k === 'grade') state.grade = 'all';
+        else if (k === 'subject') state.subject = '';
+        else if (k === 'exam') state.exam = '';
+        else if (k === 'type') state.type = 'all';
+        else if (k === 'bucket') state.bucket = 'all';
+        state.shown = PAGE_SIZE;
+        render();
+      });
+
+      function initFilterRestoreHint() {
+        const bar = document.getElementById('filterRestoreBar');
+        if (!bar || hasAnyFilter()) return;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem('hdt_last_lib_filter_v1') || 'null');
+          if (!saved || (saved.grade === 'all' && !saved.subject && !saved.exam && saved.type === 'all')) return;
+          const parts = [];
+          if (saved.grade && saved.grade !== 'all') parts.push(`Lớp ${saved.grade}`);
+          if (saved.subject) parts.push(saved.subject);
+          if (saved.exam && H.EXAM_MAP[saved.exam]) parts.push(H.EXAM_MAP[saved.exam].short);
+          if (saved.type && saved.type !== 'all') parts.push(saved.type);
+          if (!parts.length) return;
+          bar.hidden = false;
+          bar.innerHTML = `
+            <span>Bộ lọc gần nhất của bạn: <strong>${H.escapeHtml(parts.join(' · '))}</strong></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="chip active" type="button" id="applySavedFilterBtn">Khôi phục nhanh</button>
+              <button class="chip" type="button" id="dismissSavedFilterBtn" aria-label="Bỏ qua gợi ý">Bỏ qua</button>
+            </div>`;
+          document.getElementById('applySavedFilterBtn')?.addEventListener('click', () => {
+            state.grade = saved.grade || 'all';
+            state.subject = saved.subject || '';
+            state.exam = saved.exam || '';
+            state.type = saved.type || 'all';
+            state.shown = PAGE_SIZE;
+            bar.hidden = true;
+            render();
+          });
+          document.getElementById('dismissSavedFilterBtn')?.addEventListener('click', () => {
+            bar.hidden = true;
+            try { sessionStorage.removeItem('hdt_last_lib_filter_v1'); } catch {}
+          });
+        } catch {}
+      }
+
+      async function init() {
+        elGrid.innerHTML = H.renderSkeletonCards(6);
+        if (state.q.trim() && S) S.addRecent(state.q.trim());
+        const res = await H.fetchDocuments();
+        docs = res.data || [];
+        if (S) S.setDocs(docs);
+        populateSubjects(docs);
+        initFilterRestoreHint();
+        initSmartLibraryExtras();
+        render();
+        ac?.refresh();
+      }
+
+      // Upgrade 06.1: Compact View Toggle, Favorite Subject Chips & Reference Learning Path
+      function initSmartLibraryExtras() {
+        const SM = window.HDTSmart;
+        const favBar = document.getElementById('favSubjectBar');
+        const lpPanel = document.getElementById('learningPathPanel');
+        const lpToggle = document.getElementById('toggleLpBtn');
+        const lpClose = document.getElementById('closeLpBtn');
+        const lpSteps = document.getElementById('lpStepsGrid');
+        const lpNote = document.getElementById('lpNote');
+
+        // Compact/List View toggle
+        let viewMode = 'grid';
+        try { viewMode = localStorage.getItem('hdt_lib_view_v1') === 'compact' ? 'compact' : 'grid'; } catch {}
+        function applyViewMode(mode) {
+          viewMode = mode === 'compact' ? 'compact' : 'grid';
+          elGrid.classList.toggle('is-compact', viewMode === 'compact');
+          document.querySelectorAll('[data-view-mode]').forEach(btn => {
+            const on = btn.dataset.viewMode === viewMode;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          try { localStorage.setItem('hdt_lib_view_v1', viewMode); } catch {}
+        }
+        applyViewMode(viewMode);
+        document.querySelectorAll('[data-view-mode]').forEach(btn => {
+          btn.addEventListener('click', () => applyViewMode(btn.dataset.viewMode));
+        });
+
+        // Favorite Subjects quick chips from user preferences
+        if (SM && favBar) {
+          const prefs = SM.getPrefs();
+          if (prefs.enabled && prefs.subjects && prefs.subjects.length) {
+            favBar.hidden = false;
+            favBar.innerHTML = `<span style="font-size:12.5px;font-weight:700;color:var(--muted);align-self:center">Môn quan tâm:</span>` +
+              prefs.subjects.map(sub => `<button class="chip" type="button" data-fav-sub="${H.escapeHtml(sub)}">${H.escapeHtml(sub)}</button>`).join('');
+            favBar.addEventListener('click', e => {
+              const btn = e.target.closest('[data-fav-sub]');
+              if (!btn) return;
+              state.subject = btn.dataset.favSub || '';
+              state.shown = PAGE_SIZE;
+              render();
+              renderLp();
+            });
+          }
+        }
+
+        // Interactive 5-stage Learning Path panel
+        function renderLp() {
+          if (!SM || !lpSteps) return;
+          const lp = SM.buildLearningPath(docs, {
+            subject: state.subject,
+            exam: state.exam,
+            grade: state.grade
+          });
+          if (lpNote) {
+            const scopeLabel = [state.subject, state.grade !== 'all' ? `Lớp ${state.grade}` : '', state.exam && H.EXAM_MAP[state.exam] ? H.EXAM_MAP[state.exam].short : ''].filter(Boolean).join(' · ') || 'Toàn bộ kho';
+            lpNote.textContent = `${scopeLabel} (${lp.totalDocs} tài liệu) — ${lp.note}`;
+          }
+          lpSteps.innerHTML = lp.stages.map(st => `
+            <button class="lp-step${state.type === st.filterType ? ' is-active' : ''}" type="button" data-lp-type="${H.escapeHtml(st.filterType)}">
+              <span class="lp-step-num"><span>Bước ${st.step}</span><span>${st.count} tài liệu</span></span>
+              <strong>${H.escapeHtml(st.title)}</strong>
+              <small>${H.escapeHtml(st.desc)}</small>
+            </button>`).join('');
+        }
+
+        lpSteps?.addEventListener('click', e => {
+          const btn = e.target.closest('[data-lp-type]');
+          if (!btn) return;
+          const t = btn.dataset.lpType || 'all';
+          state.type = state.type === t ? 'all' : t;
+          state.shown = PAGE_SIZE;
+          render();
+          renderLp();
+        });
+
+        const toggleLp = (open) => {
+          if (!lpPanel) return;
+          lpPanel.hidden = !open;
+          lpToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) renderLp();
+        };
+        lpToggle?.addEventListener('click', () => toggleLp(lpPanel.hidden));
+        lpClose?.addEventListener('click', () => toggleLp(false));
+        elGrade.addEventListener('change', () => { if (!lpPanel.hidden) renderLp(); });
+        elSubject.addEventListener('change', () => { if (!lpPanel.hidden) renderLp(); });
+        elExam.addEventListener('change', () => { if (!lpPanel.hidden) renderLp(); });
+
+        if (params.get('lp') === '1') toggleLp(true);
+      }
+
+      init();
+    })();
   </script>
+  <script src="hdt-ecosystem.js"></script>
+  <script src="hdt-pwa.js"></script>
+  <script src="hdt-donate.js"></script>
 </body>
 </html>

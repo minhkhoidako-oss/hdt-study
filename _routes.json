@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "include": [
+    "/sitemap.xml",
+    "/tai-lieu",
+    "/tai-lieu.html",
+    "/tai-lieu/*",
+    "/hoc-lieu/*",
+    "/bai-viet",
+    "/bai-viet.html"
+  ],
+  "exclude": [
+    "/*.css",
+    "/*.js",
+    "/*.png",
+    "/*.svg",
+    "/*.ico",
+    "/*.json",
+    "/*.webmanifest"
+  ]
+}

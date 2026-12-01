@@ -1,0 +1,1117 @@
+/* ==========================================================================
+   HDT Study V2.0 — HDT Ecosystem 2.0 Stylesheet
+   Header Ecosystem Switcher · Mobile Drawer Card · Contextual Exam CTA · Info Modal
+   Token-driven · Light & Dark Mode · Mobile-first · Reduced Motion Accessible
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Header Brand + Ecosystem Switcher Layout (Zero-Crowding Header Fit)
+   -------------------------------------------------------------------------- */
+.hdt-eco-brand-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Gentle spacing balance on desktop when switcher is mounted in .nav-wrap */
+.nav-wrap.hdt-has-eco-switcher {
+  gap: 8px;
+}
+
+.nav-wrap.hdt-has-eco-switcher .brand {
+  gap: 9px;
+}
+
+.nav-wrap.hdt-has-eco-switcher .brand-copy small {
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+}
+
+.nav-wrap.hdt-has-eco-switcher .desktop-nav {
+  gap: 2px;
+}
+
+.nav-wrap.hdt-has-eco-switcher .desktop-nav > a,
+.nav-wrap.hdt-has-eco-switcher .nav-dropdown-trigger {
+  padding: 0 8px;
+  font-size: 13.5px;
+}
+
+.nav-wrap.hdt-has-eco-switcher .nav-actions {
+  gap: 6px;
+}
+
+.nav-wrap.hdt-has-eco-switcher .nav-actions .zalo-btn {
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 1360px) and (min-width: 1081px) {
+  .nav-wrap .nav-actions .zalo-btn,
+  .nav-wrap .brand-copy small {
+    display: none;
+  }
+}
+
+@media (max-width: 1260px) and (min-width: 1081px) {
+  .nav-wrap .nav-search-trigger kbd {
+    display: none;
+  }
+}
+
+/* Switcher Container & Trigger */
+.hdt-eco-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hdt-eco-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #ffffff);
+  color: var(--ink-2, #334155);
+  font-family: var(--font-body, "Be Vietnam Pro", system-ui, sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
+  transition: background-color var(--t-fast, 150ms) var(--ease, ease),
+              border-color var(--t-fast, 150ms) var(--ease, ease),
+              color var(--t-fast, 150ms) var(--ease, ease),
+              box-shadow var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-trigger:hover {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand-border, #bfdbfe);
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-trigger:focus-visible {
+  outline: 2px solid var(--brand, #1d4ed8);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring, 0 0 0 3px rgba(29, 78, 216, 0.28));
+}
+
+.hdt-eco-switcher.is-open .hdt-eco-trigger {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand, #1d4ed8);
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-trigger-grid {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex: none;
+  fill: currentColor;
+}
+
+.hdt-eco-trigger-chev {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+  transition: transform var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-switcher.is-open .hdt-eco-trigger-chev {
+  transform: rotate(180deg);
+}
+
+/* Compact icon-only switcher on medium desktop (to protect nav width) & small screens */
+@media (max-width: 1240px) and (min-width: 1081px) {
+  .hdt-eco-trigger {
+    width: 36px;
+    padding: 0;
+  }
+  .hdt-eco-trigger-label,
+  .hdt-eco-trigger-chev {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hdt-eco-brand-slot {
+    gap: 7px;
+  }
+  .hdt-eco-trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .hdt-eco-trigger-label,
+  .hdt-eco-trigger-chev {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Ecosystem Switcher Dropdown Panel
+   -------------------------------------------------------------------------- */
+.hdt-eco-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 364px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: var(--radius-lg, 18px);
+  background: var(--surface-elevated, var(--surface, #ffffff));
+  border: 1px solid var(--line-strong, #cbd5e1);
+  box-shadow: var(--shadow-lg, 0 22px 54px rgba(15, 23, 42, 0.14));
+  color: var(--ink, #0f172a);
+  z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.985);
+  transform-origin: top left;
+  transition: opacity var(--t-fast, 150ms) var(--ease, ease),
+              transform var(--t-fast, 150ms) var(--ease, ease),
+              visibility var(--t-fast, 150ms);
+}
+
+.hdt-eco-switcher.is-align-right .hdt-eco-menu {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+
+.hdt-eco-switcher.is-open .hdt-eco-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 640px) {
+  .hdt-eco-menu {
+    position: fixed;
+    top: calc(var(--header-h, 60px) + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - var(--header-h, 60px) - 24px);
+    overflow-y: auto;
+    transform-origin: top center;
+  }
+  .hdt-eco-switcher.is-align-right .hdt-eco-menu {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+.hdt-eco-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+}
+
+.hdt-eco-menu-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+
+.hdt-eco-menu-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+}
+
+.hdt-eco-platform-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Platform Cards inside Dropdown */
+.hdt-eco-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f1f5f9);
+  color: var(--ink, #0f172a);
+  text-decoration: none;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  transition: border-color var(--t-fast, 150ms) var(--ease, ease),
+              background-color var(--t-fast, 150ms) var(--ease, ease),
+              box-shadow var(--t-fast, 150ms) var(--ease, ease),
+              transform var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-card.is-current {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand-border, #bfdbfe);
+}
+
+.hdt-eco-card-btn {
+  cursor: pointer;
+}
+
+.hdt-eco-card-btn:hover {
+  border-color: var(--brand, #1d4ed8);
+  background: var(--surface, #ffffff);
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(15, 23, 42, 0.06));
+  transform: translateY(-1px);
+}
+
+.hdt-eco-card-btn:focus-visible,
+.hdt-eco-quick-link:focus-visible,
+.hdt-eco-foot-link:focus-visible {
+  outline: 2px solid var(--brand, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.hdt-eco-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hdt-eco-app-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #ffffff;
+}
+
+.hdt-eco-app-ico.is-study {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.24);
+}
+
+.hdt-eco-app-ico.is-exam {
+  background: linear-gradient(135deg, #4f46e5, #0891b2);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22);
+}
+
+.hdt-eco-app-ico svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hdt-eco-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hdt-eco-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hdt-eco-card-title {
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink, #0f172a);
+}
+
+.hdt-eco-card-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-2, #334155);
+}
+
+/* Status Badges */
+.hdt-eco-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full, 999px);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hdt-eco-badge.is-active {
+  background: var(--success-soft, #ecfdf5);
+  color: var(--success, #059669);
+  border: 1px solid rgba(5, 150, 105, 0.24);
+}
+
+.hdt-eco-badge.is-active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hdt-eco-badge.is-soon {
+  background: var(--warning-soft, #fffbeb);
+  color: var(--warning, #d97706);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.hdt-eco-badge.is-live {
+  background: var(--brand, #1d4ed8);
+  color: #ffffff;
+}
+
+/* Quick Links inside HDT Study Card */
+.hdt-eco-quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--brand-border, #bfdbfe);
+}
+
+.hdt-eco-quick-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs, 8px);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e2e8f0);
+  color: var(--ink-2, #334155);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color var(--t-fast, 150ms) var(--ease, ease),
+              color var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-quick-link:hover {
+  border-color: var(--brand, #1d4ed8);
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-card-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-strong, #cbd5e1);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand, #1d4ed8);
+}
+
+/* Switcher Footer (Community + Course Consultation) */
+.hdt-eco-menu-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hdt-eco-foot-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hdt-eco-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-full, 999px);
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f1f5f9);
+  color: var(--ink-2, #334155);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-fast, 150ms) var(--ease, ease),
+              border-color var(--t-fast, 150ms) var(--ease, ease),
+              color var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-foot-link:hover {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand-border, #bfdbfe);
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-foot-link.is-consult {
+  background: var(--zalo-soft, #eff8ff);
+  border-color: var(--zalo-border, #bae0ff);
+  color: var(--zalo, #0068c9);
+}
+
+.hdt-eco-foot-link.is-consult:hover {
+  border-color: var(--zalo, #0068c9);
+}
+
+.hdt-eco-foot-link svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Mobile Drawer Compact Ecosystem Block
+   -------------------------------------------------------------------------- */
+.hdt-eco-drawer-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hdt-eco-drawer-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.hdt-eco-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f1f5f9);
+  color: var(--ink, #0f172a);
+  font-family: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast, 150ms) var(--ease, ease),
+              background-color var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-drawer-item.is-current {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand-border, #bfdbfe);
+}
+
+.hdt-eco-drawer-item:hover {
+  border-color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-drawer-item:focus-visible {
+  outline: 2px solid var(--brand, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.hdt-eco-drawer-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.hdt-eco-drawer-meta .hdt-eco-app-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.hdt-eco-drawer-meta .hdt-eco-app-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hdt-eco-drawer-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hdt-eco-drawer-text strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  line-height: 1.2;
+}
+
+.hdt-eco-drawer-text small {
+  font-size: 11px;
+  color: var(--muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   4. Contextual Exam Discovery CTA Card (renderExamCta)
+   -------------------------------------------------------------------------- */
+.hdt-exam-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg, 18px);
+  border: 1px solid var(--brand-border, #bfdbfe);
+  background:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(2, 132, 199, 0.08), transparent 65%),
+    linear-gradient(135deg, var(--surface, #ffffff) 0%, var(--surface-tint, #f4f8ff) 100%);
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(15, 23, 42, 0.05));
+  color: var(--ink, #0f172a);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .hdt-exam-cta {
+  background:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(34, 211, 238, 0.12), transparent 65%),
+    linear-gradient(135deg, var(--surface, #0f172a) 0%, var(--surface-2, #162033) 100%);
+  border-color: var(--brand-border, rgba(96, 165, 250, 0.3));
+}
+
+.hdt-exam-cta-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hdt-exam-cta-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: linear-gradient(135deg, #4f46e5, #0891b2);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+}
+
+.hdt-exam-cta-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hdt-exam-cta-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.hdt-exam-cta-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.hdt-exam-cta-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-exam-cta-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--ink, #0f172a);
+}
+
+.hdt-exam-cta-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2, #334155);
+  max-width: 64ch;
+}
+
+.hdt-exam-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.hdt-exam-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--brand, #1d4ed8);
+  background: var(--brand, #1d4ed8);
+  color: #ffffff;
+  font-family: var(--font-body, "Be Vietnam Pro", system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.2);
+  transition: background-color var(--t-fast, 150ms) var(--ease, ease),
+              border-color var(--t-fast, 150ms) var(--ease, ease),
+              transform var(--t-fast, 150ms) var(--ease, ease),
+              box-shadow var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-exam-cta-btn:hover {
+  background: var(--brand-hover, #1e40af);
+  border-color: var(--brand-hover, #1e40af);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+}
+
+.hdt-exam-cta-btn.is-soon-btn {
+  background: var(--surface, #ffffff);
+  color: var(--brand, #1d4ed8);
+  border-color: var(--brand-border, #bfdbfe);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
+}
+
+.hdt-exam-cta-btn.is-soon-btn:hover {
+  background: var(--brand-soft, #eff6ff);
+  border-color: var(--brand, #1d4ed8);
+}
+
+.hdt-exam-cta-btn:focus-visible {
+  outline: 2px solid var(--brand, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.hdt-exam-cta-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Compact CTA variant (for sidebars, detail pages, workspace) */
+.hdt-exam-cta.is-compact {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.hdt-exam-cta.is-compact .hdt-exam-cta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.hdt-exam-cta.is-compact .hdt-exam-cta-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hdt-exam-cta.is-compact .hdt-exam-cta-title {
+  font-size: 14.5px;
+}
+
+.hdt-exam-cta.is-compact .hdt-exam-cta-desc {
+  font-size: 12.5px;
+}
+
+.hdt-exam-cta.is-compact .hdt-exam-cta-actions,
+.hdt-exam-cta.is-compact .hdt-exam-cta-btn {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .hdt-exam-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+  }
+  .hdt-exam-cta-actions,
+  .hdt-exam-cta-btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. HDT Exam Info Modal (Lightweight Accessible Dialog + Mobile Sheet)
+   -------------------------------------------------------------------------- */
+.hdt-eco-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(7, 13, 25, 0.64);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.hdt-eco-modal-backdrop.is-open {
+  display: flex;
+}
+
+.hdt-eco-modal {
+  position: relative;
+  width: min(540px, 100%);
+  max-height: min(88vh, 720px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--radius-xl, 24px);
+  border: 1px solid var(--line-strong, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #0f172a);
+  box-shadow: var(--shadow-lg, 0 22px 54px rgba(15, 23, 42, 0.25));
+  font-family: var(--font-body, "Be Vietnam Pro", system-ui, sans-serif);
+  animation: hdtEcoModalIn var(--t-base, 220ms) var(--ease, ease);
+}
+
+@keyframes hdtEcoModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hdt-eco-modal-handle {
+  display: none;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--line-strong, #cbd5e1);
+  margin: 0 auto 14px;
+}
+
+.hdt-eco-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface-2, #f1f5f9);
+  color: var(--ink-2, #334155);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--t-fast, 150ms) var(--ease, ease),
+              color var(--t-fast, 150ms) var(--ease, ease),
+              background-color var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-modal-close:hover {
+  border-color: var(--brand, #1d4ed8);
+  color: var(--brand, #1d4ed8);
+}
+
+.hdt-eco-modal-close:focus-visible,
+.hdt-eco-modal a:focus-visible,
+.hdt-eco-modal button:focus-visible {
+  outline: 2px solid var(--brand, #1d4ed8);
+  outline-offset: 2px;
+}
+
+.hdt-eco-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-right: 36px;
+}
+
+.hdt-eco-modal-head .hdt-eco-app-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+.hdt-eco-modal-head .hdt-eco-app-ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hdt-eco-modal-title {
+  margin: 5px 0 0;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--ink, #0f172a);
+}
+
+.hdt-eco-modal-lead {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-2, #334155);
+}
+
+.hdt-eco-modal-points {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  background: var(--surface-2, #f1f5f9);
+  border: 1px solid var(--line, #e2e8f0);
+  display: grid;
+  gap: 8px;
+}
+
+.hdt-eco-modal-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-2, #334155);
+}
+
+.hdt-eco-modal-points li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand-soft, #eff6ff);
+  color: var(--brand, #1d4ed8);
+  font-size: 11px;
+  font-weight: 800;
+  flex: none;
+  margin-top: 1px;
+}
+
+.hdt-eco-modal-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+  margin: 0 0 8px;
+}
+
+.hdt-eco-modal-comm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hdt-eco-modal-comm a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line-strong, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #0f172a);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color var(--t-fast, 150ms) var(--ease, ease),
+              color var(--t-fast, 150ms) var(--ease, ease),
+              background-color var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-modal-comm a:hover {
+  border-color: var(--brand, #1d4ed8);
+  color: var(--brand, #1d4ed8);
+  background: var(--brand-soft, #eff6ff);
+}
+
+.hdt-eco-modal-comm svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.hdt-eco-modal-study-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #e2e8f0);
+}
+
+.hdt-eco-modal-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--brand, #1d4ed8);
+  background: var(--brand, #1d4ed8);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+  transition: background-color var(--t-fast, 150ms) var(--ease, ease),
+              transform var(--t-fast, 150ms) var(--ease, ease);
+}
+
+.hdt-eco-modal-primary:hover {
+  background: var(--brand-hover, #1e40af);
+  transform: translateY(-1px);
+}
+
+.hdt-eco-modal-note {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted, #64748b);
+}
+
+@media (max-width: 560px) {
+  .hdt-eco-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .hdt-eco-modal {
+    width: 100%;
+    max-height: 88vh;
+    padding: 14px 18px max(22px, env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .hdt-eco-modal-handle {
+    display: block;
+  }
+  .hdt-eco-modal-comm {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Dark Mode Refinements
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .hdt-eco-menu {
+  background: var(--surface-elevated, #17233a);
+  border-color: var(--line-strong, #334155);
+}
+
+[data-theme="dark"] .hdt-eco-card-btn:hover {
+  background: var(--surface, #0f172a);
+}
+
+[data-theme="dark"] .hdt-eco-quick-link {
+  background: var(--surface, #0f172a);
+}
+
+[data-theme="dark"] .hdt-exam-cta-btn.is-soon-btn {
+  background: var(--surface-2, #162033);
+  color: var(--brand-hover, #60a5fa);
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced Motion Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hdt-eco-trigger,
+  .hdt-eco-trigger-chev,
+  .hdt-eco-menu,
+  .hdt-eco-card,
+  .hdt-eco-quick-link,
+  .hdt-eco-foot-link,
+  .hdt-eco-drawer-item,
+  .hdt-exam-cta-btn,
+  .hdt-eco-modal,
+  .hdt-eco-modal-close,
+  .hdt-eco-modal-comm a,
+  .hdt-eco-modal-primary {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

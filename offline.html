@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <title>Đang ngoại tuyến | HDT Study</title>
+  <script src="/hdt-theme.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root {
+      --off-bg: var(--bg, #f8fafc);
+      --off-surface: var(--surface, #ffffff);
+      --off-surface-2: var(--surface-2, #f1f5f9);
+      --off-ink: var(--ink, #0f172a);
+      --off-ink-2: var(--ink-2, #334155);
+      --off-muted: var(--muted, #64748b);
+      --off-line: var(--line, #e2e8f0);
+      --off-brand: var(--brand, #1d4ed8);
+      --off-brand-hover: var(--brand-hover, #1e40af);
+      --off-brand-soft: var(--brand-soft, #eff6ff);
+      --off-success: var(--success, #059669);
+      --off-success-soft: var(--success-soft, #ecfdf5);
+      --off-warning: var(--warning, #d97706);
+      --off-warning-soft: var(--warning-soft, #fffbeb);
+      --off-radius: var(--radius-lg, 18px);
+      --off-shadow: var(--shadow-md, 0 12px 28px rgba(15, 23, 42, 0.08));
+    }
+    [data-theme="dark"] {
+      --off-bg: var(--bg, #070d19);
+      --off-surface: var(--surface, #0f172a);
+      --off-surface-2: var(--surface-2, #162033);
+      --off-ink: var(--ink, #f1f5f9);
+      --off-ink-2: var(--ink-2, #cbd5e1);
+      --off-muted: var(--muted, #94a3b8);
+      --off-line: var(--line, #1e293b);
+      --off-brand: var(--brand, #3b82f6);
+      --off-brand-hover: var(--brand-hover, #60a5fa);
+      --off-brand-soft: var(--brand-soft, rgba(59, 130, 246, 0.14));
+      --off-success: var(--success, #34d399);
+      --off-success-soft: var(--success-soft, rgba(16, 185, 129, 0.14));
+      --off-warning: var(--warning, #fbbf24);
+      --off-warning-soft: var(--warning-soft, rgba(245, 158, 11, 0.14));
+      --off-shadow: var(--shadow-md, 0 16px 36px rgba(0, 0, 0, 0.48));
+    }
+    * { box-sizing: border-box; }
+    body.offline-page {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--off-bg);
+      color: var(--off-ink);
+      font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+      line-height: 1.6;
+    }
+    .offline-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .offline-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--off-surface);
+      border: 1px solid var(--off-line);
+      border-radius: var(--off-radius);
+      box-shadow: var(--off-shadow);
+      padding: 32px;
+    }
+    .offline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .offline-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--off-ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .offline-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: block;
+    }
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--off-warning-soft);
+      color: var(--off-warning);
+      border: 1px solid color-mix(in srgb, var(--off-warning) 28%, transparent);
+    }
+    .offline-badge.is-online {
+      background: var(--off-success-soft);
+      color: var(--off-success);
+      border-color: color-mix(in srgb, var(--off-success) 30%, transparent);
+    }
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .offline-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--off-brand-soft);
+      color: var(--off-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .offline-icon-wrap svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .offline-card h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      line-height: 1.25;
+      color: var(--off-ink);
+    }
+    .offline-lead {
+      margin: 0 0 20px;
+      color: var(--off-ink-2);
+      font-size: 0.98rem;
+    }
+    .offline-notice {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--off-surface-2);
+      border: 1px solid var(--off-line);
+      color: var(--off-ink-2);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+    .offline-notice strong {
+      color: var(--off-ink);
+    }
+    .offline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .off-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+    .off-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring, 0 0 0 3px rgba(29, 78, 216, 0.3));
+    }
+    .off-btn-primary {
+      background: var(--off-brand);
+      color: #ffffff;
+    }
+    .off-btn-primary:hover {
+      background: var(--off-brand-hover);
+    }
+    .off-btn-secondary {
+      background: var(--off-surface-2);
+      color: var(--off-ink);
+      border-color: var(--off-line);
+    }
+    .off-btn-secondary:hover {
+      border-color: var(--off-brand);
+      color: var(--off-brand);
+    }
+    .off-btn-ghost {
+      background: transparent;
+      color: var(--off-muted);
+      border-color: var(--off-line);
+    }
+    .off-btn-ghost:hover {
+      color: var(--off-ink);
+      background: var(--off-surface-2);
+    }
+    .offline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      border-top: 1px solid var(--off-line);
+      padding-top: 20px;
+    }
+    .offline-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--off-line);
+      background: var(--off-bg);
+    }
+    .offline-box h2 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .offline-box.is-ready h2 { color: var(--off-success); }
+    .offline-box.is-online-only h2 { color: var(--off-muted); }
+    .offline-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--off-ink-2);
+      font-size: 0.88rem;
+    }
+    .offline-box li + li {
+      margin-top: 4px;
+    }
+    @media (max-width: 600px) {
+      .offline-card { padding: 22px 18px; }
+      .offline-grid { grid-template-columns: 1fr; }
+      .off-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="offline-page">
+  <main class="offline-shell">
+    <section class="offline-card" aria-labelledby="offlineTitle">
+      <div class="offline-top">
+        <a class="offline-brand" href="/">
+          <img src="/hdt-logo-sm.png" alt="Logo HDT Study" width="36" height="36" />
+          <span>HDT Study</span>
+        </a>
+        <span class="offline-badge" id="netStatusBadge" role="status" aria-live="polite">
+          <span class="offline-dot" aria-hidden="true"></span>
+          <span id="netStatusText">Đang ngoại tuyến</span>
+        </span>
+      </div>
+
+      <div class="offline-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 8.82a15.9 15.9 0 0 1 20 0" />
+          <path d="M5.5 12.6a10.9 10.9 0 0 1 13 0" />
+          <path d="M9 16.3a6 6 0 0 1 6 0" />
+          <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none" />
+          <path d="M3 3l18 18" />
+        </svg>
+      </div>
+
+      <h1 id="offlineTitle">Hiện chưa có kết nối mạng</h1>
+      <p class="offline-lead">
+        Trang bạn vừa mở cần kết nối Internet để tải dữ liệu trực tiếp. Bạn vẫn có thể tiếp tục ôn tập trong Góc học tập cá nhân ngay lúc này.
+      </p>
+
+      <div class="offline-notice" role="note">
+        <strong>Lưu ý minh bạch:</strong> Kế hoạch học tập, Lịch học, Bộ sưu tập cá nhân và Pomodoro vẫn dùng được khi ngoại tuyến; tệp PDF trực tuyến và cập nhật kho tài liệu cần kết nối mạng.
+      </div>
+
+      <div class="offline-actions">
+        <a class="off-btn off-btn-primary" href="/tai-lieu-cua-toi.html">
+          Mở Góc học tập của tôi (Hoạt động offline)
+        </a>
+        <button class="off-btn off-btn-secondary" id="retryBtn" type="button">
+          Thử tải lại
+        </button>
+        <a class="off-btn off-btn-ghost" href="/">
+          Về trang chủ
+        </a>
+      </div>
+
+      <div class="offline-grid">
+        <div class="offline-box is-ready">
+          <h2>Hoạt động khi ngoại tuyến</h2>
+          <ul>
+            <li>Kế hoạch học tập &amp; danh sách mục tiêu</li>
+            <li>Lịch học cá nhân và Bộ sưu tập đã lưu</li>
+            <li>Đồng hồ Pomodoro HDT Focus &amp; thống kê</li>
+          </ul>
+        </div>
+        <div class="offline-box is-online-only">
+          <h2>Cần kết nối mạng</h2>
+          <ul>
+            <li>Xem và tải tệp PDF trực tuyến từ Google Drive</li>
+            <li>Cập nhật danh sách tài liệu mới từ kho dữ liệu</li>
+            <li>Mở các trang chi tiết học liệu hoặc bài viết trực tuyến</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var retryBtn = document.getElementById('retryBtn');
+      var badge = document.getElementById('netStatusBadge');
+      var statusText = document.getElementById('netStatusText');
+
+      function syncOnlineState() {
+        var online = navigator.onLine !== false;
+        if (badge && statusText) {
+          badge.classList.toggle('is-online', online);
+          statusText.textContent = online ? 'Đã có mạng trở lại' : 'Đang ngoại tuyến';
+        }
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          window.location.reload();
+        });
+      }
+
+      window.addEventListener('online', syncOnlineState);
+      window.addEventListener('offline', syncOnlineState);
+      syncOnlineState();
+    })();
+  </script>
+</body>
+</html>
