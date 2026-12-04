@@ -4,30 +4,31 @@
    ========================================================================== */
 
 :root {
-  /* Color Palette — HDT Signature (Navy · Royal Blue · Cyan · Slate) */
-  --bg: #f8fafc;
+  /* Color Palette — Official HDT Brand Identity (Deep Navy · Royal Blue · Electric Cyan · Ice White) */
+  --bg: #f5f8fc;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --surface-tint: #f4f8ff;
+  --surface-2: #edf2f9;
+  --surface-tint: #eef5ff;
   --surface-elevated: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.86);
+  --header-bg: rgba(255, 255, 255, 0.88);
 
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --muted: #64748b;
-  --muted-2: #475569;
+  --ink: #081d49;
+  --ink-2: #334866;
+  --muted: #526582;
+  --muted-2: #3b4f70;
 
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --line: #dde6f2;
+  --line-strong: #bfd0e6;
 
-  --brand: #1d4ed8;
-  --brand-hover: #1e40af;
-  --brand-2: #0284c7;
-  --brand-soft: #eff6ff;
-  --brand-border: #bfdbfe;
+  --brand: #1454e8;
+  --brand-hover: #1044bf;
+  --brand-2: #0095c8;
+  --brand-cyan: #00bfea;
+  --brand-soft: #eef4ff;
+  --brand-border: #bfd6ff;
 
-  --accent-cyan: #0891b2;
-  --accent-cyan-soft: #ecfeff;
+  --accent-cyan: #027a9b;
+  --accent-cyan-soft: #e6f9fe;
 
   /* Semantic Colors */
   --success: #059669;
@@ -68,7 +69,7 @@
   --t-base: 220ms;
 
   /* Focus */
-  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.28);
+  --focus-ring: 0 0 0 3px rgba(20, 84, 232, 0.28);
 
   /* Layout */
   --container: 1180px;
@@ -76,29 +77,30 @@
 }
 
 [data-theme="dark"] {
-  --bg: #070d19;
-  --surface: #0f172a;
-  --surface-2: #162033;
-  --surface-tint: #0b1426;
-  --surface-elevated: #17233a;
-  --header-bg: rgba(11, 18, 32, 0.86);
+  --bg: #050d20;
+  --surface: #0b162d;
+  --surface-2: #112142;
+  --surface-tint: #08152e;
+  --surface-elevated: #142852;
+  --header-bg: rgba(8, 21, 46, 0.88);
 
-  --ink: #f1f5f9;
-  --ink-2: #cbd5e1;
-  --muted: #94a3b8;
-  --muted-2: #cbd5e1;
+  --ink: #f5f8fc;
+  --ink-2: #cbd7ea;
+  --muted: #93a7c8;
+  --muted-2: #cbd7ea;
 
-  --line: #1e293b;
-  --line-strong: #334155;
+  --line: #1a2d52;
+  --line-strong: #2b4475;
 
-  --brand: #3b82f6;
-  --brand-hover: #60a5fa;
-  --brand-2: #38bdf8;
-  --brand-soft: rgba(59, 130, 246, 0.14);
-  --brand-border: rgba(96, 165, 250, 0.3);
+  --brand: #4b8bff;
+  --brand-hover: #6fa3ff;
+  --brand-2: #00bfea;
+  --brand-cyan: #00bfea;
+  --brand-soft: rgba(20, 84, 232, 0.2);
+  --brand-border: rgba(75, 139, 255, 0.36);
 
-  --accent-cyan: #22d3ee;
-  --accent-cyan-soft: rgba(34, 211, 238, 0.12);
+  --accent-cyan: #00bfea;
+  --accent-cyan-soft: rgba(0, 191, 234, 0.14);
 
   --success: #34d399;
   --success-soft: rgba(16, 185, 129, 0.14);
@@ -118,7 +120,7 @@
   --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.48);
   --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.65);
 
-  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.42);
+  --focus-ring: 0 0 0 3px rgba(0, 191, 234, 0.42);
 }
 
 /* Subject Accent Tones — Balanced for Light & Dark */
@@ -225,12 +227,21 @@ button, input, select { font-family: inherit; }
 .btn-primary, .primary-btn {
   background: var(--brand);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+  box-shadow: 0 8px 20px rgba(20, 84, 232, 0.22);
 }
 .btn-primary:hover, .primary-btn:hover {
   background: var(--brand-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28);
+  box-shadow: 0 12px 26px rgba(20, 84, 232, 0.28);
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .primary-btn {
+  background: #1454e8;
+  color: #ffffff;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .primary-btn:hover {
+  background: #2564f5;
 }
 .btn-secondary, .secondary-btn {
   background: var(--surface);
@@ -329,8 +340,22 @@ button, input, select { font-family: inherit; }
   border-radius: 11px;
   object-fit: cover;
   display: block;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+  box-shadow: 0 4px 12px rgba(20, 84, 232, 0.18);
 }
+.brand-lockup {
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-lockup-dark { display: none; }
+[data-theme="dark"] .brand-lockup-light { display: none; }
+[data-theme="dark"] .brand-lockup-dark { display: block; }
+.footer .brand-lockup-light { display: none; }
+.footer .brand-lockup-dark { display: block; }
+.mobile-drawer-head .brand-lockup { height: 32px; }
+.footer .brand-lockup { height: 40px; }
 .brand-copy {
   display: flex;
   flex-direction: column;
@@ -2385,6 +2410,8 @@ a.meta-chip:hover {
   :root { --header-h: 60px; }
   .container { width: min(var(--container), calc(100% - 24px)); }
   .brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+  .brand-lockup { height: 28px; }
+  .footer .brand-lockup { height: 36px; }
   .brand-copy strong { font-size: 15px; }
   .brand-copy small { font-size: 9px; }
 
@@ -4240,6 +4267,23 @@ a.meta-chip:hover {
   .resource-grid.is-compact .doc-card {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 370px) {
+  .header .container { width: calc(100% - 14px); }
+  .nav-wrap { gap: 4px; }
+  .nav-actions { gap: 3px; }
+  .brand-lockup { height: 26px; }
+  .nav-actions .btn-icon,
+  .nav-actions .nav-search-trigger,
+  .nav-actions .nav-library-link,
+  .hdt-eco-trigger {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+  }
+  .community-panel, .donate-panel { min-width: 0; max-width: 100%; overflow: hidden; }
+  .community-links-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .smart-coll-card, .smart-tab, .smart-sub-chip, .lp-step {

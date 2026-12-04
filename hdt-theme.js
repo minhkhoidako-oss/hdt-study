@@ -39,7 +39,7 @@
 
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', resolved === 'dark' ? '#0b1220' : '#ffffff');
+      meta.setAttribute('content', resolved === 'dark' ? '#081D49' : '#F5F8FC');
     }
 
     for (var i = 0; i < listeners.length; i++) {

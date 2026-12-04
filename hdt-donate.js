@@ -17,7 +17,7 @@
 
   const qrAssetName = (G && G.donate && G.donate.qrAsset) || 'donate-qr.png';
   const qrSrc = new URL(qrAssetName, assetBase).href;
-  const logoSrc = new URL('hdt-logo-sm.png', assetBase).href;
+  const logoSrc = new URL('hdt-logo-sm.png?v=5', assetBase).href;
   const zaloUrl = (G && G.contact && G.contact.zaloUrl) || 'https://zalo.me/0976366683';
   const zaloDisplay = (G && G.contact && G.contact.zaloDisplay) || '0976 366 683';
   const features = (G && G.features) || { donateModal: true, floatingDock: true };

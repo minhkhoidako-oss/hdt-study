@@ -334,9 +334,11 @@ export function normalizeDocs(rawRows) {
     const rawDesc = cleanUnicode(r.desc || r.description).replace(/^[\-•–]+\s*/, '').trim();
     const pub = parseValidDate(r.publishedat || r.date || r.ngaydang);
     const rawSize = cleanUnicode(r.filesize || r.file);
+    const explicitFormat = rawSize.match(/^(PDF|DOCX?|PPTX?|XLSX?|ZIP|RAR|7Z)(?:\s*·|$)/i);
+    const formatLabel = isDocs ? 'Google Docs' : explicitFormat ? explicitFormat[1].toUpperCase() : 'PDF';
     const fileBadge = (!rawSize || /^0(\.0+)?\s*(mb|kb|b)$/i.test(rawSize) || /^pdf$/i.test(rawSize))
       ? (isDocs ? 'Google Docs' : 'PDF')
-      : (/pdf|doc/i.test(rawSize) ? rawSize : `${isDocs ? 'Docs' : 'PDF'} · ${rawSize}`);
+      : (explicitFormat || /pdf|doc/i.test(rawSize) ? rawSize : `${isDocs ? 'Docs' : 'PDF'} · ${rawSize}`);
 
     // Honest fallback description strictly from real metadata (never fabricates answers/solutions/authors/years!)
     const primaryExam = examCodes[0] && EXAM_MAP[examCodes[0]] ? EXAM_MAP[examCodes[0]] : null;
@@ -360,7 +362,7 @@ export function normalizeDocs(rawRows) {
       url: rawUrl,
       downloadUrl,
       driveId,
-      formatLabel: isDocs ? 'Google Docs' : 'PDF',
+      formatLabel,
       file: fileBadge,
       hot: truthy(r.hot),
       featured: truthy(r.featured),
@@ -706,7 +708,7 @@ export function renderDocumentSsrHtml(templateHtml, doc, relatedDocs, requestUrl
           <p class="detail-desc">${escapeHtml(doc.desc)}</p>
           <div class="detail-action-row">
             ${doc.downloadUrl
-              ? `<a class="btn btn-primary" data-download-direct="true" href="${escapeHtml(doc.downloadUrl)}" target="_blank" rel="noopener noreferrer">${doc.formatLabel === 'Google Docs' ? 'Mở Google Docs' : 'Tải PDF trực tiếp'}</a>`
+              ? `<a class="btn btn-primary" data-download-direct="true" href="${escapeHtml(doc.downloadUrl)}" target="_blank" rel="noopener noreferrer">${doc.formatLabel === 'Google Docs' ? 'Mở Google Docs' : `Tải ${escapeHtml(doc.formatLabel || 'PDF')} trực tiếp`}</a>`
               : `<span class="btn btn-secondary" aria-disabled="true">Đang cập nhật tệp</span>`
             }
             <a class="btn btn-secondary" href="${escapeHtml(subLandingHref)}">Xem thêm ${escapeHtml(doc.subject)} →</a>
@@ -934,11 +936,11 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   <meta name="twitter:title" content="${escapeHtml(landing.title)}" />
   <meta name="twitter:description" content="${escapeHtml(landing.description)}" />
   <meta name="twitter:image" content="${escapeHtml(DEFAULT_OG_IMAGE)}" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
-  <link rel="shortcut icon" href="/favicon.ico?v=4" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <meta name="theme-color" content="#F5F8FC" />
+  <link rel="icon" href="/favicon-32x32.png?v=5" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16x16.png?v=5" type="image/png" sizes="16x16" />
+  <link rel="shortcut icon" href="/favicon.ico?v=5" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
   <title>${escapeHtml(landing.title)}</title>
   <script type="application/ld+json">${safeJsonLd(schema)}</script>
@@ -954,8 +956,8 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   <header class="header" id="header">
     <div class="container nav-wrap">
       <a class="brand" href="/index.html" aria-label="HDT Study — Trang chủ">
-        <img class="brand-logo" src="/hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" decoding="async" />
-        <span class="brand-copy"><strong>HDT Study</strong><small>KHO HỌC LIỆU THPT MIỄN PHÍ</small></span>
+        <img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="150" height="36" decoding="async" />
+        <img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="150" height="36" decoding="async" />
       </a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
         <a href="/danh-muc.html">Kho tài liệu</a>
@@ -978,7 +980,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
     <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
     <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
       <div class="mobile-drawer-head">
-        <a class="brand" href="/index.html"><img class="brand-logo" src="/hdt-logo-sm.png" alt="Logo HDT Study" width="34" height="34" /><span class="brand-copy"><strong>HDT Study</strong><small>THPT · MIỄN PHÍ</small></span></a>
+        <a class="brand" href="/index.html" aria-label="HDT Study — Trang chủ"><img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="134" height="32" decoding="async" /><img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="134" height="32" decoding="async" /></a>
         <button class="btn-icon" id="mobileDrawerClose" type="button" aria-label="Đóng menu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="mobile-drawer-body">
@@ -1033,7 +1035,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
 
   <footer class="footer">
     <div class="container footer-grid">
-      <div><a class="brand" href="/"><img class="brand-logo" src="/hdt-logo-sm.png" alt="Logo HDT Study" width="38" height="38" loading="lazy" /><span class="brand-copy"><strong>HDT Study</strong><small>THPT · FREE RESOURCES</small></span></a><p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí dành cho học sinh Việt Nam.</p></div>
+      <div><a class="brand" href="/" aria-label="HDT Study — Trang chủ"><img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="167" height="40" decoding="async" /><img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="167" height="40" decoding="async" /></a><p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí dành cho học sinh Việt Nam.</p></div>
       <div class="footer-col"><h4>Khám phá</h4><a href="/danh-muc.html">Kho tài liệu</a><a href="/tai-lieu-cua-toi.html">Tài liệu của tôi</a><a href="/ky-thi.html">Đề thi &amp; kỳ thi</a><a href="/mon-hoc.html">Môn học THPT</a><a href="/bai-viet.html">Góc học tập</a></div>
       <div class="footer-col"><h4>Cộng đồng</h4><a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a><a href="/index.html#cong-dong">Nhóm Zalo học tập</a><button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button></div>
       <div class="footer-col"><h4>Hỗ trợ &amp; Pháp lý</h4><a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a><a href="/lien-he.html">Hỗ trợ &amp; Liên hệ</a><a href="/ban-quyen.html">Bản quyền</a><a href="/chinh-sach-bao-mat.html">Bảo mật</a><a href="/dieu-khoan.html">Điều khoản</a></div>

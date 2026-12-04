@@ -4,45 +4,45 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#2563eb" />
-  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32x32.png?v=4" type="image/png" sizes="32x32" />
-  <link rel="shortcut icon" href="/favicon.ico?v=4" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" sizes="180x180" />
+  <meta name="theme-color" content="#1454E8" />
+  <link rel="icon" href="/favicon-32x32.png?v=5" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16x16.png?v=5" type="image/png" sizes="16x16" />
+  <link rel="shortcut icon" href="/favicon.ico?v=5" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
   <title>Đang ngoại tuyến | HDT Study</title>
   <script src="/hdt-theme.js"></script>
   <link rel="stylesheet" href="/styles.css" />
   <style>
     :root {
-      --off-bg: var(--bg, #f8fafc);
+      --off-bg: var(--bg, #f5f8fc);
       --off-surface: var(--surface, #ffffff);
-      --off-surface-2: var(--surface-2, #f1f5f9);
-      --off-ink: var(--ink, #0f172a);
-      --off-ink-2: var(--ink-2, #334155);
-      --off-muted: var(--muted, #64748b);
-      --off-line: var(--line, #e2e8f0);
-      --off-brand: var(--brand, #1d4ed8);
-      --off-brand-hover: var(--brand-hover, #1e40af);
-      --off-brand-soft: var(--brand-soft, #eff6ff);
+      --off-surface-2: var(--surface-2, #edf2f9);
+      --off-ink: var(--ink, #081d49);
+      --off-ink-2: var(--ink-2, #243757);
+      --off-muted: var(--muted, #526585);
+      --off-line: var(--line, #dde6f2);
+      --off-brand: var(--brand, #1454e8);
+      --off-brand-hover: var(--brand-hover, #0e41b8);
+      --off-brand-soft: var(--brand-soft, #eaf2ff);
       --off-success: var(--success, #059669);
       --off-success-soft: var(--success-soft, #ecfdf5);
       --off-warning: var(--warning, #d97706);
       --off-warning-soft: var(--warning-soft, #fffbeb);
       --off-radius: var(--radius-lg, 18px);
-      --off-shadow: var(--shadow-md, 0 12px 28px rgba(15, 23, 42, 0.08));
+      --off-shadow: var(--shadow-md, 0 12px 28px rgba(8, 29, 73, 0.08));
     }
     [data-theme="dark"] {
-      --off-bg: var(--bg, #070d19);
-      --off-surface: var(--surface, #0f172a);
-      --off-surface-2: var(--surface-2, #162033);
-      --off-ink: var(--ink, #f1f5f9);
-      --off-ink-2: var(--ink-2, #cbd5e1);
-      --off-muted: var(--muted, #94a3b8);
-      --off-line: var(--line, #1e293b);
-      --off-brand: var(--brand, #3b82f6);
-      --off-brand-hover: var(--brand-hover, #60a5fa);
-      --off-brand-soft: var(--brand-soft, rgba(59, 130, 246, 0.14));
+      --off-bg: var(--bg, #050d20);
+      --off-surface: var(--surface, #0a1733);
+      --off-surface-2: var(--surface-2, #102247);
+      --off-ink: var(--ink, #f5f8fc);
+      --off-ink-2: var(--ink-2, #cbd7ea);
+      --off-muted: var(--muted, #93a7c8);
+      --off-line: var(--line, #1a2d52);
+      --off-brand: var(--brand, #4b8bff);
+      --off-brand-hover: var(--brand-hover, #6fa3ff);
+      --off-brand-soft: var(--brand-soft, rgba(20, 84, 232, 0.2));
       --off-success: var(--success, #34d399);
       --off-success-soft: var(--success-soft, rgba(16, 185, 129, 0.14));
       --off-warning: var(--warning, #fbbf24);
@@ -253,15 +253,19 @@
       .offline-grid { grid-template-columns: 1fr; }
       .off-btn { width: 100%; }
     }
+    .off-lockup { display: block; height: 34px; width: auto; }
+    .off-lockup-dark { display: none; }
+    [data-theme="dark"] .off-lockup-light { display: none; }
+    [data-theme="dark"] .off-lockup-dark { display: block; }
   </style>
 </head>
 <body class="offline-page">
   <main class="offline-shell">
     <section class="offline-card" aria-labelledby="offlineTitle">
       <div class="offline-top">
-        <a class="offline-brand" href="/">
-          <img src="/hdt-logo-sm.png" alt="Logo HDT Study" width="36" height="36" />
-          <span>HDT Study</span>
+        <a class="offline-brand" href="/" aria-label="HDT Study — Trang chủ">
+          <img class="off-lockup off-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="144" height="34" />
+          <img class="off-lockup off-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="144" height="34" />
         </a>
         <span class="offline-badge" id="netStatusBadge" role="status" aria-live="polite">
           <span class="offline-dot" aria-hidden="true"></span>
