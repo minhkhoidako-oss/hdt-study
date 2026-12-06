@@ -9,26 +9,24 @@
   const VERSION = '2.0.0';
 
   // =========================================================================
-  // 1. CENTRALIZED ECOSYSTEM CONFIG (Single Source of Truth)
+  // 1. CENTRALIZED ECOSYSTEM CONFIG (Single Source of Truth via config.js)
   // =========================================================================
-  // HDT Exam currently has NO verified Production URL.
-  // Owner 1-line activation when HDT Exam launches:
-  //   Set CONFIG.exam.productionUrl = 'https://your-verified-exam-domain/' (and optionally status: 'active').
-  // NEVER insert staging/preview/localhost URLs or fabricate unverified domains.
+  const EXTERNAL_URLS = (global && global.HDT_ECOSYSTEM_URLS) || {};
+  const LEGACY_EXAM_HOSTS = ['hdtexam.pages.dev'];
   const CONFIG = {
     study: {
       id: 'hdt-study',
       name: 'HDT Study',
       tagline: 'Kho học liệu THPT miễn phí & Góc học tập',
       status: 'active',
-      url: 'https://tailieu.hdt.io.vn/'
+      url: EXTERNAL_URLS.study || 'https://tailieu.hdt.io.vn/'
     },
     exam: {
       id: 'hdt-exam',
       name: 'HDT Exam',
       tagline: 'Luyện đề trực tuyến & Phân tích kết quả',
-      status: 'coming_soon',
-      productionUrl: '',
+      status: 'active',
+      productionUrl: EXTERNAL_URLS.exam || 'https://luyende.hdt.io.vn/',
       deepLinkTemplate: ''
     }
   };
@@ -198,6 +196,49 @@
 
   function getExamUrl(examCode) {
     return safeDeepLink(examCode);
+  }
+
+  function normalizeExamUrl(rawUrl) {
+    const baseUrl = sanitizeProductionUrl(CONFIG.exam && CONFIG.exam.productionUrl);
+    if (!baseUrl) return '';
+    const raw = String(rawUrl || '').trim();
+    if (!raw || raw === '#') return baseUrl;
+    try {
+      const targetBase = new URL(baseUrl);
+      const parsed = new URL(raw, baseUrl);
+      const host = (parsed.hostname || '').toLowerCase();
+      if (host === targetBase.hostname.toLowerCase() || LEGACY_EXAM_HOSTS.includes(host)) {
+        const synced = new URL(parsed.pathname + parsed.search + parsed.hash, targetBase.origin);
+        return synced.href;
+      }
+    } catch (e) {}
+    return baseUrl;
+  }
+
+  function syncExamLinks(root) {
+    if (typeof document === 'undefined' || !isExamLive()) return 0;
+    const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+    const baseUrl = getExamUrl();
+    if (!baseUrl) return 0;
+    let count = 0;
+
+    scope.querySelectorAll('a[data-hdt-exam-link], a[href*="hdtexam.pages.dev"]').forEach(function (a) {
+      const currentHref = a.getAttribute('href') || '';
+      const explicitPath = a.getAttribute('data-exam-path') || '';
+      const nextHref = explicitPath
+        ? normalizeExamUrl(explicitPath)
+        : (currentHref.includes('hdtexam.pages.dev') || currentHref.includes('luyende.hdt.io.vn')
+            ? normalizeExamUrl(currentHref)
+            : baseUrl);
+      if (nextHref) {
+        a.setAttribute('href', nextHref);
+        if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        count += 1;
+      }
+    });
+
+    return count;
   }
 
   function buildStudyExamLibraryUrl(opts) {
@@ -807,6 +848,7 @@
     if (typeof document === 'undefined') return;
     initHeaderSwitcher();
     hydrateExamCtas(document);
+    syncExamLinks(document);
   }
 
   // =========================================================================
@@ -818,6 +860,8 @@
     isExamLive,
     getExamStatus,
     getExamUrl,
+    normalizeExamUrl,
+    syncExamLinks,
     safeDeepLink,
     initHeaderSwitcher,
     renderExamCta,

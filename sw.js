@@ -9,7 +9,7 @@
    - Never caches non-200 error responses.
    ========================================================================== */
 
-const CACHE_VERSION = 'hdt-study-shell-v7';
+const CACHE_VERSION = 'hdt-study-shell-v8';
 const CACHE_PREFIX = 'hdt-study-';
 const OFFLINE_URL = '/offline.html';
 
