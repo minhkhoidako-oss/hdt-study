@@ -34,9 +34,35 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <link rel="stylesheet" href="hdt-ecosystem.css" />
   <link rel="stylesheet" href="hdt-countdown.css" />
+  <style id="hdt-exam-promo-critical">
+    .exam-promo-section{padding:14px 0 0;background:var(--bg)}
+    .exam-promo-card{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:11px 16px 11px 20px;border-radius:16px;text-decoration:none;color:var(--ink);background:linear-gradient(95deg,#edf4ff 0%,#eaf5ff 55%,#e6f7fd 100%);border:1px solid rgba(20,84,232,.18);box-shadow:0 4px 16px rgba(8,29,73,.05);transition:transform 150ms cubic-bezier(.22,1,.36,1),border-color 150ms ease,box-shadow 150ms ease}
+    .exam-promo-card:hover{transform:translateY(-1px);border-color:rgba(20,84,232,.34);box-shadow:0 8px 22px rgba(20,84,232,.1)}
+    [data-theme="dark"] .exam-promo-card{background:linear-gradient(95deg,rgba(20,84,232,.22) 0%,rgba(11,22,45,.94) 55%,rgba(0,191,234,.15) 100%);border-color:rgba(75,139,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.32)}
+    [data-theme="dark"] .exam-promo-card:hover{border-color:rgba(0,191,234,.48)}
+    .exam-promo-main{display:flex;align-items:center;gap:14px;min-width:0}
+    .exam-promo-brand{display:inline-flex;align-items:center;flex-shrink:0}
+    .exam-promo-logo{display:block;height:28px;width:auto;object-fit:contain}
+    .exam-promo-logo-dark{display:none}
+    [data-theme="dark"] .exam-promo-logo-light{display:none}
+    [data-theme="dark"] .exam-promo-logo-dark{display:block}
+    .exam-promo-divider{width:1px;height:24px;background:rgba(20,84,232,.18);flex-shrink:0}
+    [data-theme="dark"] .exam-promo-divider{background:rgba(148,163,184,.24)}
+    .exam-promo-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-width:0}
+    .exam-promo-title{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+    .exam-promo-dot{color:var(--muted);font-weight:700}
+    .exam-promo-desc{font-size:13.5px;font-weight:500;color:var(--ink-2)}
+    .exam-promo-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:11px;background:#1454e8;color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 12px rgba(20,84,232,.24);transition:background-color 150ms ease}
+    .exam-promo-card:hover .exam-promo-cta{background:#1044bf}
+    [data-theme="dark"] .exam-promo-card:hover .exam-promo-cta{background:#2564f5}
+    .exam-promo-arrow{display:inline-block;transition:transform 150ms ease}
+    .exam-promo-card:hover .exam-promo-arrow{transform:translateX(2px)}
+    @media (max-width:959px) and (min-width:641px){.exam-promo-copy{flex-direction:column;gap:2px}.exam-promo-dot{display:none}.exam-promo-title{font-size:14.5px}.exam-promo-desc{font-size:13px}}
+    @media (max-width:640px){.exam-promo-section{padding:10px 0 0}.exam-promo-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand cta" "copy copy";align-items:center;gap:6px 10px;min-height:0;padding:9px 12px;border-radius:14px}.exam-promo-main{display:contents}.exam-promo-brand{grid-area:brand}.exam-promo-logo{height:22px}.exam-promo-divider,.exam-promo-dot{display:none}.exam-promo-cta{grid-area:cta;height:32px;padding:0 12px;border-radius:9px;font-size:12.5px}.exam-promo-copy{grid-area:copy;flex-direction:column;gap:1px;padding-top:6px;border-top:1px solid rgba(20,84,232,.12)}[data-theme="dark"] .exam-promo-copy{border-top-color:rgba(148,163,184,.18)}.exam-promo-title{font-size:13.5px;line-height:1.28}.exam-promo-desc{font-size:12px;line-height:1.35}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
@@ -162,6 +188,30 @@
 
   <main id="main-content">
     <div id="top"></div>
+
+    <!-- HDT EXAM OFFICIAL CROSS-PROMOTION STRIP -->
+    <section class="exam-promo-section" aria-label="Ra mắt nền tảng luyện đề HDT Exam">
+      <div class="container">
+        <a class="exam-promo-card" href="https://luyende.hdt.io.vn/" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>
+          <div class="exam-promo-main">
+            <span class="exam-promo-brand">
+              <img class="exam-promo-logo exam-promo-logo-light" src="/hdt-exam-lockup-light.webp?v=1" alt="HDT Exam" width="115" height="28" decoding="async" />
+              <img class="exam-promo-logo exam-promo-logo-dark" src="/hdt-exam-lockup-dark.webp?v=1" alt="" aria-hidden="true" width="115" height="28" decoding="async" />
+            </span>
+            <span class="exam-promo-divider" aria-hidden="true"></span>
+            <span class="exam-promo-copy">
+              <strong class="exam-promo-title">HDT Exam đã chính thức ra mắt!</strong>
+              <span class="exam-promo-dot" aria-hidden="true">·</span>
+              <span class="exam-promo-desc">Luyện đề miễn phí · Theo dõi tiến bộ</span>
+            </span>
+          </div>
+          <span class="exam-promo-cta">
+            <span>Luyện đề ngay</span>
+            <span class="exam-promo-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </div>
+    </section>
 
     <!-- HERO SECTION -->
     <section class="hero" aria-labelledby="heroTitle">
