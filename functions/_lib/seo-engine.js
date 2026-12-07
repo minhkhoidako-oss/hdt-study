@@ -1050,6 +1050,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   <script src="/hdt-ecosystem.js"></script>
   <script src="/hdt-pwa.js"></script>
   <script src="/hdt-donate.js"></script>
+  <script src="/hdt-analytics.js" defer></script>
 </body>
 </html>`;
 }

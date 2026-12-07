@@ -60,9 +60,20 @@
       <span class="policy-kicker">BẢO MẬT</span>
       <h1>Chính sách bảo mật</h1>
       <p class="policy-lead">HDT Study cố gắng giữ trải nghiệm đơn giản và minh bạch. Website không yêu cầu tài khoản để xem tài liệu trong phiên bản hiện tại.</p>
+      <section class="policy-section" id="thong-ke-va-quyen-rieng-tu">
+        <h2>Thống kê truy cập ẩn danh (Google Analytics 4)</h2>
+        <p>HDT Study sử dụng <strong>Google Analytics 4</strong> (chế độ tối giản, không quảng cáo) trên tên miền chính thức <code>tailieu.hdt.io.vn</code> nhằm đo lường lưu lượng ẩn danh và cải thiện chất lượng kho học liệu. <strong>Mặc định thống kê ở trạng thái TẮT</strong> và không tải mã theo dõi hay gửi bất kỳ yêu cầu nào trước khi bạn đồng ý.</p>
+        <p><strong>Quyền riêng tư của người dùng chưa thành niên:</strong> Nếu bạn chưa đủ 16 tuổi (hoặc chưa đáp ứng độ tuổi tự đồng ý theo quy định pháp luật hiện hành), bạn chỉ nên bật thống kê khi có sự đồng ý của cha mẹ hoặc người giám hộ. Nếu chưa đáp ứng điều kiện này, hãy chọn <strong>Từ chối</strong> để giữ thống kê luôn tắt — mọi chức năng xem và tải tài liệu vẫn hoạt động đầy đủ.</p>
+        <p><strong>Cam kết bảo vệ dữ liệu:</strong> HDT Study không bật Google Signals, không quảng cáo cá nhân hóa, không remarketing và không gắn User-ID. Website không gửi email, họ tên, số điện thoại, từ khóa tìm kiếm hay đường dẫn tải riêng tư; toàn bộ URL trang và nguồn truy cập đều được loại bỏ query string và hash trước khi ghi nhận.</p>
+        <p><strong>Danh sách sự kiện tối giản được phép (allowlist):</strong> <code>page_view</code>, <code>document_view</code>, <code>document_download</code>, <code>ecosystem_click</code>, <code>course_cta_click</code>, <code>donate_click</code>.</p>
+        <p><strong>Trạng thái hiện tại trên trình duyệt này:</strong> <span id="hdtPrivacyConsentStatus">Đang tắt (không gửi dữ liệu thống kê)</span>. Bạn có thể thay đổi hoặc rút lại sự đồng ý bất cứ lúc nào (cookie thống kê sẽ được xóa ngay lập tức).</p>
+        <div class="policy-actions" style="margin-top:12px">
+          <button class="btn btn-secondary" type="button" data-open-analytics-prefs>Cài đặt thống kê ẩn danh</button>
+        </div>
+      </section>
       <section class="policy-section">
-        <h2>Dữ liệu website</h2>
-        <p>Website có thể nhận các dữ liệu kỹ thuật cơ bản từ trình duyệt hoặc các dịch vụ phân tích nếu HDT kích hoạt chúng trong tương lai. Lựa chọn giao diện sáng/tối được lưu cục bộ trên trình duyệt của bạn.</p>
+        <h2>Lưu trữ cục bộ trên trình duyệt</h2>
+        <p>Các tùy chọn như giao diện sáng/tối, tài liệu đã lưu, bộ sưu tập học tập và lựa chọn đồng ý thống kê được lưu cục bộ (<code>localStorage</code>) ngay trên thiết bị của bạn và không đồng bộ lên máy chủ.</p>
       </section>
       <section class="policy-section">
         <h2>Google Drive &amp; Google Sheets</h2>
@@ -94,5 +105,6 @@
   <script src="hdt-library.js"></script>
   <script src="hdt-search.js"></script>
   <script src="hdt-donate.js"></script>
+  <script src="/hdt-analytics.js" defer></script>
 </body>
 </html>
