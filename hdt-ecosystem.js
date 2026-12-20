@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '2.0.0';
+  const VERSION = '2.1.0';
 
   // =========================================================================
   // 1. CENTRALIZED ECOSYSTEM CONFIG (Single Source of Truth via config.js)
@@ -28,11 +28,20 @@
       status: 'active',
       productionUrl: EXTERNAL_URLS.exam || 'https://luyende.hdt.io.vn/',
       deepLinkTemplate: ''
+    },
+    uni: {
+      id: 'hdt-uni',
+      name: 'HDT Uni',
+      tagline: 'Tính điểm xét tuyển, tra cứu điểm chuẩn và quản lý nguyện vọng',
+      status: 'active',
+      productionUrl: EXTERNAL_URLS.uni || 'https://uni.hdt.io.vn/'
     }
   };
 
   const EXAM_DESCRIPTION =
-    'Luyện đề trực tuyến, phân tích kết quả và hỗ trợ ôn thi chuyên sâu — nền tảng độc lập thuộc hệ sinh thái HDT.';
+    'Luyện đề trực tuyến, chấm điểm tức thì và phân tích kết quả ôn thi chuyên sâu.';
+  const UNI_DESCRIPTION =
+    'Tính điểm xét tuyển, tra cứu điểm chuẩn và quản lý nguyện vọng.';
 
   const FALLBACK_COMMUNITY = {
     facebookUrl: 'https://www.facebook.com/groups/331305393251199',
@@ -241,6 +250,65 @@
     return count;
   }
 
+  function isUniLive() {
+    const uni = CONFIG && CONFIG.uni;
+    if (!uni) return false;
+    const st = String(uni.status || '').trim().toLowerCase();
+    if (st === 'disabled' || st === 'off' || st === 'maintenance' || st === 'hidden') return false;
+    return Boolean(sanitizeProductionUrl(uni.productionUrl));
+  }
+
+  function getUniStatus() {
+    if (isUniLive()) return 'active';
+    return (CONFIG && CONFIG.uni && CONFIG.uni.status) || 'coming_soon';
+  }
+
+  function getUniUrl() {
+    if (!isUniLive()) return '';
+    return sanitizeProductionUrl(CONFIG.uni.productionUrl);
+  }
+
+  function normalizeUniUrl(rawUrl) {
+    const baseUrl = sanitizeProductionUrl(CONFIG.uni && CONFIG.uni.productionUrl);
+    if (!baseUrl) return '';
+    const raw = String(rawUrl || '').trim();
+    if (!raw || raw === '#') return baseUrl;
+    try {
+      const targetBase = new URL(baseUrl);
+      const parsed = new URL(raw, baseUrl);
+      const host = (parsed.hostname || '').toLowerCase();
+      if (host === targetBase.hostname.toLowerCase()) {
+        const synced = new URL(parsed.pathname + parsed.search + parsed.hash, targetBase.origin);
+        return synced.href;
+      }
+    } catch (e) {}
+    return baseUrl;
+  }
+
+  function syncUniLinks(root) {
+    if (typeof document === 'undefined' || !isUniLive()) return 0;
+    const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+    const baseUrl = getUniUrl();
+    if (!baseUrl) return 0;
+    let count = 0;
+
+    scope.querySelectorAll('a[data-hdt-uni-link], a[href*="uni.hdt.io.vn"]').forEach(function (a) {
+      const currentHref = a.getAttribute('href') || '';
+      const explicitPath = a.getAttribute('data-uni-path') || '';
+      const nextHref = explicitPath
+        ? normalizeUniUrl(explicitPath)
+        : (currentHref.includes('uni.hdt.io.vn') ? normalizeUniUrl(currentHref) : baseUrl);
+      if (nextHref) {
+        a.setAttribute('href', nextHref);
+        if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        count += 1;
+      }
+    });
+
+    return count;
+  }
+
   function buildStudyExamLibraryUrl(opts) {
     const o = opts || {};
     const params = [];
@@ -274,6 +342,8 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9a3.5 3.5 0 0 1 3.5 3.5v11.5h-9A3.5 3.5 0 0 1 5 16V4.5Z"/><path d="M17.5 8v11.5h-9M9 9.5h5M9 12.5h4.5"/></svg>',
     exam:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8.5 11.5 2.2 2.2 4.8-4.7"/><path d="M8.5 17h7"/></svg>',
+    uni:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 8.8 12 13.5l9.5-4.7L12 4Z"/><path d="M6 10.7v4.8c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/><path d="M20 9.6v5.2"/></svg>',
     external:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>',
     info:
@@ -427,18 +497,28 @@
   // =========================================================================
   // 6. PREMIUM HEADER ECOSYSTEM SWITCHER + MOBILE DRAWER ENTRY
   // =========================================================================
+  function buildLockupHtml(lightSrc, darkSrc, altText, width, height) {
+    return (
+      '<span class="hdt-eco-lockup-wrap">' +
+        '<img class="hdt-eco-lockup hdt-eco-lockup-light" src="' + escapeHtml(lightSrc) + '" alt="' + escapeHtml(altText) + '" width="' + width + '" height="' + height + '" decoding="async" />' +
+        '<img class="hdt-eco-lockup hdt-eco-lockup-dark" src="' + escapeHtml(darkSrc) + '" alt="" aria-hidden="true" width="' + width + '" height="' + height + '" decoding="async" />' +
+      '</span>'
+    );
+  }
+
   function buildSwitcherMenuHtml() {
     const live = isExamLive();
     const examUrl = live ? getExamUrl() : '';
+    const uniLive = isUniLive();
+    const uniUrl = uniLive ? getUniUrl() : '';
     const comm = getCommunityLinks();
 
     const studyCardHtml =
       '<div class="hdt-eco-card is-current" role="group" aria-label="Nền tảng HDT Study">' +
         '<div class="hdt-eco-card-top">' +
-          '<span class="hdt-eco-app-ico is-study" aria-hidden="true">' + SVG.study + '</span>' +
           '<div class="hdt-eco-card-main">' +
             '<div class="hdt-eco-card-title-row">' +
-              '<span class="hdt-eco-card-title">' + escapeHtml(CONFIG.study.name) + '</span>' +
+              buildLockupHtml('/hdt-study-lockup-light.webp?v=5', '/hdt-study-lockup-dark.webp?v=5', CONFIG.study.name, 96, 23) +
               '<span class="hdt-eco-badge is-active">Đang dùng</span>' +
             '</div>' +
             '<p class="hdt-eco-card-desc">' + escapeHtml(CONFIG.study.tagline) + '</p>' +
@@ -451,41 +531,52 @@
       '</div>';
 
     const examCardHtml = live
-      ? '<a class="hdt-eco-card hdt-eco-card-btn" href="' + escapeHtml(examUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      ? '<a class="hdt-eco-card hdt-eco-card-btn is-exam-card" href="' + escapeHtml(examUrl) + '" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>' +
           '<div class="hdt-eco-card-top">' +
-            '<span class="hdt-eco-app-ico is-exam" aria-hidden="true">' + SVG.exam + '</span>' +
             '<div class="hdt-eco-card-main">' +
               '<div class="hdt-eco-card-title-row">' +
-                '<span class="hdt-eco-card-title">' + escapeHtml(CONFIG.exam.name) + '</span>' +
-                '<span class="hdt-eco-badge is-live">Mở nền tảng ↗</span>' +
+                buildLockupHtml('/hdt-exam-lockup-light.webp?v=5', '/hdt-exam-lockup-dark.webp?v=5', CONFIG.exam.name, 96, 23) +
+                '<span class="hdt-eco-badge is-live">Mở ↗</span>' +
               '</div>' +
               '<p class="hdt-eco-card-desc">' + escapeHtml(EXAM_DESCRIPTION) + '</p>' +
             '</div>' +
           '</div>' +
-          '<div class="hdt-eco-card-hint"><span>Truy cập HDT Exam (mở tab mới)</span><span aria-hidden="true">↗</span></div>' +
         '</a>'
-      : '<button class="hdt-eco-card hdt-eco-card-btn" type="button" data-hdt-eco-exam-trigger>' +
+      : '<button class="hdt-eco-card hdt-eco-card-btn is-exam-card" type="button" data-hdt-eco-exam-trigger>' +
           '<div class="hdt-eco-card-top">' +
-            '<span class="hdt-eco-app-ico is-exam" aria-hidden="true">' + SVG.exam + '</span>' +
             '<div class="hdt-eco-card-main">' +
               '<div class="hdt-eco-card-title-row">' +
-                '<span class="hdt-eco-card-title">' + escapeHtml(CONFIG.exam.name) + '</span>' +
-                '<span class="hdt-eco-badge is-soon">Đang phát triển · Sắp ra mắt</span>' +
+                buildLockupHtml('/hdt-exam-lockup-light.webp?v=5', '/hdt-exam-lockup-dark.webp?v=5', CONFIG.exam.name, 96, 23) +
+                '<span class="hdt-eco-badge is-soon">Sắp ra mắt</span>' +
               '</div>' +
               '<p class="hdt-eco-card-desc">' + escapeHtml(EXAM_DESCRIPTION) + '</p>' +
             '</div>' +
           '</div>' +
-          '<div class="hdt-eco-card-hint"><span>Xem chi tiết &amp; nhận tin ra mắt</span><span aria-hidden="true">→</span></div>' +
         '</button>';
+
+    const uniCardHtml = uniLive
+      ? '<a class="hdt-eco-card hdt-eco-card-btn is-uni-card" href="' + escapeHtml(uniUrl) + '" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>' +
+          '<div class="hdt-eco-card-top">' +
+            '<div class="hdt-eco-card-main">' +
+              '<div class="hdt-eco-card-title-row">' +
+                buildLockupHtml('/hdt-uni-lockup-light.png', '/hdt-uni-lockup-dark.png', CONFIG.uni.name, 81, 23) +
+                '<span class="hdt-eco-badge is-uni">Mở ↗</span>' +
+              '</div>' +
+              '<p class="hdt-eco-card-desc">' + escapeHtml(UNI_DESCRIPTION) + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</a>'
+      : '';
 
     return (
       '<div class="hdt-eco-menu-head">' +
         '<span class="hdt-eco-menu-kicker">Hệ sinh thái HDT</span>' +
-        '<span class="hdt-eco-menu-sub">Học liệu &amp; Luyện đề</span>' +
+        '<span class="hdt-eco-menu-sub">Học liệu · Luyện đề · Xét tuyển</span>' +
       '</div>' +
       '<div class="hdt-eco-platform-list">' +
         studyCardHtml +
         examCardHtml +
+        uniCardHtml +
       '</div>' +
       '<div class="hdt-eco-menu-foot">' +
         '<div class="hdt-eco-foot-group">' +
@@ -527,13 +618,15 @@
 
     const live = isExamLive();
     const examUrl = live ? getExamUrl() : '';
+    const uniLive = isUniLive();
+    const uniUrl = uniLive ? getUniUrl() : '';
 
     const block = document.createElement('div');
     block.className = 'hdt-eco-drawer-block';
     block.setAttribute('data-hdt-eco-drawer', '1');
 
     const examDrawerItem = live
-      ? '<a class="hdt-eco-drawer-item" href="' + escapeHtml(examUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      ? '<a class="hdt-eco-drawer-item" href="' + escapeHtml(examUrl) + '" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>' +
           '<span class="hdt-eco-drawer-meta">' +
             '<span class="hdt-eco-app-ico is-exam" aria-hidden="true">' + SVG.exam + '</span>' +
             '<span class="hdt-eco-drawer-text">' +
@@ -554,6 +647,19 @@
           '<span class="hdt-eco-badge is-soon">Sắp ra mắt</span>' +
         '</button>';
 
+    const uniDrawerItem = uniLive
+      ? '<a class="hdt-eco-drawer-item is-uni" href="' + escapeHtml(uniUrl) + '" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>' +
+          '<span class="hdt-eco-drawer-meta">' +
+            '<span class="hdt-eco-app-ico is-uni" aria-hidden="true">' + SVG.uni + '</span>' +
+            '<span class="hdt-eco-drawer-text">' +
+              '<strong>' + escapeHtml(CONFIG.uni.name) + '</strong>' +
+              '<small>' + escapeHtml(CONFIG.uni.tagline) + '</small>' +
+            '</span>' +
+          '</span>' +
+          '<span class="hdt-eco-badge is-uni">Mở ↗</span>' +
+        '</a>'
+      : '';
+
     block.innerHTML =
       '<div class="drawer-group-label">Hệ sinh thái HDT</div>' +
       '<div class="hdt-eco-drawer-cards">' +
@@ -568,6 +674,7 @@
           '<span class="hdt-eco-badge is-active">Đang dùng</span>' +
         '</a>' +
         examDrawerItem +
+        uniDrawerItem +
       '</div>';
 
     const footerActions = body.querySelector('.drawer-footer-actions');
@@ -849,6 +956,7 @@
     initHeaderSwitcher();
     hydrateExamCtas(document);
     syncExamLinks(document);
+    syncUniLinks(document);
   }
 
   // =========================================================================
@@ -862,6 +970,11 @@
     getExamUrl,
     normalizeExamUrl,
     syncExamLinks,
+    isUniLive,
+    getUniStatus,
+    getUniUrl,
+    normalizeUniUrl,
+    syncUniLinks,
     safeDeepLink,
     initHeaderSwitcher,
     renderExamCta,

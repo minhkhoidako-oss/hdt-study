@@ -6,9 +6,11 @@ const GOOGLE_ARTICLES_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-
 // Centralized HDT Ecosystem URLs (Single Source of Truth)
 const HDT_STUDY_URL = 'https://tailieu.hdt.io.vn/';
 const HDT_EXAM_URL = 'https://luyende.hdt.io.vn/';
+const HDT_UNI_URL = 'https://uni.hdt.io.vn/';
 if (typeof window !== 'undefined') {
   window.HDT_ECOSYSTEM_URLS = {
     study: HDT_STUDY_URL,
-    exam: HDT_EXAM_URL
+    exam: HDT_EXAM_URL,
+    uni: HDT_UNI_URL
   };
 }

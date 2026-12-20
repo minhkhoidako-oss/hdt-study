@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
-  <link rel="stylesheet" href="hdt-ecosystem.css" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="hdt-ecosystem.css?v=12" />
   <link rel="stylesheet" href="hdt-countdown.css" />
   <style id="hdt-exam-promo-critical">
     .exam-promo-section{padding:14px 0 0;background:var(--bg)}
@@ -640,7 +640,11 @@
         <div class="ecosystem-grid">
           <article class="eco-card">
             <span class="eco-badge is-live">Miễn phí 100%</span>
-            <h3>HDT Study</h3>
+            <div class="eco-card-brand">
+              <img class="brand-lockup brand-lockup-light eco-card-lockup" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="117" height="28" decoding="async" />
+              <img class="brand-lockup brand-lockup-dark eco-card-lockup" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="117" height="28" decoding="async" />
+            </div>
+            <h3 class="sr-only">HDT Study</h3>
             <p>Thư viện tài liệu THPT, ĐGNL và ĐGTD miễn phí — tra cứu thông minh, xem trực tuyến và tải PDF không cần tài khoản.</p>
             <div class="eco-card-foot">
               <a class="btn btn-secondary" href="danh-muc.html">Khám phá kho tài liệu →</a>
@@ -648,10 +652,26 @@
           </article>
           <article class="eco-card">
             <span class="eco-badge is-live">Đã hoạt động</span>
-            <h3>HDT Exam</h3>
+            <div class="eco-card-brand">
+              <img class="brand-lockup brand-lockup-light eco-card-lockup" src="/hdt-exam-lockup-light.webp?v=5" alt="HDT Exam" width="117" height="28" decoding="async" />
+              <img class="brand-lockup brand-lockup-dark eco-card-lockup" src="/hdt-exam-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="117" height="28" decoding="async" />
+            </div>
+            <h3 class="sr-only">HDT Exam</h3>
             <p>Nền tảng luyện đề trực tuyến có bấm giờ, chấm điểm tức thì và phân tích kết quả thuộc hệ sinh thái HDT.</p>
             <div class="eco-card-foot">
               <a class="btn btn-primary" href="https://luyende.hdt.io.vn/" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>Luyện đề trên HDT Exam ↗</a>
+            </div>
+          </article>
+          <article class="eco-card eco-card-uni">
+            <span class="eco-badge is-uni">Xét tuyển ĐH</span>
+            <div class="eco-card-brand">
+              <img class="brand-lockup brand-lockup-light eco-card-lockup" src="/hdt-uni-lockup-light.png" alt="HDT Uni" width="98" height="28" decoding="async" />
+              <img class="brand-lockup brand-lockup-dark eco-card-lockup" src="/hdt-uni-lockup-dark.png" alt="" aria-hidden="true" width="98" height="28" decoding="async" />
+            </div>
+            <h3 class="sr-only">HDT Uni</h3>
+            <p>Tính điểm xét tuyển, tra cứu điểm chuẩn và quản lý nguyện vọng — đồng hành chọn trường, chọn ngành thuộc hệ sinh thái HDT.</p>
+            <div class="eco-card-foot">
+              <a class="btn btn-uni" href="https://uni.hdt.io.vn/" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>Tính điểm trên HDT Uni ↗</a>
             </div>
           </article>
           <article class="eco-card eco-card-accent">
@@ -781,6 +801,7 @@
         <a href="#cong-dong">Nhóm Zalo học tập (1–6)</a>
         <button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button>
         <a href="https://luyende.hdt.io.vn/" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>Luyện đề trên HDT Exam ↗</a>
+        <a href="https://uni.hdt.io.vn/" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>Tính điểm trên HDT Uni ↗</a>
       </div>
       <div class="footer-col">
         <h4>Hỗ trợ &amp; Pháp lý</h4>

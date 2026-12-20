@@ -429,17 +429,20 @@
         return;
       }
 
-      // 1. Ecosystem click (HDT Exam promo bar, switcher, showcase, footer)
-      var ecoEl = target.closest('a[data-hdt-exam-link], a.exam-promo-card, a[href*="luyende.hdt.io.vn"]');
+      // 1. Ecosystem click (HDT Exam & HDT Uni across promo bar, switcher, mobile drawer, showcase, footer)
+      var ecoEl = target.closest('a[data-hdt-exam-link], a.exam-promo-card, a[href*="luyende.hdt.io.vn"], a[data-hdt-uni-link], a[href*="uni.hdt.io.vn"]');
       if (ecoEl) {
-        if (!isDuplicateEvent('ecosystem_click:hdt_exam', 800)) {
+        var isUniTarget = ecoEl.hasAttribute('data-hdt-uni-link') || (ecoEl.getAttribute('href') || '').indexOf('uni.hdt.io.vn') !== -1;
+        var targetProduct = isUniTarget ? 'hdt_uni' : 'hdt_exam';
+        if (!isDuplicateEvent('ecosystem_click:' + targetProduct, 800)) {
           var ecoPlacement = ecoEl.classList.contains('exam-promo-card')
             ? 'promo_bar'
             : (ecoEl.closest('.footer') ? 'footer'
-              : (ecoEl.closest('.hdt-eco-popover, .hdt-eco-modal') ? 'switcher'
-                : (ecoEl.closest('#he-sinh-thai') ? 'ecosystem_showcase' : 'content')));
+              : (ecoEl.closest('.hdt-eco-drawer-block') ? 'mobile_drawer'
+                : (ecoEl.closest('.hdt-eco-menu, .hdt-eco-popover, .hdt-eco-modal') ? 'switcher'
+                  : (ecoEl.closest('#he-sinh-thai') ? 'ecosystem_showcase' : 'content'))));
           sendEvent('ecosystem_click', {
-            target_product: 'hdt_exam',
+            target_product: targetProduct,
             placement: ecoPlacement
           });
         }

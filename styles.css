@@ -1872,6 +1872,54 @@ a.meta-chip:hover {
 }
 .eco-badge.is-live { background: var(--success-soft); color: var(--success); }
 .eco-badge.is-soon { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+.eco-badge.is-uni {
+  background: rgba(20, 84, 232, 0.1);
+  color: #1454e8;
+}
+[data-theme="dark"] .eco-badge.is-uni {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+.eco-card-brand {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  margin-bottom: 10px;
+}
+.eco-card-lockup {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+.eco-card-uni {
+  border-color: rgba(20, 84, 232, 0.24);
+}
+[data-theme="dark"] .eco-card-uni {
+  border-color: rgba(59, 130, 246, 0.34);
+}
+.btn-uni {
+  background: #1454e8;
+  border-color: #1454e8;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(20, 84, 232, 0.22);
+}
+.btn-uni:hover {
+  background: #1044bf;
+  border-color: #1044bf;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(20, 84, 232, 0.3);
+}
+.ecosystem-grid .eco-card-accent {
+  grid-column: 1 / -1;
+}
+@media (min-width: 961px) {
+  .ecosystem-grid .eco-card-accent .eco-course-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+}
 .eco-card-accent .eco-badge {
   background: rgba(255, 255, 255, 0.14);
   color: #e0f2fe;

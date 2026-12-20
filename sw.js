@@ -9,7 +9,7 @@
    - Never caches non-200 error responses.
    ========================================================================== */
 
-const CACHE_VERSION = 'hdt-study-shell-v12';
+const CACHE_VERSION = 'hdt-study-shell-v13';
 const CACHE_PREFIX = 'hdt-study-';
 const OFFLINE_URL = '/offline.html';
 
@@ -40,6 +40,8 @@ const PRECACHE_ASSETS = [
   '/hdt-study-lockup-dark.webp',
   '/hdt-exam-lockup-light.webp',
   '/hdt-exam-lockup-dark.webp',
+  '/hdt-uni-lockup-light.png',
+  '/hdt-uni-lockup-dark.png',
   '/hdt-logo-sm.png',
   '/hdt-icon-192.png',
   '/favicon.ico',
