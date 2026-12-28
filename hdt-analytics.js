@@ -526,7 +526,7 @@
         '<span class="hdt-consent-title">Thống kê ẩn danh (GA4)</span>' +
         '<span class="hdt-consent-badge">Mặc định tắt</span>' +
       '</div>' +
-      '<p class="hdt-consent-text">HDT Study dùng thống kê tối giản để cải thiện kho tài liệu — không thu thập dữ liệu cá nhân, không quảng cáo. Chỉ bật khi bạn từ 16 tuổi trở lên (hoặc có sự đồng ý của phụ huynh). <a href="/chinh-sach-bao-mat.html#thong-ke-va-quyen-rieng-tu">Chi tiết</a></p>' +
+      '<p class="hdt-consent-text">HDT Study dùng thống kê tối giản để cải thiện kho tài liệu — không thu thập dữ liệu cá nhân, không quảng cáo. Chỉ bật khi bạn từ 16 tuổi trở lên (hoặc có sự đồng ý của phụ huynh). <a href="/chinh-sach-bao-mat#thong-ke-va-quyen-rieng-tu">Chi tiết</a></p>' +
       '<div class="hdt-consent-actions">' +
         '<button type="button" class="hdt-consent-btn hdt-consent-btn-decline" data-hdt-consent="decline">Từ chối</button>' +
         '<button type="button" class="hdt-consent-btn hdt-consent-btn-accept" data-hdt-consent="accept">Đủ điều kiện &amp; Đồng ý</button>' +

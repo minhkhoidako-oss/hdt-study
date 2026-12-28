@@ -74,7 +74,7 @@ export async function onRequestGet(context) {
 }
 
 async function notFoundResponse(env, request) {
-  let body = '<h1>404 — Không tìm thấy danh mục học liệu</h1><p><a href="/danh-muc.html">Mở kho tài liệu HDT Study</a></p>';
+  let body = '<h1>404 — Không tìm thấy danh mục học liệu</h1><p><a href="/danh-muc">Mở kho tài liệu HDT Study</a></p>';
   try {
     const res404 = await env.ASSETS.fetch(new Request(new URL('/404.html', request.url)));
     if (res404.ok) body = await res404.text();

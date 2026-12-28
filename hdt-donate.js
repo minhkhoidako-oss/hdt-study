@@ -439,7 +439,7 @@
         <div class="hdt-sheet-actions">
           <button class="btn btn-primary" type="button" id="hdtSupCopyBtn">Sao chép nội dung tin nhắn</button>
           <a class="btn btn-zalo" id="hdtSupZaloBtn" href="${esc(zaloUrl)}" target="_blank" rel="noopener noreferrer">Mở Zalo HDT (${esc(zaloDisplay)}) ↗</a>
-          <a class="btn btn-ghost" href="lien-he.html">Mở trang Hỗ trợ đầy đủ</a>
+          <a class="btn btn-ghost" href="/lien-he">Mở trang Hỗ trợ đầy đủ</a>
         </div>
         <p class="hdt-honest-note">Lưu ý: Sao chép nội dung rồi dán vào Zalo để gửi trực tiếp cho HDT Study — website không tự động gửi tin nhắn và không thu thập thông tin cá nhân của bạn.</p>
       </section>`;

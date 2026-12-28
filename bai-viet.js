@@ -230,7 +230,7 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
       <section class="article-hub-head">
         <div>
           <nav class="breadcrumb" aria-label="Đường dẫn">
-            <a href="index.html">Trang chủ</a>
+            <a href="/">Trang chủ</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
             <span>Góc học tập</span>
           </nav>
@@ -238,7 +238,7 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
           <h1>Mẹo học, chiến lược &amp; kinh nghiệm</h1>
           <p>Nội dung ngắn gọn, thực tế giúp học sinh ôn đúng trọng tâm và giữ nhịp học bền bỉ.</p>
         </div>
-        <a class="article-back-link" href="index.html">← Về trang chủ</a>
+        <a class="article-back-link" href="/">← Về trang chủ</a>
       </section>
       <div class="article-toolbar">
         <input id="articleSearch" type="search" placeholder="Tìm bài viết theo tiêu đề hoặc chủ đề..." autocomplete="off" aria-label="Tìm bài viết" />
@@ -310,7 +310,7 @@ Chỉ khi tự giải lại trọn vẹn câu từng sai mà không nhìn lời 
             <a class="chip" href="/hoc-lieu/tong-on">Tổng ôn &amp; Công thức</a>
             <a class="chip" href="/hoc-lieu/tn-thpt">Ôn thi TN THPT</a>
           </div>
-          <div class="article-detail-cta"><div><strong>HDT Study</strong><span>Khám phá ngay kho tài liệu và đề thi miễn phí.</span></div><a href="danh-muc.html">Mở kho tài liệu →</a></div>
+          <div class="article-detail-cta"><div><strong>HDT Study</strong><span>Khám phá ngay kho tài liệu và đề thi miễn phí.</span></div><a href="/danh-muc">Mở kho tài liệu →</a></div>
         </article>
       </div>`;
     setMeta(article);

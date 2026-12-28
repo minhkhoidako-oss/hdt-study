@@ -317,7 +317,7 @@
     if (code) params.push('exam=' + encodeURIComponent(code));
     const subject = sanitizeLabel(o.subject, 48);
     if (subject) params.push('subject=' + encodeURIComponent(subject));
-    return 'danh-muc.html?' + params.join('&');
+    return '/danh-muc?' + params.join('&');
   }
 
   // =========================================================================
@@ -525,7 +525,7 @@
           '</div>' +
         '</div>' +
         '<div class="hdt-eco-quick-links">' +
-          '<a class="hdt-eco-quick-link" href="danh-muc.html"><span>Kho tài liệu</span><span aria-hidden="true">→</span></a>' +
+          '<a class="hdt-eco-quick-link" href="/danh-muc"><span>Kho tài liệu</span><span aria-hidden="true">→</span></a>' +
           '<a class="hdt-eco-quick-link" href="tai-lieu-cua-toi.html"><span>Góc học tập</span><span aria-hidden="true">→</span></a>' +
         '</div>' +
       '</div>';

@@ -740,7 +740,7 @@
         id: 'hoc-lieu-noi-bat',
         title: 'Học liệu nổi bật',
         desc: 'Các bộ tài liệu được đánh dấu nổi bật và quan tâm nhiều trong kho HDT Study.',
-        href: 'danh-muc.html?bucket=featured',
+        href: '/danh-muc?bucket=featured',
         tone: 'teal',
         match: d => Boolean(d.featured || d.hot)
       }

@@ -4,6 +4,17 @@
 (function () {
   'use strict';
 
+  // Keep the existing static homepage intact. Normalize only the seven paths
+  // redirected by Pages, preserving search parameters and fragment identifiers.
+  const pageRoute = /^\/(danh-muc|mon-hoc|ky-thi|lien-he|ban-quyen|chinh-sach-bao-mat|dieu-khoan)\.html$/;
+  for (const link of document.links) {
+    if (link.origin === location.origin && pageRoute.test(link.pathname)) {
+      link.setAttribute('href', link.pathname.slice(0, -5) + link.search + link.hash);
+    }
+  }
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  if (schema) schema.textContent = schema.textContent.replace(/(\/danh-muc)\.html(?=\?q=)/g, '$1');
+
   const H = window.HDT;
   const S = window.HDTSearch;
   if (!H) return;
@@ -124,7 +135,7 @@
     if (activeQuickType === 'hot') p.set('bucket', 'hot');
     else if (activeQuickType !== 'all') p.set('type', activeQuickType);
     const qs = p.toString();
-    return qs ? `danh-muc.html?${qs}` : 'danh-muc.html';
+    return qs ? `/danh-muc?${qs}` : '/danh-muc';
   }
 
   function renderSummaryBar(totalCount) {
@@ -199,7 +210,7 @@
         const c = subCounts[H.normalizeText(s.name)] || 0;
         const countLabel = resourceData.length ? `${c} tài liệu` : 'Xem kho';
         return `
-          <a class="subject-tile tone-${H.escapeHtml(s.tone)}" href="danh-muc.html?subject=${encodeURIComponent(s.name)}">
+          <a class="subject-tile tone-${H.escapeHtml(s.tone)}" href="/danh-muc?subject=${encodeURIComponent(s.name)}">
             <span class="subject-tile-ico" aria-hidden="true">${H.ICONS[s.iconKey] || H.ICONS.file}</span>
             <span class="subject-tile-copy">
               <strong>${H.escapeHtml(s.name)}</strong>
@@ -218,7 +229,7 @@
         const c = examCounts[e.code] || 0;
         const countLabel = resourceData.length ? `${c} tài liệu` : 'Đang đồng bộ';
         return `
-          <a class="exam-tile tone-${H.escapeHtml(e.tone)}" href="danh-muc.html?exam=${encodeURIComponent(e.code)}">
+          <a class="exam-tile tone-${H.escapeHtml(e.tone)}" href="/danh-muc?exam=${encodeURIComponent(e.code)}">
             <div class="exam-tile-top">
               <span class="exam-mark">${H.escapeHtml(e.short)}</span>
               <span class="exam-count-pill">${countLabel}</span>
@@ -626,7 +637,7 @@
         interestBar.hidden = false;
         interestBar.innerHTML = `
           <span class="interest-label">Môn bạn đang quan tâm:</span>
-          ${topSubjects.map(sub => `<a class="chip" href="danh-muc.html?subject=${encodeURIComponent(sub)}">Khám phá thêm ${H.escapeHtml(sub)} →</a>`).join('')}
+          ${topSubjects.map(sub => `<a class="chip" href="/danh-muc?subject=${encodeURIComponent(sub)}">Khám phá thêm ${H.escapeHtml(sub)} →</a>`).join('')}
           ${bookmarks.length ? `<a class="chip" href="tai-lieu-cua-toi.html">Đã lưu (${bookmarks.length})</a>` : ''}`;
       } else {
         interestBar.hidden = true;
@@ -719,9 +730,9 @@
           if (p.subjects.length) summary.push(p.subjects.join(', '));
           if (p.exam && H.EXAM_MAP[p.exam]) summary.push(H.EXAM_MAP[p.exam].short);
           if (p.type) summary.push(p.type);
-          smartContextBar.innerHTML = `<span>Gợi ý theo mục tiêu: <strong>${H.escapeHtml(summary.join(' · '))}</strong>${rec.usedFallback ? ' (hiển thị thêm tài liệu tham khảo gần nhất)' : ''}</span><a class="chip" href="danh-muc.html?lp=1">Xem lộ trình tham khảo →</a>`;
+          smartContextBar.innerHTML = `<span>Gợi ý theo mục tiêu: <strong>${H.escapeHtml(summary.join(' · '))}</strong>${rec.usedFallback ? ' (hiển thị thêm tài liệu tham khảo gần nhất)' : ''}</span><a class="chip" href="/danh-muc?lp=1">Xem lộ trình tham khảo →</a>`;
         } else {
-          smartContextBar.innerHTML = `<span>Gợi ý dựa trên học liệu nổi bật và tài liệu bạn đã xem. Chọn lớp/môn để nhận gợi ý sát mục tiêu hơn.</span><a class="chip" href="danh-muc.html?lp=1">Xem lộ trình tham khảo →</a>`;
+          smartContextBar.innerHTML = `<span>Gợi ý dựa trên học liệu nổi bật và tài liệu bạn đã xem. Chọn lớp/môn để nhận gợi ý sát mục tiêu hơn.</span><a class="chip" href="/danh-muc?lp=1">Xem lộ trình tham khảo →</a>`;
         }
         document.getElementById('quickEnableSmartBtn')?.addEventListener('click', () => {
           SM.setEnabled(true);
@@ -731,7 +742,7 @@
       }
 
       if (!rec.items.length) {
-        smartBody.innerHTML = `<div class="state-box"><h3>Chưa có tài liệu phù hợp</h3><p>Hãy mở rộng bộ lọc hoặc khám phá toàn bộ kho tài liệu miễn phí.</p><a class="btn btn-primary" href="danh-muc.html">Mở kho tài liệu</a></div>`;
+        smartBody.innerHTML = `<div class="state-box"><h3>Chưa có tài liệu phù hợp</h3><p>Hãy mở rộng bộ lọc hoặc khám phá toàn bộ kho tài liệu miễn phí.</p><a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu</a></div>`;
         return;
       }
       smartBody.innerHTML = `<div class="resource-grid">${rec.items.map(it => `
@@ -755,7 +766,7 @@
         } else {
           smartContextBar.innerHTML = `
             <span>Kho hiện có <strong>${wn.totalDocs}</strong> tài liệu miễn phí. Tài liệu mới bổ sung sau lần truy cập này sẽ hiển thị tự động tại đây.</span>
-            <a class="chip" href="danh-muc.html">Khám phá toàn bộ kho →</a>`;
+            <a class="chip" href="/danh-muc">Khám phá toàn bộ kho →</a>`;
         }
         document.getElementById('markWhatsNewSeenBtn')?.addEventListener('click', () => {
           SM.markAllWhatsNewSeen(resourceData);
@@ -774,7 +785,7 @@
               <span class="smart-reason-pill">${H.escapeHtml(it.badge)}</span>
               ${H.renderDocumentCard(it.doc, { useModalOnIndex: true })}
             </div>`).join('')}</div>`
-        : `<div class="state-box"><h3>Bạn đã xem rất nhiều tài liệu rồi</h3><p>Hãy dùng tìm kiếm nhanh hoặc mở Kho tài liệu để khám phá thêm các chuyên đề mới.</p><a class="btn btn-primary" href="danh-muc.html">Mở kho tài liệu</a></div>`;
+        : `<div class="state-box"><h3>Bạn đã xem rất nhiều tài liệu rồi</h3><p>Hãy dùng tìm kiếm nhanh hoặc mở Kho tài liệu để khám phá thêm các chuyên đề mới.</p><a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu</a></div>`;
       return;
     }
 
@@ -782,7 +793,7 @@
       const cols = SM.buildSmartCollections(resourceData);
       if (smartContextBar) {
         smartContextBar.hidden = false;
-        smartContextBar.innerHTML = `<span><strong>${cols.length} bộ học liệu</strong> được gom nhóm tự động từ dữ liệu thật theo môn học, lớp và kỳ thi.</span><a class="chip" href="danh-muc.html?lp=1">Lộ trình học liệu 5 bước →</a>`;
+        smartContextBar.innerHTML = `<span><strong>${cols.length} bộ học liệu</strong> được gom nhóm tự động từ dữ liệu thật theo môn học, lớp và kỳ thi.</span><a class="chip" href="/danh-muc?lp=1">Lộ trình học liệu 5 bước →</a>`;
       }
       smartBody.innerHTML = cols.length
         ? `<div class="smart-coll-grid">${cols.map(c => `
@@ -797,7 +808,7 @@
               </div>
               <div class="smart-coll-foot"><span>Khám phá bộ này</span><span aria-hidden="true">→</span></div>
             </a>`).join('')}</div>`
-        : `<div class="state-box"><h3>Đang cập nhật bộ học liệu</h3><a class="btn btn-primary" href="danh-muc.html">Mở kho tài liệu</a></div>`;
+        : `<div class="state-box"><h3>Đang cập nhật bộ học liệu</h3><a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu</a></div>`;
     }
   }
 

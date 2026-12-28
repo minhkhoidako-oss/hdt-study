@@ -2445,7 +2445,7 @@
                           <div class="ws-doc-foot">
                             ${item.available && item.url
                               ? `<a class="ws-link-btn" href="${esc(item.url)}">Xem tài liệu →</a>`
-                              : `<a class="ws-link-btn" href="danh-muc.html?q=${encodeURIComponent(item.title.slice(0, 32))}">Tìm bản thay thế →</a>`
+                              : `<a class="ws-link-btn" href="/danh-muc?q=${encodeURIComponent(item.title.slice(0, 32))}">Tìm bản thay thế →</a>`
                             }
                             <div class="ws-doc-foot-right">
                               ${activeCol ? `
@@ -2475,7 +2475,7 @@
                             ? 'Chưa có lịch sử xem gần đây trên trình duyệt này.'
                             : 'Bộ sưu tập này chưa có tài liệu. Chọn "Tất cả đã lưu" và bấm "Bộ sưu tập" trên tài liệu bất kỳ để thêm vào đây.')
                     }</p>
-                    <a class="ws-btn ws-btn-primary ws-btn-sm" href="danh-muc.html">Khám phá Kho tài liệu →</a>
+                    <a class="ws-btn ws-btn-primary ws-btn-sm" href="/danh-muc">Khám phá Kho tài liệu →</a>
                   </div>
                 `}
               </div>

@@ -104,7 +104,7 @@
       sourceLabel: 'ĐH Sư phạm Hà Nội (tuyensinh.hnue.edu.vn)',
       sourceUrl: 'https://tuyensinh.hnue.edu.vn/tin-tuc/thong-bao-ve-ky-thi-spt-2027',
       verifiedAt: '2026-12-28',
-      docsHref: '/danh-muc.html?exam=spt',
+      docsHref: '/danh-muc?exam=spt',
       timezone: TIMEZONE
     }),
     Object.freeze({

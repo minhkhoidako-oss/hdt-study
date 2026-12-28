@@ -446,7 +446,7 @@
           <div class="ac-group-head"><span>Đi nhanh theo kỳ thi</span></div>
           <div class="ac-list">
             ${H.EXAMS.slice(0, 4).map(e => `
-              <a class="ac-row ac-item" role="option" href="danh-muc.html?exam=${encodeURIComponent(e.code)}">
+              <a class="ac-row ac-item" role="option" href="/danh-muc?exam=${encodeURIComponent(e.code)}">
                 <span class="ac-badge tone-${H.escapeHtml(e.tone)}">${H.escapeHtml(e.short)}</span>
                 <span class="ac-row-main"><strong>${H.escapeHtml(e.name)}</strong><small>${H.escapeHtml(e.org)}</small></span>
                 <span class="ac-row-end" aria-hidden="true">→</span>
@@ -485,7 +485,7 @@
           <div class="ac-group-head"><span>Môn học</span></div>
           <div class="ac-list">
             ${res.subjects.map(s => `
-              <a class="ac-row ac-item" role="option" href="danh-muc.html?subject=${encodeURIComponent(s.name)}">
+              <a class="ac-row ac-item" role="option" href="/danh-muc?subject=${encodeURIComponent(s.name)}">
                 <span class="ac-ico tone-${H.escapeHtml(s.tone)}" aria-hidden="true">${H.ICONS[s.iconKey] || H.ICONS.file}</span>
                 <span class="ac-row-main"><strong>${highlight(s.name, q)}</strong><small>${H.escapeHtml(s.subtitle)}</small></span>
                 <span class="ac-row-end">${s.count} tài liệu</span>
@@ -501,7 +501,7 @@
           <div class="ac-group-head"><span>Kỳ thi</span></div>
           <div class="ac-list">
             ${res.exams.map(e => `
-              <a class="ac-row ac-item" role="option" href="danh-muc.html?exam=${encodeURIComponent(e.code)}">
+              <a class="ac-row ac-item" role="option" href="/danh-muc?exam=${encodeURIComponent(e.code)}">
                 <span class="ac-badge tone-${H.escapeHtml(e.tone)}">${H.escapeHtml(e.short)}</span>
                 <span class="ac-row-main"><strong>${highlight(e.name, q)}</strong><small>${H.escapeHtml(e.org)}</small></span>
                 <span class="ac-row-end">${e.count} tài liệu</span>
@@ -531,7 +531,7 @@
 
     // Footer CTA to view all results
     if (res.totalMatches > 0) {
-      const footerHref = `danh-muc.html?q=${encodeURIComponent(q)}`;
+      const footerHref = `/danh-muc?q=${encodeURIComponent(q)}`;
       const actionAttr = o.inlineSubmit ? 'data-ac-action="submit"' : '';
       parts.push(`
         <div class="ac-foot">
@@ -644,7 +644,7 @@
         addRecent(val);
         close();
         if (typeof options.onSubmit === 'function') options.onSubmit(val);
-        else location.href = `danh-muc.html?q=${encodeURIComponent(val)}`;
+        else location.href = `/danh-muc?q=${encodeURIComponent(val)}`;
         return;
       }
       if (action === 'submit') {
@@ -652,7 +652,7 @@
         if (val) addRecent(val);
         close();
         if (typeof options.onSubmit === 'function') options.onSubmit(val);
-        else location.href = `danh-muc.html?q=${encodeURIComponent(val)}`;
+        else location.href = `/danh-muc?q=${encodeURIComponent(val)}`;
         return;
       }
       if (el.tagName === 'A' && el.href) {
@@ -716,7 +716,7 @@
         <div class="cmd-results" id="cmdSearchResults" role="listbox"></div>
         <div class="cmd-bar-foot">
           <span><kbd>↑</kbd><kbd>↓</kbd> Di chuyển · <kbd>Enter</kbd> Chọn · <kbd>Esc</kbd> Đóng</span>
-          <a href="danh-muc.html">Mở Kho tài liệu →</a>
+          <a href="/danh-muc">Mở Kho tài liệu →</a>
         </div>
       </section>`;
     document.body.appendChild(cmdModal);
@@ -788,7 +788,7 @@
         if (q) {
           addRecent(q);
           closeCommandSearch();
-          location.href = `danh-muc.html?q=${encodeURIComponent(q)}`;
+          location.href = `/danh-muc?q=${encodeURIComponent(q)}`;
         }
       }
     });

@@ -12,7 +12,7 @@ import {
   previewRobotsHeaders
 } from './_lib/seo-engine.js';
 
-const CACHE_KEY_VERSION = 'v2-tailieu';
+const CACHE_KEY_VERSION = 'v3-clean-paths';
 const LAST_GOOD_MAX_MS = 24 * 60 * 60 * 1000;
 let lastGoodXml = '';
 let lastGoodXmlTs = 0;
