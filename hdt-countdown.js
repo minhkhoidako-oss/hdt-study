@@ -30,8 +30,8 @@
       timeNote: 'Tính đến 00:00 ngày 11/06/2027 (giờ Việt Nam) — mốc đếm ngược theo ngày, chưa phải giờ bắt đầu thi.',
       encouragement: 'Mỗi ngày ôn chắc một chuyên đề nhỏ sẽ tạo nên bước tiến lớn trước kỳ thi.',
       sourceLabel: 'Bộ GD&ĐT — Quyết định 2308/QĐ-BGDĐT',
-      sourceUrl: 'https://moet.gov.vn/',
-      verifiedAt: '2026-12-01',
+      sourceUrl: 'https://xaydungchinhsach.chinhphu.vn/khung-ke-hoach-thoi-gian-nam-hoc-toan-quoc-tu-nam-hoc-2026-2027-119260808104932719.htm',
+      verifiedAt: '2026-12-28',
       docsHref: '/hoc-lieu/tn-thpt',
       timezone: TIMEZONE
     }),
@@ -47,9 +47,9 @@
       statusLabel: 'Lịch dự kiến',
       timeNote: 'Tính đến 00:00 ngày 16/01/2027 (giờ Việt Nam). Đăng ký đợt 1: 05–15/12/2026; Đợt 2: 20–21/03/2027; Đợt 3: 22–23/05/2027.',
       encouragement: 'Luyện đều tư duy Toán, Đọc hiểu và Giải quyết vấn đề để giữ nhịp làm bài trên máy tính.',
-      sourceLabel: 'ĐH Bách khoa Hà Nội (tsa.hust.edu.vn)',
-      sourceUrl: 'https://tsa.hust.edu.vn/',
-      verifiedAt: '2026-12-01',
+      sourceLabel: 'ĐH Bách khoa Hà Nội (hust.edu.vn)',
+      sourceUrl: 'https://hust.edu.vn/vi/news/tin-tuc-su-kien/tsa-nam-2027-mo-rong-dia-ban-ung-dung-cong-nghe-hien-dai-656076.html',
+      verifiedAt: '2026-12-28',
       docsHref: '/hoc-lieu/tsa',
       timezone: TIMEZONE
     }),
@@ -65,9 +65,9 @@
       statusLabel: 'Lịch dự kiến',
       timeNote: 'Tính đến 00:00 ngày 28/03/2027 (giờ Việt Nam). Đăng ký đợt 1: 22/01–12/02/2027; Đợt 2 dự kiến 23/05/2027.',
       encouragement: 'Cân bằng 3 mảng Ngôn ngữ, Toán học và Tư duy khoa học — rèn phân bổ thời gian 150 phút.',
-      sourceLabel: 'ĐHQG TP.HCM (thinangluc.vnuhcm.edu.vn)',
-      sourceUrl: 'https://thinangluc.vnuhcm.edu.vn/',
-      verifiedAt: '2026-12-01',
+      sourceLabel: 'ĐHQG TP.HCM (cetqa.vnuhcm.edu.vn)',
+      sourceUrl: 'https://cetqa.vnuhcm.edu.vn/tin-tuc/ky-thi-danh-gia-nang-luc-dhqghcm-nam-2027-tiep-tuc-to-chuc-02-dot-truoc-ky-thi-tot-nghiep-thpt-p-407.html',
+      verifiedAt: '2026-12-28',
       docsHref: '/hoc-lieu/v-act',
       timezone: TIMEZONE
     }),
@@ -75,17 +75,17 @@
       id: 'hsa-2027',
       code: 'hsa',
       short: 'HSA 2027',
-      name: 'ĐGNL ĐHQG Hà Nội (HSA) 2027',
-      targetIso: '',
-      endIso: '',
-      dateDisplay: 'Chưa công bố lịch thi',
-      status: 'unannounced',
-      statusLabel: 'Chưa công bố',
-      timeNote: 'ĐHQG Hà Nội chưa công bố ngày thi chính thức năm 2027. HDT Study sẽ cập nhật ngay khi có thông báo chính thức.',
+      name: 'ĐGNL ĐHQG Hà Nội (HSA) — Đợt 701',
+      targetIso: '2027-03-13T00:00:00+07:00',
+      endIso: '2027-03-14T23:59:59+07:00',
+      dateDisplay: 'Đợt 701: 13 – 14/03/2027',
+      status: 'estimated',
+      statusLabel: 'Lịch dự kiến',
+      timeNote: 'Tính đến 00:00 ngày 13/03/2027 (giờ Việt Nam). Dự kiến 5 đợt: 701 (13–14/03), 702 (27–28/03), 703 (10–11/04), 704 (24–25/04), 705 (08–09/05/2027).',
       encouragement: 'Bạn vẫn có thể ôn trước kho chuyên đề và đề luyện HSA miễn phí để sẵn sàng sớm.',
-      sourceLabel: 'Trung tâm Khảo thí ĐHQGHN (khaothi.vnu.edu.vn)',
-      sourceUrl: 'https://khaothi.vnu.edu.vn/',
-      verifiedAt: '2026-12-01',
+      sourceLabel: 'ĐHQG Hà Nội (hsa.edu.vn · 26/12/2026)',
+      sourceUrl: 'https://www.hsa.edu.vn/bai-dang/64',
+      verifiedAt: '2026-12-28',
       docsHref: '/hoc-lieu/hsa',
       timezone: TIMEZONE
     }),
@@ -99,11 +99,11 @@
       dateDisplay: 'Chưa công bố lịch thi',
       status: 'unannounced',
       statusLabel: 'Chưa công bố',
-      timeNote: 'Trường ĐH Sư phạm Hà Nội chưa công bố lịch thi SPT 2027 chính thức.',
+      timeNote: 'ĐH Sư phạm Hà Nội chưa công bố ngày thi SPT 2027. Mốc trước 15/01/2027 là hạn công bố thông tin các đợt thi.',
       encouragement: 'Chủ động nắm chắc kiến thức nền lớp 12 theo chương trình GDPT 2018.',
-      sourceLabel: 'ĐH Sư phạm Hà Nội (hnue.edu.vn)',
-      sourceUrl: 'https://hnue.edu.vn/',
-      verifiedAt: '2026-12-01',
+      sourceLabel: 'ĐH Sư phạm Hà Nội (tuyensinh.hnue.edu.vn)',
+      sourceUrl: 'https://tuyensinh.hnue.edu.vn/tin-tuc/thong-bao-ve-ky-thi-spt-2027',
+      verifiedAt: '2026-12-28',
       docsHref: '/danh-muc.html?exam=spt',
       timezone: TIMEZONE
     }),
@@ -119,9 +119,9 @@
       statusLabel: 'Chưa công bố',
       timeNote: 'Trường ĐH Sư phạm TP.HCM chưa công bố lịch thi H-SCA 2027 chính thức.',
       encouragement: 'Bạn có thể khám phá kho đề và chuyên đề H-SCA miễn phí trong lúc chờ lịch chính thức.',
-      sourceLabel: 'ĐH Sư phạm TP.HCM (hcmue.edu.vn)',
-      sourceUrl: 'https://hcmue.edu.vn/',
-      verifiedAt: '2026-12-01',
+      sourceLabel: 'ĐH Sư phạm TP.HCM (dgnl.hcmue.edu.vn)',
+      sourceUrl: 'https://dgnl.hcmue.edu.vn/',
+      verifiedAt: '2026-12-28',
       docsHref: '/hoc-lieu/hsca',
       timezone: TIMEZONE
     })
@@ -138,9 +138,9 @@
       statusLabel: 'Dự kiến',
       title: 'Khung lịch Kỳ thi Tốt nghiệp THPT 2027: dự kiến 11 – 12/06/2027',
       summary: 'Theo Quyết định 2308/QĐ-BGDĐT về khung kế hoạch thời gian năm học từ 2026–2027, kỳ thi gồm 2 môn bắt buộc (Toán, Ngữ văn) và 2 môn tự chọn theo Chương trình GDPT 2018.',
-      sourceLabel: 'Bộ GD&ĐT (moet.gov.vn)',
-      sourceUrl: 'https://moet.gov.vn/',
-      updatedAt: '01/12/2026'
+      sourceLabel: 'Bộ GD&ĐT (chinhphu.vn)',
+      sourceUrl: 'https://xaydungchinhsach.chinhphu.vn/khung-ke-hoach-thoi-gian-nam-hoc-toan-quoc-tu-nam-hoc-2026-2027-119260808104932719.htm',
+      updatedAt: '28/12/2026'
     }),
     Object.freeze({
       id: 'ann-tsa-2027',
@@ -149,9 +149,9 @@
       statusLabel: 'Dự kiến',
       title: 'ĐGTD Bách Khoa (TSA) 2027 dự kiến 3 đợt — Đợt 1 mở đăng ký từ 05/12/2026',
       summary: 'Đợt 1 thi 16–17/01/2027 (ĐK 05–15/12/2026); Đợt 2 thi 20–21/03/2027 (ĐK 05–15/02/2027); Đợt 3 thi 22–23/05/2027 (ĐK 05–15/04/2027) trên máy tính.',
-      sourceLabel: 'ĐH Bách khoa Hà Nội (tsa.hust.edu.vn)',
-      sourceUrl: 'https://tsa.hust.edu.vn/',
-      updatedAt: '01/12/2026'
+      sourceLabel: 'ĐH Bách khoa Hà Nội (hust.edu.vn)',
+      sourceUrl: 'https://hust.edu.vn/vi/news/tin-tuc-su-kien/tsa-nam-2027-mo-rong-dia-ban-ung-dung-cong-nghe-hien-dai-656076.html',
+      updatedAt: '28/12/2026'
     }),
     Object.freeze({
       id: 'ann-vact-2027',
@@ -160,9 +160,9 @@
       statusLabel: 'Dự kiến',
       title: 'ĐGNL ĐHQG-HCM (V-ACT) 2027: Đợt 1 dự kiến thi 28/03/2027',
       summary: 'Đăng ký đợt 1 từ 22/01 đến 12/02/2027, giữ cấu trúc 120 câu trắc nghiệm trong 150 phút trên giấy. Đợt 2 dự kiến tổ chức ngày 23/05/2027.',
-      sourceLabel: 'ĐHQG TP.HCM (thinangluc.vnuhcm.edu.vn)',
-      sourceUrl: 'https://thinangluc.vnuhcm.edu.vn/',
-      updatedAt: '01/12/2026'
+      sourceLabel: 'ĐHQG TP.HCM (cetqa.vnuhcm.edu.vn)',
+      sourceUrl: 'https://cetqa.vnuhcm.edu.vn/tin-tuc/ky-thi-danh-gia-nang-luc-dhqghcm-nam-2027-tiep-tuc-to-chuc-02-dot-truoc-ky-thi-tot-nghiep-thpt-p-407.html',
+      updatedAt: '28/12/2026'
     })
   ]);
 
@@ -353,7 +353,7 @@
         <div class="cd-ann-box">
           <div class="cd-ann-head">
             <span class="cd-ann-title">${ICONS.bell} Thông tin kỳ thi 2027 đã xác minh</span>
-            <span class="cd-ann-verified">Cập nhật: 01/12/2026</span>
+            <span class="cd-ann-verified">Cập nhật: 28/12/2026</span>
           </div>
           <div class="cd-ann-list">
             ${ANNOUNCEMENTS.map(a => `
