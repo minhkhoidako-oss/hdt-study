@@ -26,7 +26,6 @@ export const PRODUCTION_HOSTS = Object.freeze([PRIMARY_PROD_HOST, LEGACY_PROD_HO
 export const SITE_NAME = 'HDT Study';
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-hdt-study.png`;
 export const LOGO_URL = `${SITE_ORIGIN}/hdt-logo-sm.png`;
-export const GSC_VERIFICATION = 'oQdkvbkf5qxvspjXh7YumK55d_rEX-t7z6xdDZasADI';
 
 // Trusted read-only upstream CSV URL (never accepts user-supplied URLs)
 export const TRUSTED_DOCS_CSV_URL =
@@ -467,8 +466,8 @@ export function buildProgrammaticLandings(docs) {
       h1: `Tài liệu học tập lớp ${g} miễn phí`,
       crumb: `Lớp ${g}`,
       parentName: 'Kho tài liệu',
-      parentHref: '/danh-muc.html',
-      filterHref: `/danh-muc.html?grade=${g}`,
+      parentHref: '/danh-muc',
+      filterHref: `/danh-muc?grade=${g}`,
       match: d => String(d.grade) === g,
       descFor: count => `Tổng hợp ${count} tài liệu lớp ${g} miễn phí gồm chuyên đề, tổng ôn và đề luyện tập trên HDT Study.`
     });
@@ -484,8 +483,8 @@ export function buildProgrammaticLandings(docs) {
       h1: `Tài liệu môn ${s.name} THPT miễn phí`,
       crumb: s.name,
       parentName: 'Môn học',
-      parentHref: '/mon-hoc.html',
-      filterHref: `/danh-muc.html?subject=${encodeURIComponent(s.name)}`,
+      parentHref: '/mon-hoc',
+      filterHref: `/danh-muc?subject=${encodeURIComponent(s.name)}`,
       match: d => normalizeText(d.subject) === normalizeText(s.name),
       descFor: count => `Kho ${count} tài liệu môn ${s.name} miễn phí cho học sinh THPT: chuyên đề, bài tập, tổng ôn và đề luyện trên HDT Study.`
     });
@@ -501,8 +500,8 @@ export function buildProgrammaticLandings(docs) {
       h1: `Tài liệu ôn thi ${ex.name}`,
       crumb: ex.short,
       parentName: 'Đề thi & kỳ thi',
-      parentHref: '/ky-thi.html',
-      filterHref: `/danh-muc.html?exam=${encodeURIComponent(ex.code)}`,
+      parentHref: '/ky-thi',
+      filterHref: `/danh-muc?exam=${encodeURIComponent(ex.code)}`,
       match: d => Array.isArray(d.examCodes) && d.examCodes.includes(ex.code),
       descFor: count => `Tổng hợp ${count} tài liệu và đề luyện ôn thi ${ex.name} (${ex.org}) miễn phí, tải trực tiếp trên HDT Study.`
     });
@@ -521,7 +520,7 @@ export function buildProgrammaticLandings(docs) {
         crumb: `${s.name} ${g}`,
         parentName: s.name,
         parentHref: `/hoc-lieu/${s.slug}`,
-        filterHref: `/danh-muc.html?subject=${encodeURIComponent(s.name)}&grade=${g}`,
+        filterHref: `/danh-muc?subject=${encodeURIComponent(s.name)}&grade=${g}`,
         match: d => normalizeText(d.subject) === normalizeText(s.name) && String(d.grade) === g,
         descFor: count => `Bộ ${count} tài liệu ${s.name} lớp ${g} miễn phí trên HDT Study, hỗ trợ đọc trực tuyến và tải PDF không cần đăng nhập.`
       });
@@ -541,8 +540,8 @@ export function buildProgrammaticLandings(docs) {
       h1: `${t.label} miễn phí`,
       crumb: t.type,
       parentName: 'Kho tài liệu',
-      parentHref: '/danh-muc.html',
-      filterHref: `/danh-muc.html?type=${encodeURIComponent(t.type)}`,
+      parentHref: '/danh-muc',
+      filterHref: `/danh-muc?type=${encodeURIComponent(t.type)}`,
       match: t.match,
       descFor: count => `Tổng hợp ${count} tài liệu ${t.label.toLowerCase()} miễn phí cho học sinh lớp 10–12 trên HDT Study.`
     });
@@ -607,14 +606,14 @@ export function buildSitemapXml(docs, articles = FALLBACK_ARTICLES) {
   // 1. Core indexable static pages (excludes tai-lieu-cua-toi.html local-only & 404.html!)
   [
     `${SITE_ORIGIN}/`,
-    `${SITE_ORIGIN}/danh-muc.html`,
-    `${SITE_ORIGIN}/mon-hoc.html`,
-    `${SITE_ORIGIN}/ky-thi.html`,
+    `${SITE_ORIGIN}/danh-muc`,
+    `${SITE_ORIGIN}/mon-hoc`,
+    `${SITE_ORIGIN}/ky-thi`,
     `${SITE_ORIGIN}/bai-viet.html`,
-    `${SITE_ORIGIN}/lien-he.html`,
-    `${SITE_ORIGIN}/ban-quyen.html`,
-    `${SITE_ORIGIN}/chinh-sach-bao-mat.html`,
-    `${SITE_ORIGIN}/dieu-khoan.html`
+    `${SITE_ORIGIN}/lien-he`,
+    `${SITE_ORIGIN}/ban-quyen`,
+    `${SITE_ORIGIN}/chinh-sach-bao-mat`,
+    `${SITE_ORIGIN}/dieu-khoan`
   ].forEach(u => add(u));
 
   // 2. Qualifying programmatic landing pages (>= MIN_LANDING_DOCS real docs)
@@ -664,7 +663,7 @@ export function buildDocumentMeta(doc) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Kho tài liệu', item: `${SITE_ORIGIN}/danh-muc.html` },
+          { '@type': 'ListItem', position: 2, name: 'Kho tài liệu', item: `${SITE_ORIGIN}/danh-muc` },
           { '@type': 'ListItem', position: 3, name: doc.title, item: canonical }
         ]
       },
@@ -690,8 +689,8 @@ export function renderDocumentSsrHtml(templateHtml, doc, relatedDocs, requestUrl
   const meta = buildDocumentMeta(doc);
   const robots = isProductionHost(requestUrl) ? 'index,follow' : 'noindex,nofollow';
   const subObj = SUBJECTS.find(s => normalizeText(s.name) === normalizeText(doc.subject));
-  const subLandingHref = subObj ? `/hoc-lieu/${subObj.slug}` : `/danh-muc.html?subject=${encodeURIComponent(doc.subject)}`;
-  const examLandingHref = doc.primaryExam ? `/hoc-lieu/${doc.primaryExam.code}` : '/ky-thi.html';
+  const subLandingHref = subObj ? `/hoc-lieu/${subObj.slug}` : `/danh-muc?subject=${encodeURIComponent(doc.subject)}`;
+  const examLandingHref = doc.primaryExam ? `/hoc-lieu/${doc.primaryExam.code}` : '/ky-thi';
 
   const relatedLinksHtml = (relatedDocs || []).map(x => `
     <article class="doc-card resource-card">
@@ -800,9 +799,9 @@ export function renderDocumentErrorHtml(templateHtml, status, heading, message, 
         <h1>${escapeHtml(heading)}</h1>
         <p class="detail-desc">${escapeHtml(message)}</p>
         <div class="detail-action-row">
-          <a class="btn btn-primary" href="/danh-muc.html">Mở kho tài liệu →</a>
+          <a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu →</a>
           <a class="btn btn-secondary" href="/">Về trang chủ</a>
-          <a class="btn btn-ghost" href="/lien-he.html?topic=request">Đề xuất tài liệu</a>
+          <a class="btn btn-ghost" href="/lien-he?topic=request">Đề xuất tài liệu</a>
         </div>
       </div>`;
   html = html.replace(/<strong id="crumbTitle">[\s\S]*?<\/strong>/i, () => `<strong id="crumbTitle">${escapeHtml(heading)}</strong>`);
@@ -855,7 +854,7 @@ export function renderArticleSsrHtml(templateHtml, article, requestUrl) {
   const ldTag = `<script id="articleSchema" type="application/ld+json">${safeJsonLd(schema)}</script>`;
   html = html.replace(/<\/head>/i, () => `  ${ldTag}\n</head>`);
 
-  const ssrArticle = `<section class="section"><div class="container"><article class="article-detail" data-ssr-article="${escapeHtml(article.slug)}"><span class="section-kicker">${escapeHtml(article.category || 'Góc học tập')}</span><h1>${escapeHtml(article.title)}</h1><p class="page-hero-lead">${escapeHtml(desc)}</p><div class="filter-row" style="margin-top:16px"><a class="btn btn-primary" href="/danh-muc.html">Mở kho tài liệu miễn phí →</a><a class="btn btn-secondary" href="/bai-viet.html">← Tất cả bài viết</a></div></article></div></section>`;
+  const ssrArticle = `<section class="section"><div class="container"><article class="article-detail" data-ssr-article="${escapeHtml(article.slug)}"><span class="section-kicker">${escapeHtml(article.category || 'Góc học tập')}</span><h1>${escapeHtml(article.title)}</h1><p class="page-hero-lead">${escapeHtml(desc)}</p><div class="filter-row" style="margin-top:16px"><a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu miễn phí →</a><a class="btn btn-secondary" href="/bai-viet.html">← Tất cả bài viết</a></div></article></div></section>`;
   html = html.replace(/<main id="articleApp"><\/main>/i, () => `<main id="articleApp">${ssrArticle}</main>`);
   return html;
 }
@@ -863,6 +862,20 @@ export function renderArticleSsrHtml(templateHtml, article, requestUrl) {
 // =========================================================================
 // Programmatic SEO Landing Page SSR Renderer (/hoc-lieu/<slug>)
 // =========================================================================
+const CARD_LIMIT = 48;
+
+// Keep later documents reachable without JavaScript, without building hundreds of full cards.
+function renderMoreDocuments(docs) {
+  if (docs.length <= CARD_LIMIT) return '';
+  const links = docs.slice(CARD_LIMIT).map(doc =>
+    `<li><a href="${escapeHtml(documentRelativePath(doc.slug))}">${escapeHtml(doc.title)}</a></li>`
+  ).join('\n');
+  return `<details class="landing-more">
+    <summary>Xem thêm ${docs.length - CARD_LIMIT} tài liệu trong danh mục</summary>
+    <ol start="${CARD_LIMIT + 1}">${links}</ol>
+  </details>`;
+}
+
 export function renderLandingHtml(landing, allLandings, requestUrl) {
   const robots = (landing.indexable && isProductionHost(requestUrl)) ? 'index,follow' : 'noindex,follow';
   const siblingLinks = (allLandings || [])
@@ -902,7 +915,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   };
 
   const cardsHtml = landing.docs.length
-    ? landing.docs.slice(0, 48).map(d => `
+    ? landing.docs.slice(0, CARD_LIMIT).map(d => `
         <article class="doc-card resource-card">
           <div class="doc-card-head">
             <div class="doc-card-subject">
@@ -927,7 +940,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
             ${d.downloadUrl ? `<a class="doc-dl-btn" href="${escapeHtml(d.downloadUrl)}" target="_blank" rel="noopener noreferrer">Tải</a>` : ''}
           </div>
         </article>`).join('')
-    : `<div class="state-box"><h3>Chưa có tài liệu trong danh mục này</h3><p>Kho tài liệu đang được cập nhật. Bạn có thể khám phá toàn bộ học liệu miễn phí hoặc đề xuất tài liệu cần tìm.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary" href="/danh-muc.html">Mở kho tài liệu</a><a class="btn btn-secondary" href="/lien-he.html?topic=request">Đề xuất tài liệu</a></div></div>`;
+    : `<div class="state-box"><h3>Chưa có tài liệu trong danh mục này</h3><p>Kho tài liệu đang được cập nhật. Bạn có thể khám phá toàn bộ học liệu miễn phí hoặc đề xuất tài liệu cần tìm.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary" href="/danh-muc">Mở kho tài liệu</a><a class="btn btn-secondary" href="/lien-he?topic=request">Đề xuất tài liệu</a></div></div>`;
 
   return `<!doctype html>
 <html lang="vi">
@@ -967,16 +980,16 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
   <header class="header" id="header">
     <div class="container nav-wrap">
-      <a class="brand" href="/index.html" aria-label="HDT Study — Trang chủ">
+      <a class="brand" href="/" aria-label="HDT Study — Trang chủ">
         <img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="150" height="36" decoding="async" />
         <img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="150" height="36" decoding="async" />
       </a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="/danh-muc.html">Kho tài liệu</a>
-        <a href="/ky-thi.html">Đề thi &amp; kỳ thi</a>
-        <a href="/mon-hoc.html">Môn học</a>
+        <a href="/danh-muc">Kho tài liệu</a>
+        <a href="/ky-thi">Đề thi &amp; kỳ thi</a>
+        <a href="/mon-hoc">Môn học</a>
         <a href="/bai-viet.html">Góc học tập</a>
-        <a href="/lien-he.html">Hỗ trợ &amp; Liên hệ</a>
+        <a href="/lien-he">Hỗ trợ &amp; Liên hệ</a>
       </nav>
       <div class="nav-actions">
         <button class="nav-search-trigger" id="navSearchBtn" type="button" data-open-search aria-label="Tìm kiếm nhanh toàn trang (Ctrl+K)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Tìm nhanh</span><kbd>Ctrl K</kbd></button>
@@ -992,18 +1005,18 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
     <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
     <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
       <div class="mobile-drawer-head">
-        <a class="brand" href="/index.html" aria-label="HDT Study — Trang chủ"><img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="134" height="32" decoding="async" /><img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="134" height="32" decoding="async" /></a>
+        <a class="brand" href="/" aria-label="HDT Study — Trang chủ"><img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="134" height="32" decoding="async" /><img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="134" height="32" decoding="async" /></a>
         <button class="btn-icon" id="mobileDrawerClose" type="button" aria-label="Đóng menu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="mobile-drawer-body">
         <nav class="drawer-nav" aria-label="Menu di động">
           <a href="/">Trang chủ <span>→</span></a>
-          <a href="/danh-muc.html">Kho tài liệu <span>→</span></a>
+          <a href="/danh-muc">Kho tài liệu <span>→</span></a>
           <a href="/tai-lieu-cua-toi.html">Tài liệu của tôi <span>→</span></a>
-          <a href="/ky-thi.html">Đề thi &amp; kỳ thi <span>→</span></a>
-          <a href="/mon-hoc.html">Môn học THPT <span>→</span></a>
+          <a href="/ky-thi">Đề thi &amp; kỳ thi <span>→</span></a>
+          <a href="/mon-hoc">Môn học THPT <span>→</span></a>
           <a href="/bai-viet.html">Góc học tập <span>→</span></a>
-          <a href="/lien-he.html">Hỗ trợ &amp; Liên hệ <span>→</span></a>
+          <a href="/lien-he">Hỗ trợ &amp; Liên hệ <span>→</span></a>
         </nav>
       </div>
     </aside>
@@ -1024,7 +1037,7 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
         <p class="page-hero-lead">${escapeHtml(landing.description)}</p>
         <div class="filter-row" style="margin-top:16px">
           <a class="btn btn-primary" href="${escapeHtml(landing.filterHref)}">Lọc &amp; tìm nâng cao (${landing.count}) →</a>
-          <a class="btn btn-secondary" href="/danh-muc.html">Mở toàn bộ kho tài liệu</a>
+          <a class="btn btn-secondary" href="/danh-muc">Mở toàn bộ kho tài liệu</a>
         </div>
       </div>
     </section>
@@ -1032,7 +1045,8 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
     <section class="section" style="padding-top:28px">
       <div class="container">
         <div class="resource-grid">${cardsHtml}</div>
-        ${landing.count > 48 ? `<div class="section-actions-center"><a class="btn btn-primary" href="${escapeHtml(landing.filterHref)}">Xem đủ ${landing.count} tài liệu trong bộ lọc nâng cao →</a></div>` : ''}
+        ${renderMoreDocuments(landing.docs)}
+        ${landing.count > CARD_LIMIT ? `<div class="section-actions-center"><a class="btn btn-primary" href="${escapeHtml(landing.filterHref)}">Xem đủ ${landing.count} tài liệu trong bộ lọc nâng cao →</a></div>` : ''}
 
         ${siblingLinks.length ? `
         <section style="margin-top:44px;padding-top:26px;border-top:1px solid var(--line)" aria-labelledby="relatedCatsHeading">
@@ -1048,9 +1062,9 @@ export function renderLandingHtml(landing, allLandings, requestUrl) {
   <footer class="footer">
     <div class="container footer-grid">
       <div><a class="brand" href="/" aria-label="HDT Study — Trang chủ"><img class="brand-lockup brand-lockup-light" src="/hdt-study-lockup-light.webp?v=5" alt="HDT Study" width="167" height="40" decoding="async" /><img class="brand-lockup brand-lockup-dark" src="/hdt-study-lockup-dark.webp?v=5" alt="" aria-hidden="true" width="167" height="40" decoding="async" /></a><p class="footer-copy">Thư viện tài liệu ôn thi THPT, ĐGNL và ĐGTD miễn phí dành cho học sinh Việt Nam.</p><div class="footer-social-row" aria-label="Mạng xã hội chính thức HDT"><a class="footer-social-btn is-facebook" href="${HDT_SOCIAL_URLS.facebook}" target="_blank" rel="noopener noreferrer" data-hdt-social="facebook" data-community-id="social-facebook" data-placement="footer" aria-label="Theo dõi Facebook chính thức của HDT (mở tab mới)" title="Facebook HDT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.1v2.8h2.4V21h3Z"/></svg></a><a class="footer-social-btn is-tiktok" href="${HDT_SOCIAL_URLS.tiktok}" target="_blank" rel="noopener noreferrer" data-hdt-social="tiktok" data-community-id="social-tiktok" data-placement="footer" aria-label="Khám phá kênh TikTok chính thức của HDT (mở tab mới)" title="TikTok @hdt.education"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.8 6.4a4.5 4.5 0 0 0 2.7 1V10a7.1 7.1 0 0 1-2.8-.6v5.4a5.4 5.4 0 1 1-4.6-5.3v2.7a2.8 2.8 0 1 0 2 2.7V3.5h2.7v2.9Z"/></svg></a><a class="footer-social-btn is-youtube" href="${HDT_SOCIAL_URLS.youtube}" target="_blank" rel="noopener noreferrer" data-hdt-social="youtube" data-community-id="social-youtube" data-placement="footer" aria-label="Đăng ký kênh YouTube chính thức của HDT (mở tab mới)" title="YouTube @HDT1704"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.4a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 9.1 2 12 2 12s0 2.9.4 4.6a2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.6.4-4.6s0-2.9-.4-4.6ZM10 15V9l5.2 3-5.2 3Z"/></svg></a></div></div>
-      <div class="footer-col"><h4>Khám phá</h4><a href="/danh-muc.html">Kho tài liệu</a><a href="/tai-lieu-cua-toi.html">Tài liệu của tôi</a><a href="/ky-thi.html">Đề thi &amp; kỳ thi</a><a href="/mon-hoc.html">Môn học THPT</a><a href="/bai-viet.html">Góc học tập</a></div>
-      <div class="footer-col"><h4>Cộng đồng</h4><a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a><a href="/index.html#cong-dong">Nhóm Zalo học tập</a><button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button><a href="${HDT_EXAM_ORIGIN}" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>Luyện đề trên HDT Exam ↗</a><a href="${HDT_UNI_ORIGIN}" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>Tính điểm trên HDT Uni ↗</a></div>
-      <div class="footer-col"><h4>Hỗ trợ &amp; Pháp lý</h4><a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a><a href="/lien-he.html">Hỗ trợ &amp; Liên hệ</a><a href="/ban-quyen.html">Bản quyền</a><a href="/chinh-sach-bao-mat.html">Bảo mật</a><a href="/dieu-khoan.html">Điều khoản</a></div>
+      <div class="footer-col"><h4>Khám phá</h4><a href="/danh-muc">Kho tài liệu</a><a href="/tai-lieu-cua-toi.html">Tài liệu của tôi</a><a href="/ky-thi">Đề thi &amp; kỳ thi</a><a href="/mon-hoc">Môn học THPT</a><a href="/bai-viet.html">Góc học tập</a></div>
+      <div class="footer-col"><h4>Cộng đồng</h4><a href="https://www.facebook.com/groups/331305393251199" target="_blank" rel="noopener noreferrer">Nhóm Facebook HDT ↗</a><a href="/#cong-dong">Nhóm Zalo học tập</a><button class="footer-link-btn" type="button" data-open-donate>Ủng hộ duy trì HDT</button><a href="${HDT_EXAM_ORIGIN}" target="_blank" rel="noopener noreferrer" data-hdt-exam-link>Luyện đề trên HDT Exam ↗</a><a href="${HDT_UNI_ORIGIN}" target="_blank" rel="noopener noreferrer" data-hdt-uni-link>Tính điểm trên HDT Uni ↗</a></div>
+      <div class="footer-col"><h4>Hỗ trợ &amp; Pháp lý</h4><a class="footer-zalo" href="https://zalo.me/0976366683" target="_blank" rel="noopener noreferrer">Zalo: 0976 366 683 ↗</a><a href="/lien-he">Hỗ trợ &amp; Liên hệ</a><a href="/ban-quyen">Bản quyền</a><a href="/chinh-sach-bao-mat">Bảo mật</a><a href="/dieu-khoan">Điều khoản</a></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> HDT Study. All rights reserved.</span><span>Xây dựng cho học sinh Việt Nam.</span></div>
   </footer>

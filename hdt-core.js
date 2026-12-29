@@ -724,13 +724,13 @@
     const normalized = normalizeSubject(subjectName);
     const found = SUBJECTS.find(s => s.name === normalized);
     if (found) return `/hoc-lieu/${slugifyVi(found.name)}`;
-    return `/danh-muc.html?subject=${encodeURIComponent(normalized || '')}`;
+    return `/danh-muc?subject=${encodeURIComponent(normalized || '')}`;
   }
 
   function examLandingUrl(examCode) {
     const code = normalizeExamCode(examCode) || slugifyVi(examCode || '');
     if (code && EXAM_MAP[code]) return `/hoc-lieu/${encodeURIComponent(code)}`;
-    return '/ky-thi.html';
+    return '/ky-thi';
   }
 
   function renderDocumentCard(r, opts) {
@@ -1266,7 +1266,7 @@
         if (global.HDTGrowth && typeof global.HDTGrowth.openSupport === 'function') {
           global.HDTGrowth.openSupport('course', { subject, exam, prefill });
         } else {
-          global.location.href = 'lien-he.html?topic=course';
+          global.location.href = '/lien-he?topic=course';
         }
         return;
       }
@@ -1278,7 +1278,7 @@
         if (global.HDTGrowth && typeof global.HDTGrowth.openSupport === 'function') {
           global.HDTGrowth.openSupport(topic, {});
         } else {
-          global.location.href = `lien-he.html?topic=${encodeURIComponent(topic)}`;
+          global.location.href = `/lien-he?topic=${encodeURIComponent(topic)}`;
         }
         return;
       }

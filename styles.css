@@ -1552,6 +1552,34 @@ a.meta-chip:hover {
   100% { background-position: -200% 0; }
 }
 
+.landing-more {
+  margin-top: 24px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.landing-more summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 700;
+}
+.landing-more ol {
+  columns: 2 24rem;
+  column-gap: 3rem;
+  padding-inline-start: 2.25rem;
+  margin: 0 0 16px;
+}
+.landing-more li { break-inside: avoid; }
+.landing-more a {
+  display: block;
+  padding: 10px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing-more a:hover { color: var(--brand); }
 .section-actions-center {
   margin-top: 26px;
   display: flex;
