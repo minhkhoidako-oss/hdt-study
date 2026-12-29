@@ -407,6 +407,7 @@
   }
 
   function docPreviewEmbedUrl(r) {
+    if (r.formatLabel && !['PDF', 'Google Docs'].includes(r.formatLabel)) return '';
     const safe = safeHttpUrl(r.url || r.fileUrl || '');
     const id = r.driveId || driveIdFromUrl(safe);
     if (!id) return '';
@@ -430,13 +431,19 @@
     return 'Tài liệu ôn tập miễn phí trên HDT Study.';
   }
 
+  function documentFormat(fileSize, url) {
+    if (isGoogleDocsUrl(url)) return 'Google Docs';
+    const label = cleanUnicode(fileSize).match(/^(PDF|DOCX?|PPTX?|XLSX?|ZIP|RAR|7Z)(?:\s*·|$)/i);
+    return label ? label[1].toUpperCase() : 'PDF';
+  }
+
   function formatFileBadge(fileSize, url) {
     const raw = cleanUnicode(fileSize);
     const isDocs = isGoogleDocsUrl(url);
     if (!raw || /^0(\.0+)?\s*(mb|kb|b)$/i.test(raw) || /^pdf$/i.test(raw)) {
       return isDocs ? 'Google Docs' : 'PDF';
     }
-    if (/pdf|doc/i.test(raw)) return raw;
+    if (/^(PDF|DOCX?|PPTX?|XLSX?|ZIP|RAR|7Z)\s*·/i.test(raw) || /pdf|doc/i.test(raw)) return raw;
     return `${isDocs ? 'Docs' : 'PDF'} · ${raw}`;
   }
 
@@ -509,7 +516,7 @@
           featured: truthy(r.featured),
           file: formatFileBadge(r.filesize || r.file, rawUrl),
           fileSizeRaw: cleanUnicode(r.filesize || r.file),
-          formatLabel: isGoogleDocsUrl(rawUrl) ? 'Google Docs' : (isDirectPdfUrl(rawUrl) ? 'PDF' : 'PDF'),
+          formatLabel: documentFormat(r.filesize || r.file, rawUrl),
           url: rawUrl,
           rawUrlInput,
           driveId,
@@ -717,13 +724,13 @@
     const normalized = normalizeSubject(subjectName);
     const found = SUBJECTS.find(s => s.name === normalized);
     if (found) return `/hoc-lieu/${slugifyVi(found.name)}`;
-    return `/danh-muc?subject=${encodeURIComponent(normalized || '')}`;
+    return `/danh-muc.html?subject=${encodeURIComponent(normalized || '')}`;
   }
 
   function examLandingUrl(examCode) {
     const code = normalizeExamCode(examCode) || slugifyVi(examCode || '');
     if (code && EXAM_MAP[code]) return `/hoc-lieu/${encodeURIComponent(code)}`;
-    return '/ky-thi';
+    return '/ky-thi.html';
   }
 
   function renderDocumentCard(r, opts) {
@@ -1116,8 +1123,48 @@
     };
   }
 
+  const SOCIAL_LINKS = Object.freeze({
+    facebook: (global.HDT_SOCIAL_LINKS && global.HDT_SOCIAL_LINKS.facebook) || 'https://www.facebook.com/share/1EmwN33xhu/',
+    tiktok: (global.HDT_SOCIAL_LINKS && global.HDT_SOCIAL_LINKS.tiktok) || 'https://www.tiktok.com/@hdt.education',
+    youtube: (global.HDT_SOCIAL_LINKS && global.HDT_SOCIAL_LINKS.youtube) || 'https://www.youtube.com/@HDT1704'
+  });
+
+  const SOCIAL_SAME_AS = Object.freeze([
+    SOCIAL_LINKS.facebook,
+    SOCIAL_LINKS.tiktok,
+    SOCIAL_LINKS.youtube
+  ]);
+
+  function getSocialLinks() {
+    const live = global.HDT_SOCIAL_LINKS;
+    if (!live || typeof live !== 'object') return SOCIAL_LINKS;
+    return {
+      facebook: safeHttpUrl(live.facebook) || SOCIAL_LINKS.facebook,
+      tiktok: safeHttpUrl(live.tiktok) || SOCIAL_LINKS.tiktok,
+      youtube: safeHttpUrl(live.youtube) || SOCIAL_LINKS.youtube
+    };
+  }
+
+  function syncSocialLinks(root) {
+    if (typeof document === 'undefined') return 0;
+    const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+    const links = getSocialLinks();
+    let count = 0;
+    scope.querySelectorAll('a[data-hdt-social]').forEach(a => {
+      const key = String(a.getAttribute('data-hdt-social') || '').trim().toLowerCase();
+      const href = links[key];
+      if (!href) return;
+      a.setAttribute('href', href);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+      count += 1;
+    });
+    return count;
+  }
+
   function initShell() {
     if (typeof document === 'undefined') return;
+    syncSocialLinks(document);
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -1219,7 +1266,7 @@
         if (global.HDTGrowth && typeof global.HDTGrowth.openSupport === 'function') {
           global.HDTGrowth.openSupport('course', { subject, exam, prefill });
         } else {
-          global.location.href = '/lien-he?topic=course';
+          global.location.href = 'lien-he.html?topic=course';
         }
         return;
       }
@@ -1231,7 +1278,7 @@
         if (global.HDTGrowth && typeof global.HDTGrowth.openSupport === 'function') {
           global.HDTGrowth.openSupport(topic, {});
         } else {
-          global.location.href = `/lien-he?topic=${encodeURIComponent(topic)}`;
+          global.location.href = `lien-he.html?topic=${encodeURIComponent(topic)}`;
         }
         return;
       }
@@ -1251,6 +1298,10 @@
     STALE_KEY,
     CACHE_SCHEMA_VERSION,
     GROWTH,
+    SOCIAL_LINKS,
+    SOCIAL_SAME_AS,
+    getSocialLinks,
+    syncSocialLinks,
     ICONS,
     SUBJECTS,
     EXTRA_SUBJECT_META,

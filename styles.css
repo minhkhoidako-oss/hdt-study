@@ -1552,34 +1552,6 @@ a.meta-chip:hover {
   100% { background-position: -200% 0; }
 }
 
-.landing-more {
-  margin-top: 24px;
-  padding: 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-.landing-more summary {
-  cursor: pointer;
-  padding: 14px 0;
-  font-weight: 700;
-}
-.landing-more ol {
-  columns: 2 24rem;
-  column-gap: 3rem;
-  padding-inline-start: 2.25rem;
-  margin: 0 0 16px;
-}
-.landing-more li { break-inside: avoid; }
-.landing-more a {
-  display: block;
-  padding: 10px 0;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.landing-more a:hover { color: var(--brand); }
 .section-actions-center {
   margin-top: 26px;
   display: flex;
@@ -2491,6 +2463,443 @@ a.meta-chip:hover {
   color: #cbd5e1;
   border-top: 1px solid #1e293b;
   padding: 52px 0 28px;
+}
+main:has(.social-connect-section) ~ .footer {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Official Social Media Connect Section — "Kết nối cùng HDT"
+   ========================================================================== */
+.social-connect-section {
+  padding: 56px 0 60px;
+  border-top: 1px solid var(--line);
+}
+.social-connect-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 30px;
+}
+.social-connect-head h2 {
+  margin: 6px 0 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.social-connect-head .section-lead {
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.62;
+}
+.social-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(8, 29, 73, 0.05);
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms ease;
+}
+.social-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.social-card > * {
+  position: relative;
+  z-index: 1;
+}
+.social-card.is-facebook {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 62%, #ebf3ff 100%);
+  border-color: rgba(24, 119, 242, 0.22);
+}
+.social-card.is-facebook::before {
+  background: radial-gradient(240px 150px at 96% 0%, rgba(24, 119, 242, 0.12), transparent 72%);
+}
+.social-card.is-tiktok {
+  background: linear-gradient(155deg, #ffffff 0%, #f8fafc 58%, #f1f5f9 100%);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.social-card.is-tiktok::before {
+  background:
+    radial-gradient(210px 140px at 96% 0%, rgba(37, 244, 238, 0.14), transparent 68%),
+    radial-gradient(200px 140px at 78% 100%, rgba(254, 44, 85, 0.08), transparent 70%);
+}
+.social-card.is-youtube {
+  background: linear-gradient(155deg, #ffffff 0%, #fff7f7 62%, #ffefef 100%);
+  border-color: rgba(255, 0, 0, 0.18);
+}
+.social-card.is-youtube::before {
+  background: radial-gradient(240px 150px at 96% 0%, rgba(255, 0, 0, 0.10), transparent 72%);
+}
+[data-theme="dark"] .social-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30);
+}
+[data-theme="dark"] .social-card.is-facebook {
+  background: linear-gradient(155deg, #0f1b33 0%, #102140 68%, #132952 100%);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+[data-theme="dark"] .social-card.is-tiktok {
+  background: linear-gradient(155deg, #0f172a 0%, #141e33 65%, #1a2438 100%);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+[data-theme="dark"] .social-card.is-youtube {
+  background: linear-gradient(155deg, #1b1420 0%, #241621 68%, #2d1822 100%);
+  border-color: rgba(248, 113, 113, 0.28);
+}
+.social-card:hover {
+  transform: translateY(-4px);
+}
+.social-card.is-facebook:hover {
+  border-color: rgba(24, 119, 242, 0.55);
+  box-shadow: 0 16px 34px rgba(24, 119, 242, 0.16);
+}
+.social-card.is-tiktok:hover {
+  border-color: rgba(15, 23, 42, 0.42);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+}
+[data-theme="dark"] .social-card.is-tiktok:hover {
+  border-color: rgba(37, 244, 238, 0.50);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+}
+.social-card.is-youtube:hover {
+  border-color: rgba(220, 38, 38, 0.52);
+  box-shadow: 0 16px 34px rgba(220, 38, 38, 0.15);
+}
+.social-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.social-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.social-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+.social-card-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.social-card.is-facebook .social-card-icon {
+  background: linear-gradient(135deg, #1877f2 0%, #0c5bd9 100%);
+  box-shadow: 0 8px 18px rgba(24, 119, 242, 0.28);
+}
+.social-card.is-tiktok .social-card-icon {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  box-shadow: -2px -1px 0 rgba(37, 244, 238, 0.72), 2px 1px 0 rgba(254, 44, 85, 0.72), 0 8px 18px rgba(15, 23, 42, 0.24);
+}
+.social-card.is-youtube .social-card-icon {
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.28);
+}
+.social-card:hover .social-card-icon {
+  transform: scale(1.07) rotate(-4deg);
+}
+.social-card-handle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--ink-2);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] .social-card-handle {
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.social-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.social-card-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.social-card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+.social-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  align-self: flex-start;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.social-card.is-facebook .social-card-cta {
+  background: #1877f2;
+  color: #ffffff;
+}
+.social-card.is-facebook:hover .social-card-cta {
+  background: #1262cc;
+}
+.social-card.is-tiktok .social-card-cta {
+  background: #0f172a;
+  color: #ffffff;
+}
+.social-card.is-tiktok:hover .social-card-cta {
+  background: #1e293b;
+}
+[data-theme="dark"] .social-card.is-tiktok .social-card-cta {
+  background: #f8fafc;
+  color: #0f172a;
+}
+[data-theme="dark"] .social-card.is-tiktok:hover .social-card-cta {
+  background: #e2e8f0;
+}
+.social-card.is-youtube .social-card-cta {
+  background: #dc2626;
+  color: #ffffff;
+}
+.social-card.is-youtube:hover .social-card-cta {
+  background: #b91c1c;
+}
+.social-cta-arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-card:hover .social-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Footer Social Icon Buttons (All Pages) */
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              color 180ms ease,
+              box-shadow 180ms ease;
+}
+.footer-social-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.footer-social-btn:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+.footer-social-btn.is-facebook:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  box-shadow: 0 6px 16px rgba(24, 119, 242, 0.38);
+}
+.footer-social-btn.is-tiktok:hover {
+  background: #0f172a;
+  border-color: #25f4ee;
+  box-shadow: 0 6px 16px rgba(37, 244, 238, 0.24);
+}
+.footer-social-btn.is-youtube:hover {
+  background: #ff0000;
+  border-color: #ff0000;
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.34);
+}
+.footer-social-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* Optional Post-Download Social Follow Chips (Document Detail + Quick Modal) */
+.post-dl-social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: transform 150ms ease, border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.post-dl-social-chip svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.post-dl-social-chip:hover {
+  transform: translateY(-1px);
+}
+.post-dl-social-chip.is-facebook:hover {
+  border-color: #1877f2;
+  color: #1877f2;
+  background: rgba(24, 119, 242, 0.08);
+}
+.post-dl-social-chip.is-tiktok:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.06);
+}
+[data-theme="dark"] .post-dl-social-chip.is-tiktok:hover {
+  border-color: #25f4ee;
+  color: #25f4ee;
+  background: rgba(37, 244, 238, 0.10);
+}
+.post-dl-social-chip.is-youtube:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+.post-dl-social-chip:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.doc-modal-follow {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.doc-modal-follow[hidden] {
+  display: none !important;
+}
+.doc-modal-follow-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 960px) and (min-width: 721px) {
+  .social-connect-grid {
+    gap: 12px;
+  }
+  .social-card {
+    padding: 18px 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+  .social-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .social-card-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .social-card-handle {
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+  .social-card-body h3 {
+    font-size: 15.5px;
+  }
+  .social-card-body p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  .social-connect-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .social-connect-section {
+    padding: 40px 0 44px;
+  }
+  .social-connect-head {
+    margin-bottom: 22px;
+  }
+  .social-card {
+    padding: 18px 17px;
+    gap: 13px;
+    border-radius: 16px;
+  }
+  .social-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .social-card-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .social-card-body h3 {
+    font-size: 16px;
+  }
+  .social-card-body p {
+    font-size: 13.5px;
+  }
+  .social-card-cta {
+    width: 100%;
+  }
 }
 .footer-grid {
   display: grid;
